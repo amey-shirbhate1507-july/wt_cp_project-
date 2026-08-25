@@ -45,7 +45,7 @@ export default function UrgentCampaignDetail({ campaign }: { campaign: CampaignP
       storyQuoteAuthor: 'A Mother\'s Hope',
       storyParagraphs: [
         'When little Aarav was diagnosed with Spinal Muscular Atrophy (SMA) Type 1 at just 4 months old, his parents\' world came crashing down. SMA is a rare genetic disorder that affects the motor nerve cells in the spinal cord, leading to progressive muscle weakness and loss of movement.',
-        'The only FDA-approved treatment, Zolgensma, costs ₹16 crore — an impossible sum for any middle-class family. But Aarav\'s parents refused to give up. They reached out to Sanjivani NGO, and together we launched this emergency fundraiser.',
+        'The only FDA-approved treatment, Zolgensma, costs ₹16 crore — an impossible sum for any middle-class family. But Aarav\'s parents refused to give up. They reached out to Sanjivani National Party, and together we launched this emergency fundraiser.',
         'Time is critical for SMA patients. The treatment is most effective when administered before symptoms become severe. Aarav is already showing early signs — difficulty in holding his head, weak limb movements, and feeding challenges.',
         'Your donation can give Aarav the gift of life. Every rupee brings us closer to the treatment that can stop this disease in its tracks. Join us in saving this innocent life.',
       ],

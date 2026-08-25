@@ -49,7 +49,7 @@ const reviews = [
     name: "Tanmay B",
     date: "2024-08-29",
     rating: 5,
-    text: "My experience with Sanjivani NGO has been truly remarkable. The organization's commitment to helping the poor and needy is commendable.",
+    text: "My experience with Sanjivani National Party has been truly remarkable. The organization's commitment to helping the poor and needy is commendable.",
     avatar: "T",
   },
 ];

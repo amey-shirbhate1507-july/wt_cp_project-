@@ -33,7 +33,7 @@ export default function SDGGrid() {
             Sustainable Development Goals
           </h2>
           <p className="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-gray-600 font-medium">
-            Sanjivani NGO actively aligns its initiatives and portfolios with the United Nations Sustainable Development Goals to build a better tomorrow.
+            Sanjivani National Party actively aligns its initiatives and portfolios with the United Nations Sustainable Development Goals to build a better tomorrow.
           </p>
         </div>
 

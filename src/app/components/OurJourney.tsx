@@ -11,10 +11,10 @@ const timelineData = [
     title: 'OUR JOURNEY',
     subtitle: 'We Started NGO',
     description:
-      'After 26 years of service in Indian Army, Shri Babu Torambe retired from Army and formed Sanjivani NGO',
+      'After 26 years of service in Indian Army, Shri Babu Torambe retired from Army and formed Sanjivani National Party',
     image: '/images/babu.jpeg',
     person: 'Shri. Babu Torambe',
-    designation: 'Founder of Sanjivani NGO',
+    designation: 'Founder of Sanjivani National Party',
   },
   {
     year: '2008',
@@ -24,7 +24,7 @@ const timelineData = [
       'Looking at the number of people connecting with ngo Rahul started helping father in running the daily operations.',
     image: '/images/rahul1.png',
     person: 'Adv. Rahul Torambe',
-    designation: 'President of Sanjivani NGO',
+    designation: 'President of Sanjivani National Party',
   },
   {
     year: '2009',
@@ -34,7 +34,7 @@ const timelineData = [
       'People starting calling in medical emergency cases to seek help. We started 24/7 operations to help in any kind of medical emergency.',
     image: '/images/commandhospital.png',
     person: 'Command Hospital, Pune',
-    designation: 'Medical Portfolio Started by Sanjivani NGO',
+    designation: 'Medical Portfolio Started by Sanjivani National Party',
   },
   {
     year: '2010',
@@ -44,7 +44,7 @@ const timelineData = [
       'We started distributing free food to needy people under the campaign sanjivani annapurna mission.',
     image: '/images/food.jpg',
     person: 'Sanjivani Annapurna Mission',
-    designation: 'Zero Hunger Portfolio Started by Sanjivani NGO',
+    designation: 'Zero Hunger Portfolio Started by Sanjivani National Party',
   },
   {
     year: '2011',
@@ -54,7 +54,7 @@ const timelineData = [
       'Lot of old age people were living on street. We started supporting these people.',
     image: '/images/oldage.jpg',
     person: 'Old Age Support',
-    designation: 'Old Age Portfolio Started by Sanjivani NGO',
+    designation: 'Old Age Portfolio Started by Sanjivani National Party',
   },
   {
     year: '2012',
@@ -64,7 +64,7 @@ const timelineData = [
       'We started educational programs under the campaign Sarva Shiksha Abhiyan.',
     image: '/images/education.jpg',
     person: 'Educational Projects Started',
-    designation: 'Education Portfolio Started by Sanjivani NGO',
+    designation: 'Education Portfolio Started by Sanjivani National Party',
   },
   {
     year: '2013',
@@ -74,7 +74,7 @@ const timelineData = [
       'We started supporting differently ablied people and started conducting programs to create awareness about the rights.',
     image: '/images/differabled.jpg',
     person: 'Reduce Inequality programs',
-    designation: 'Reduce Inequality Portfolio Started by Sanjivani NGO',
+    designation: 'Reduce Inequality Portfolio Started by Sanjivani National Party',
   },
   {
     year: '2014',
@@ -84,7 +84,7 @@ const timelineData = [
       'We saw children begging on streets and started supporting them.',
     image: '/images/children.jpg',
     person: 'Support Underprivileged Children',
-    designation: 'Children Portfolio Started by Sanjivani NGO',
+    designation: 'Children Portfolio Started by Sanjivani National Party',
   },
   {
     year: '2015',
@@ -94,7 +94,7 @@ const timelineData = [
       'Access to clean drinking water is a mojor issue in India so we started clean drinking water program.',
     image: '/images/water.jpg',
     person: 'Clean Drinking Water',
-    designation: 'Clean Drinking Water Portfolio Started by Sanjivani NGO',
+    designation: 'Clean Drinking Water Portfolio Started by Sanjivani National Party',
   },
   {
     year: '2016',
@@ -104,7 +104,7 @@ const timelineData = [
       'Started environemntal protection programs.',
     image: '/images/environ.jpg',
     person: 'Save Environment Programs',
-    designation: 'Environment Portfolio Started by Sanjivani NGO',
+    designation: 'Environment Portfolio Started by Sanjivani National Party',
   },
   {
     year: '2017',
@@ -114,7 +114,7 @@ const timelineData = [
       'AIDS Affected kids where dishoned by the relatives after parents death so we started supporting them.',
     image: '/images/aids.jpg',
     person: 'AIDS Awarenesss Programs',
-    designation: 'AIDS Awareness Programs by Sanjivani NGO',
+    designation: 'AIDS Awareness Programs by Sanjivani National Party',
   },
   {
     year: '2018',
@@ -124,7 +124,7 @@ const timelineData = [
       'We started various Women Empowerment Programs as large number of women were looking to start some work which will help in earning.',
     image: '/images/women.jpg',
     person: 'Women Empowerment Programs',
-    designation: 'Women Empowerment Portfolio Started by Sanjivani NGO',
+    designation: 'Women Empowerment Portfolio Started by Sanjivani National Party',
   },
   {
     year: '2019',
@@ -134,7 +134,7 @@ const timelineData = [
       'We started various Skill Development Programs to support underprivileged.',
     image: '/images/skill.jpeg',
     person: 'Skill Development Programs',
-    designation: 'Skill Development Portfolio Started by Sanjivani NGO',
+    designation: 'Skill Development Portfolio Started by Sanjivani National Party',
   },
   {
     year: '2020',
@@ -144,7 +144,7 @@ const timelineData = [
       'We started providing free food and groceries to needy people.',
     image: '/images/covid19.jpg',
     person: 'COVID Pandemic',
-    designation: 'Fight against COVID Pandemic by Sanjivani NGO',
+    designation: 'Fight against COVID Pandemic by Sanjivani National Party',
   },
   {
     year: '2021',
@@ -154,7 +154,7 @@ const timelineData = [
       'We Started Infrastructure Programs to support the rural people.',
     image: '/images/infrastr.jpeg',
     person: 'Infrastructure Programs',
-    designation: 'Infrastructure Portfolio Started by Sanjivani NGO',
+    designation: 'Infrastructure Portfolio Started by Sanjivani National Party',
   },
   {
     year: '2022',
@@ -164,7 +164,7 @@ const timelineData = [
       'Started teaching social work to college students. You learn more when you do it',
     image: '/images/intern.jpg',
     person: 'Mou with College',
-    designation: 'Training programs for college Students by Sanjivani NGO',
+    designation: 'Training programs for college Students by Sanjivani National Party',
   },
   {
     year: '2023',
@@ -174,7 +174,7 @@ const timelineData = [
       'We started various Entrepreneurship development Programs to support underprivileged.',
     image: '/images/entrepreneurship.jpeg',
     person: 'Entrepreneurship Programs',
-    designation: 'Entrepreneurship Portfolio Started by Sanjivani NGO',
+    designation: 'Entrepreneurship Portfolio Started by Sanjivani National Party',
   },
   {
     year: '2024',
@@ -184,7 +184,7 @@ const timelineData = [
       'We started Corporate Gifting programs to support underprivileged.',
     image: '/images/giftdiwali.jpg',
     person: 'Entrepreneurship Programs',
-    designation: 'Corporate Gifting program by Sanjivani NGO',
+    designation: 'Corporate Gifting program by Sanjivani National Party',
   },
   {
     year: '2025',
@@ -194,7 +194,7 @@ const timelineData = [
       'We started Tree Plantation program to create awareness about Air Quality drop due to pollution.',
     image: '/images/plant.jpg',
     person: 'Tree Plantation program',
-    designation: 'Tree Plantation program by Sanjivani NGO',
+    designation: 'Tree Plantation program by Sanjivani National Party',
   },
 ];
 
@@ -329,10 +329,10 @@ export default function OurJourney() {
 //     title: 'OUR JOURNEY',
 //     subtitle: 'We Started NGO',
 //     description:
-//       'After surving for 26 years in Indian Army, Shri Babu Torambe retired from Army and formed Sanjivani NGO in Pune.',
+//       'After surving for 26 years in Indian Army, Shri Babu Torambe retired from Army and formed Sanjivani National Party in Pune.',
 //     image: '/images/babu.jpeg',
 //     person: 'Shri. Babu Torambe',
-//     designation: 'Founder of Sanjivani NGO',
+//     designation: 'Founder of Sanjivani National Party',
 //   },
 //   {
 //     year: '2008',
@@ -342,7 +342,7 @@ export default function OurJourney() {
 //       'Looking at the number of people connecting with ngo Rahul started helping father in running the daily operations.',
 //     image: '/images/rahul1.png',
 //     person: 'Adv. Rahul Torambe',
-//     designation: 'President of Sanjivani NGO',
+//     designation: 'President of Sanjivani National Party',
 //   },
 //   {
 //     year: '2009',
@@ -352,7 +352,7 @@ export default function OurJourney() {
 //       'People starting calling in medical emergency cases to seek help. We started 24/7 operations to help in any kind of medical emergency.',
 //     image: '/images/commandhospital.png',
 //     person: 'Command Hospital, Pune',
-//     designation: 'Medical Portfolio Started by Sanjivani NGO',
+//     designation: 'Medical Portfolio Started by Sanjivani National Party',
 //   },
 //   {
 //     year: '2010',
@@ -362,7 +362,7 @@ export default function OurJourney() {
 //       'We started distributing free food to needy people under the campaign sanjivani annapurna mission.',
 //     image: '/images/food.jpg',
 //     person: 'Sanjivani Annapurna Mission',
-//     designation: 'Zero Hunger Portfolio Started by Sanjivani NGO',
+//     designation: 'Zero Hunger Portfolio Started by Sanjivani National Party',
 //   },
 //   {
 //     year: '2011',
@@ -372,7 +372,7 @@ export default function OurJourney() {
 //       'Lot of old age people were living on street. We started supporting these people.',
 //     image: '/images/oldage.jpg',
 //     person: 'Old Age Support',
-//     designation: 'Old Age Portfolio Started by Sanjivani NGO',
+//     designation: 'Old Age Portfolio Started by Sanjivani National Party',
 //   },
 //   {
 //     year: '2012',
@@ -382,7 +382,7 @@ export default function OurJourney() {
 //       'We started educational programs under the campaign Sarva Shiksha Abhiyan.',
 //     image: '/images/education.jpg',
 //     person: 'Educational Projects Started',
-//     designation: 'Education Portfolio Started by Sanjivani NGO',
+//     designation: 'Education Portfolio Started by Sanjivani National Party',
 //   },
 //   {
 //     year: '2013',
@@ -392,7 +392,7 @@ export default function OurJourney() {
 //       'We started supporting differently ablied people and started conducting programs to create awareness about the rights.',
 //     image: '/images/differabled.jpg',
 //     person: 'Reduce Inequality programs',
-//     designation: 'Reduce Inequality Portfolio Started by Sanjivani NGO',
+//     designation: 'Reduce Inequality Portfolio Started by Sanjivani National Party',
 //   },
 //   {
 //     year: '2014',
@@ -402,7 +402,7 @@ export default function OurJourney() {
 //       'We saw children begging on streets and started supporting them.',
 //     image: '/images/children.jpg',
 //     person: 'Support Underprivileged Children',
-//     designation: 'Children Portfolio Started by Sanjivani NGO',
+//     designation: 'Children Portfolio Started by Sanjivani National Party',
 //   },
 //   {
 //     year: '2015',
@@ -412,7 +412,7 @@ export default function OurJourney() {
 //       'Access to clean drinking water is a mojor issue in India so we started clean drinking water program.',
 //     image: '/images/water.jpg',
 //     person: 'Clean Drinking Water',
-//     designation: 'Clean Drinking Water Portfolio Started by Sanjivani NGO',
+//     designation: 'Clean Drinking Water Portfolio Started by Sanjivani National Party',
 //   },
 //   {
 //     year: '2016',
@@ -422,7 +422,7 @@ export default function OurJourney() {
 //       'Started environemntal protection programs.',
 //     image: '/images/environ.jpg',
 //     person: 'Save Environment Programs',
-//     designation: 'Environment Portfolio Started by Sanjivani NGO',
+//     designation: 'Environment Portfolio Started by Sanjivani National Party',
 //   },
 //   {
 //     year: '2017',
@@ -432,7 +432,7 @@ export default function OurJourney() {
 //       'AIDS Affected kids where dishoned by the relatives after parents death so we started supporting them.',
 //     image: '/images/aids.jpg',
 //     person: 'AIDS Awarenesss Programs',
-//     designation: 'AIDS Awareness Programs by Sanjivani NGO',
+//     designation: 'AIDS Awareness Programs by Sanjivani National Party',
 //   },
 //   {
 //     year: '2018',
@@ -442,7 +442,7 @@ export default function OurJourney() {
 //       'We started various Women Empowerment Programs as large number of women were looking to start some work which will help in earning.',
 //     image: '/images/women.jpg',
 //     person: 'Women Empowerment Programs',
-//     designation: 'Women Empowerment Portfolio Started by Sanjivani NGO',
+//     designation: 'Women Empowerment Portfolio Started by Sanjivani National Party',
 //   },
 //   {
 //     year: '2019',
@@ -452,7 +452,7 @@ export default function OurJourney() {
 //       'We started various Skill Development Programs to support underprivileged.',
 //     image: '/images/skill.jpeg',
 //     person: 'Skill Development Programs',
-//     designation: 'Skill Development Portfolio Started by Sanjivani NGO',
+//     designation: 'Skill Development Portfolio Started by Sanjivani National Party',
 //   },
 //   {
 //     year: '2020',
@@ -462,7 +462,7 @@ export default function OurJourney() {
 //       'We started providing free food and groceries to needy people.',
 //     image: '/images/covid19.jpg',
 //     person: 'COVID Pandemic',
-//     designation: 'Fight against COVID Pandemic by Sanjivani NGO',
+//     designation: 'Fight against COVID Pandemic by Sanjivani National Party',
 //   },
 //   {
 //     year: '2021',
@@ -472,7 +472,7 @@ export default function OurJourney() {
 //       'We Started Infrastructure Programs to support the rural people.',
 //     image: '/images/infrastr.jpeg',
 //     person: 'Infrastructure Programs',
-//     designation: 'Infrastructure Portfolio Started by Sanjivani NGO',
+//     designation: 'Infrastructure Portfolio Started by Sanjivani National Party',
 //   },
 //   {
 //     year: '2022',
@@ -482,7 +482,7 @@ export default function OurJourney() {
 //       'Started teaching social work to college students. You learn more when you do it',
 //     image: '/images/intern.jpg',
 //     person: 'Mou with College',
-//     designation: 'Training programs for college Students by Sanjivani NGO',
+//     designation: 'Training programs for college Students by Sanjivani National Party',
 //   },
 //   {
 //     year: '2023',
@@ -492,7 +492,7 @@ export default function OurJourney() {
 //       'We started various Entrepreneurship development Programs to support underprivileged.',
 //     image: '/images/entrepreneurship.jpeg',
 //     person: 'Entrepreneurship Programs',
-//     designation: 'Entrepreneurship Portfolio Started by Sanjivani NGO',
+//     designation: 'Entrepreneurship Portfolio Started by Sanjivani National Party',
 //   },
 //   {
 //     year: '2024',
@@ -502,7 +502,7 @@ export default function OurJourney() {
 //       'We started Corporate Gifting programs to support underprivileged.',
 //     image: '/images/giftdiwali.jpg',
 //     person: 'Entrepreneurship Programs',
-//     designation: 'Corporate Gifting program by Sanjivani NGO',
+//     designation: 'Corporate Gifting program by Sanjivani National Party',
 //   },
 //   {
 //     year: '2025',
@@ -512,7 +512,7 @@ export default function OurJourney() {
 //       'We started Tree Plantation program to create awareness about Air Quality drop due to pollution.',
 //     image: '/images/plant.jpg',
 //     person: 'Tree Plantation program',
-//     designation: 'Tree Plantation program by Sanjivani NGO',
+//     designation: 'Tree Plantation program by Sanjivani National Party',
 //   },
 
 //   // data

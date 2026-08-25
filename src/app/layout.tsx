@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sanjivani NGO",
-  description: "Sanjivani NGO",
+  title: "Sanjivani National Party",
+  description: "Sanjivani National Party",
 };
 
 export default function RootLayout({

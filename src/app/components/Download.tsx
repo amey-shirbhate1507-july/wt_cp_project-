@@ -33,7 +33,7 @@ export default function Download() {
         </div>
 
         <p className="text-slate-700 mb-0 text-base sm:text-lg md:text-xl w-full">
-          <span className="font-extrabold text-slate-600">To join Sanjivani NGO Team</span>
+          <span className="font-extrabold text-slate-600">To join Sanjivani National Party Team</span>
         </p>
       </div>
 

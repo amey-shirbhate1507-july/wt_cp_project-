@@ -1,4 +1,4 @@
-# Sanjivani NGO — Complete Project Structure & Reference Map
+# Sanjivani National Party — Complete Project Structure & Reference Map
 
 > **Internal Reference**: Consult this map before making ANY codebase edit to identify exact file paths, dependencies, shared components, routing, and styling conventions.
 

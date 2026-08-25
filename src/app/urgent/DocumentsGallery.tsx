@@ -71,7 +71,7 @@ export default function DocumentsGallery({ campaignId }: DocumentsGalleryProps) 
       {showDonateBar && (
         <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-300 z-50 shadow-lg px-4 py-4 flex items-center justify-center gap-6 text-center transition-all duration-300">
           <p className="text-base sm:text-lg font-semibold text-gray-800">
-            Support <span className="text-black font-bold">Sanjivani Ngo</span>
+            Support <span className="text-black font-bold">Sanjivani National Party</span>
           </p>
           <button className="bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-full text-sm sm:text-base shadow transition-all duration-200 text-center leading-tight">
             DONATE NOW

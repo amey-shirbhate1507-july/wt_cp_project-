@@ -46,7 +46,7 @@ const campaignData: Record<string, CampaignDetails> = {
     storyQuote: 'Every child deserves a chance to smile, to play, to dream.',
     storyQuoteAuthor: 'A Mother\'s Hope',
     storyText:
-      'When little Aarav was diagnosed with Spinal Muscular Atrophy (SMA) Type 1 at just 4 months old, his parents\' world came crashing down. SMA is a rare genetic disorder that affects the motor nerve cells in the spinal cord, leading to progressive muscle weakness and loss of movement.\n\nThe only FDA-approved treatment, Zolgensma, costs ₹16 crore — an impossible sum for any middle-class family. But Aarav\'s parents refused to give up. They reached out to Sanjivani NGO, and together we launched this emergency fundraiser.\n\nTime is critical for SMA patients. The treatment is most effective when administered before symptoms become severe. Aarav is already showing early signs — difficulty in holding his head, weak limb movements, and feeding challenges.\n\nYour donation can give Aarav the gift of life. Every rupee brings us closer to the treatment that can stop this disease in its tracks. Join us in saving this innocent life.',
+      'When little Aarav was diagnosed with Spinal Muscular Atrophy (SMA) Type 1 at just 4 months old, his parents\' world came crashing down. SMA is a rare genetic disorder that affects the motor nerve cells in the spinal cord, leading to progressive muscle weakness and loss of movement.\n\nThe only FDA-approved treatment, Zolgensma, costs ₹16 crore — an impossible sum for any middle-class family. But Aarav\'s parents refused to give up. They reached out to Sanjivani National Party, and together we launched this emergency fundraiser.\n\nTime is critical for SMA patients. The treatment is most effective when administered before symptoms become severe. Aarav is already showing early signs — difficulty in holding his head, weak limb movements, and feeding challenges.\n\nYour donation can give Aarav the gift of life. Every rupee brings us closer to the treatment that can stop this disease in its tracks. Join us in saving this innocent life.',
     galleryImages: ['/images/medicalhelp.png'],
     documents: ['/documents/document-1.jpg', '/documents/document-2.jpg', '/documents/document-3.jpg'],
     updates: [
@@ -78,7 +78,7 @@ const campaignData: Record<string, CampaignDetails> = {
   'food-distribution-vehicle': {
     shortDescription: 'Help us reach more people with food distribution.',
     beneficiaryName: 'Local Communities',
-    campaignerName: 'Sanjivani NGO',
+    campaignerName: 'Sanjivani National Party',
     campaignerInitials: 'SN',
     campaignerLocation: 'New Delhi, Delhi',
     beneficiaryInitials: 'LC',
@@ -87,7 +87,7 @@ const campaignData: Record<string, CampaignDetails> = {
     storyQuote: 'No one should go to bed hungry.',
     storyQuoteAuthor: 'Sanjivani Mission',
     storyText:
-      'Sanjivani NGO has been distributing food to underprivileged communities across the city for years. However, our current vehicle has broken down, making it difficult to reach remote areas.\n\nWe need a new food distribution vehicle to continue our mission of feeding those in need. This vehicle will help us reach more communities, distribute food more efficiently, and ensure no one goes hungry.\n\nYour donation can help us purchase a reliable vehicle that will serve thousands of people for years to come. Join us in fighting hunger and making a difference.',
+      'Sanjivani National Party has been distributing food to underprivileged communities across the city for years. However, our current vehicle has broken down, making it difficult to reach remote areas.\n\nWe need a new food distribution vehicle to continue our mission of feeding those in need. This vehicle will help us reach more communities, distribute food more efficiently, and ensure no one goes hungry.\n\nYour donation can help us purchase a reliable vehicle that will serve thousands of people for years to come. Join us in fighting hunger and making a difference.',
     galleryImages: ['/images/foodcar.png'],
     documents: ['/documents/document-1.jpg'],
     updates: [
@@ -97,7 +97,7 @@ const campaignData: Record<string, CampaignDetails> = {
   'free-medical-help': {
     shortDescription: 'Providing free medical care to those who need it most.',
     beneficiaryName: 'Needy Patients',
-    campaignerName: 'Sanjivani NGO',
+    campaignerName: 'Sanjivani National Party',
     campaignerInitials: 'SN',
     campaignerLocation: 'New Delhi, Delhi',
     beneficiaryInitials: 'NP',
@@ -106,7 +106,7 @@ const campaignData: Record<string, CampaignDetails> = {
     storyQuote: 'Healthcare is a right, not a privilege.',
     storyQuoteAuthor: 'Sanjivani Mission',
     storyText:
-      'Sanjivani NGO provides free medical help to needy people through regular medical camps, health checkups, and medicine distribution. We believe that healthcare should be accessible to everyone, regardless of their financial situation.\n\nOur medical camps provide free consultations, medicines, and basic treatments to thousands of people every year. We also organize health awareness programs and disease prevention campaigns.\n\nYour donation can help us expand our medical services, reach more communities, and provide better healthcare facilities to those in need.',
+      'Sanjivani National Party provides free medical help to needy people through regular medical camps, health checkups, and medicine distribution. We believe that healthcare should be accessible to everyone, regardless of their financial situation.\n\nOur medical camps provide free consultations, medicines, and basic treatments to thousands of people every year. We also organize health awareness programs and disease prevention campaigns.\n\nYour donation can help us expand our medical services, reach more communities, and provide better healthcare facilities to those in need.',
     galleryImages: ['/images/medicalhelp.png'],
     documents: ['/documents/document-1.jpg', '/documents/document-2.jpg'],
     updates: [
@@ -116,7 +116,7 @@ const campaignData: Record<string, CampaignDetails> = {
   'birthday-celebration': {
     shortDescription: 'Celebrate birthdays with underprivileged children.',
     beneficiaryName: 'Underprivileged Children',
-    campaignerName: 'Sanjivani NGO',
+    campaignerName: 'Sanjivani National Party',
     campaignerInitials: 'SN',
     campaignerLocation: 'New Delhi, Delhi',
     beneficiaryInitials: 'UC',
@@ -125,7 +125,7 @@ const campaignData: Record<string, CampaignDetails> = {
     storyQuote: 'Every child deserves to feel special on their birthday.',
     storyQuoteAuthor: 'Sanjivani Mission',
     storyText:
-      'Sanjivani NGO celebrates birthdays of underprivileged children to bring joy and happiness to their lives. Many of these children have never had a proper birthday celebration before.\n\nWe organize birthday parties, cakes, gifts, and special treats for these children. It\'s a small gesture that brings big smiles to their faces and makes them feel loved and valued.\n\nYour donation can help us continue this heartwarming tradition and bring joy to more children on their special day.',
+      'Sanjivani National Party celebrates birthdays of underprivileged children to bring joy and happiness to their lives. Many of these children have never had a proper birthday celebration before.\n\nWe organize birthday parties, cakes, gifts, and special treats for these children. It\'s a small gesture that brings big smiles to their faces and makes them feel loved and valued.\n\nYour donation can help us continue this heartwarming tradition and bring joy to more children on their special day.',
     galleryImages: ['/images/birthday.png'],
     documents: ['/documents/document-1.jpg'],
     updates: [
@@ -135,7 +135,7 @@ const campaignData: Record<string, CampaignDetails> = {
   'village-road': {
     shortDescription: 'Help build roads for better village connectivity.',
     beneficiaryName: 'Village Communities',
-    campaignerName: 'Sanjivani NGO',
+    campaignerName: 'Sanjivani National Party',
     campaignerInitials: 'SN',
     campaignerLocation: 'Rural Areas',
     beneficiaryInitials: 'VC',
@@ -144,7 +144,7 @@ const campaignData: Record<string, CampaignDetails> = {
     storyQuote: 'Better roads lead to better lives.',
     storyQuoteAuthor: 'Sanjivani Mission',
     storyText:
-      'Many villages lack proper road connectivity, making it difficult for residents to access essential services, markets, and healthcare. Sanjivani NGO is working to build roads in these villages to improve connectivity and quality of life.\n\nGood roads enable children to reach schools safely, farmers to transport their produce, and patients to reach hospitals in emergencies. It\'s a basic infrastructure that most of us take for granted.\n\nYour donation can help us build roads that will transform lives and open up opportunities for rural communities.',
+      'Many villages lack proper road connectivity, making it difficult for residents to access essential services, markets, and healthcare. Sanjivani National Party is working to build roads in these villages to improve connectivity and quality of life.\n\nGood roads enable children to reach schools safely, farmers to transport their produce, and patients to reach hospitals in emergencies. It\'s a basic infrastructure that most of us take for granted.\n\nYour donation can help us build roads that will transform lives and open up opportunities for rural communities.',
     galleryImages: ['/images/road.png'],
     documents: ['/documents/document-1.jpg', '/documents/document-2.jpg'],
     updates: [

@@ -142,7 +142,7 @@ export default function Footer() {
 
           {/* Copyright Info */}
           <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wider text-center mt-1">
-            &copy; {new Date().getFullYear()} Sanjivani NGO. All rights reserved.
+            &copy; {new Date().getFullYear()} Sanjivani National Party. All rights reserved.
           </p>
 
         </div>
