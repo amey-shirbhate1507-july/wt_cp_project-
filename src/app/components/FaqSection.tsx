@@ -6,94 +6,116 @@ import { Plus, Minus } from 'lucide-react';
 
 const faqData = [
   {
-    question: 'What payment methods are accepted?',
-    answer: 'We accept credit/debit cards, UPI, wallets, and net banking.',
+    question: 'What is Sanjivani National Party?',
+    answer:
+      'Sanjivani National Party is a political organization working to serve citizens and contribute towards the development and welfare of the nation.',
   },
   {
-    question: 'What are the advantages of online cabs booking?',
-    answer: 'Convenience, real-time tracking, safe payments, and 24/7 service.',
+    question: 'How can I become a member?',
+    answer:
+      'You can become a member by registering through the official membership section of the Sanjivani National Party website.',
   },
   {
-    question: 'What kind of cabs can you book from Sanjivani ?',
-    answer: 'Choose from sedans, SUVs, tempo travellers, and luxury cars.',
+    question: 'How can I volunteer?',
+    answer:
+      'You can volunteer by registering through our volunteer section and joining our activities and initiatives.',
   },
   {
-    question: 'Why should you book cabs from Sanjivani?',
-    answer: 'Trusted by corporates, professional drivers, and transparent pricing.',
+    question: 'How can I donate to the party?',
+    answer:
+      'You can make a donation through the official donation section of the Sanjivani National Party website.',
   },
   {
-    question: 'Do I need to register on Sanjivani to book a cab online?',
-    answer: 'Registration helps in secure booking, tracking, and easy cancellations.',
+    question: 'How can I contact the party?',
+    answer:
+      'You can contact Sanjivani National Party through the Party Help Desk section available on our website.',
   },
   {
-    question: 'How are tolls & taxes calculated?',
-    answer: 'Tolls are automatically added based on your route and trip duration.',
+    question: 'Where can I find party news and events?',
+    answer:
+      'You can find the latest party news, announcements, and upcoming events in the News and Events sections of our website.',
   },
   {
-    question: 'What if I need to cancel my trip?',
-    answer: 'Free cancellation up to 1 hour before pickup time. After that, minimal charges may apply.',
-  },
-  {
-    question: 'How can I make a booking?',
-    answer: 'Just login, choose route and cab, and pay securely to confirm your ride.',
+    question: 'How can I join the organization?',
+    answer:
+      'You can join the organization by registering through the appropriate membership or organization section on our website.',
   },
 ];
 
 function useIsMobile() {
   const [isMobile, setIsMobile] = useState(false);
+
   useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768); // Tailwind md breakpoint
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+
     checkMobile();
+
     window.addEventListener('resize', checkMobile);
+
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
+
   return isMobile;
 }
 
 type FaqItemProps = {
-  item: { question: string; answer: string };
+  item: {
+    question: string;
+    answer: string;
+  };
   index: number;
   isOpen: boolean;
   toggle: () => void;
 };
 
-const FaqItem = memo(({ item, index, isOpen, toggle }: FaqItemProps) => {
-  return (
-    <motion.div 
-      layout 
-      initial={false}
-      className="mb-6 bg-white border border-gray-200 rounded-2xl shadow hover:shadow-lg transition duration-300"
-    >
-      <button
-        onClick={toggle}
-        aria-expanded={isOpen}
-        aria-controls={`faq-answer-${index}`}
-        id={`faq-question-${index}`}
-        className="w-full flex justify-between items-center px-6 py-5 text-left hover:bg-indigo-50 rounded-2xl transition"
+const FaqItem = memo(
+  ({ item, index, isOpen, toggle }: FaqItemProps) => {
+    return (
+      <motion.div
+        layout
+        initial={false}
+        className="mb-6 bg-white border border-gray-200 rounded-2xl shadow hover:shadow-lg transition duration-300"
       >
-        <span className="text-gray-900 font-medium text-lg">{item.question}</span>
-        {isOpen ? <Minus className="text-indigo-600" /> : <Plus className="text-indigo-600" />}
-      </button>
+        <button
+          onClick={toggle}
+          aria-expanded={isOpen}
+          aria-controls={`faq-answer-${index}`}
+          id={`faq-question-${index}`}
+          className="w-full flex justify-between items-center px-6 py-5 text-left hover:bg-indigo-50 rounded-2xl transition"
+        >
+          <span className="text-gray-900 font-medium text-lg">
+            {item.question}
+          </span>
 
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            id={`faq-answer-${index}`}
-            role="region"
-            aria-labelledby={`faq-question-${index}`}
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="overflow-hidden px-6 pb-5 text-gray-600 text-sm"
-          >
-            <div>{item.answer}</div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.div>
-  );
-});
+          {isOpen ? (
+            <Minus className="text-indigo-600" />
+          ) : (
+            <Plus className="text-indigo-600" />
+          )}
+        </button>
+
+        <AnimatePresence initial={false}>
+          {isOpen && (
+            <motion.div
+              id={`faq-answer-${index}`}
+              role="region"
+              aria-labelledby={`faq-question-${index}`}
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.3 }}
+              className="overflow-hidden px-6 pb-5 text-gray-600 text-sm"
+            >
+              <div>{item.answer}</div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
+    );
+  }
+);
+
+FaqItem.displayName = 'FaqItem';
 
 const FaqSection = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -103,10 +125,12 @@ const FaqSection = () => {
     setOpenIndex((prev) => (prev === index ? null : index));
   };
 
+  // Show only 3 FAQs on mobile, all FAQs on desktop
   const faqsToShow = isMobile ? faqData.slice(0, 3) : faqData;
 
   return (
     <section className="bg-[#f2f1f9] pt-0 pb-2 px-5 md:px-10">
+
       <h2 className="text-2xl sm:text-3xl font-bold text-center text-indigo-800 mb-6">
         Frequently Asked Questions
       </h2>
@@ -122,6 +146,7 @@ const FaqSection = () => {
           />
         ))}
       </div>
+
     </section>
   );
 };

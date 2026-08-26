@@ -12,11 +12,11 @@ const ContactSection = () => {
       }}
     >
       <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-0 items-center">
-        
+
         <div className="lg:col-span-3 flex flex-col items-center justify-center text-center">
           <div className="inline-block bg-white px-4 sm:px-5 py-2.5 rounded-xl shadow-md">
             <span className="text-xl sm:text-2xl lg:text-[32px] font-extrabold text-purple-800 tracking-wide">
-              Emergency Response Team
+              Party Help Desk
             </span>
           </div>
         </div>
@@ -30,7 +30,7 @@ const ContactSection = () => {
                 className="w-full placeholder-white border-2 border-white px-4 py-2 rounded outline-none focus:ring-2 focus:ring-purple-600 bg-transparent"
                 required
               />
-          </div>
+            </div>
             <div>
               <input
                 type="text"

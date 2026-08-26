@@ -68,7 +68,7 @@ export default function Login() {
             console.log("response : ", resp);
         }
 
-        if (formType === "vendorRegister") {
+        if (formType === "vendorRegister" || formType === "volunteer" || formType === "voter") {
             console.log(vendorRegister);
             const resp = await registerVendor(vendorRegister);
             console.log(resp);
@@ -115,7 +115,7 @@ export default function Login() {
                         </>
                     )}
 
-                    {formType === "volunteer" && (
+                    {(formType === "volunteer" || formType === "voter") && (
                         <>
                             <FormInput label="Full Name" icon='user' type="text" placeholder="Enter Full Name" value={vendorRegister.name} onChange={(value) => handleVendorRegister('name', value)} />
                             <FormInput label="Location" icon='user' type="text" placeholder="Enter Location" value={vendorRegister.location} onChange={(value) => handleVendorRegister('location', value)} />
@@ -158,7 +158,7 @@ export default function Login() {
                         </div>
                     )}
 
-                    {formType === "volunteer" && (
+                    {(formType === "volunteer" || formType === "voter") && (
                         <div className="flex gap-4 w-full mt-5">
                             <button
                                 type="button"

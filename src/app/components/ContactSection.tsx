@@ -4,13 +4,13 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Users, Heart, Send } from 'lucide-react';
 
-export default function VolunteerSignUp() {
+export default function VoterSignUp() {
   const [form, setForm] = useState({ name: '', email: '', phone: '', interest: '' });
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Volunteer signup:', form);
+    console.log('Voter signup:', form);
     setSubmitted(true);
     setTimeout(() => setSubmitted(false), 3000);
     setForm({ name: '', email: '', phone: '', interest: '' });
@@ -44,7 +44,7 @@ export default function VolunteerSignUp() {
               style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-secondary)' }}
             >
               Become a{' '}
-              <span className="text-gradient">Volunteer</span>
+              <span className="text-gradient">Voter</span>
             </h2>
 
             <p className="text-base leading-relaxed mb-6" style={{ color: 'var(--color-text-secondary)' }}>
@@ -99,7 +99,7 @@ export default function VolunteerSignUp() {
                   className="text-lg font-bold"
                   style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-secondary)' }}
                 >
-                  Volunteer Registration
+                  Voter Registration
                 </h3>
               </div>
 

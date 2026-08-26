@@ -42,7 +42,7 @@ export default function Testimonial() {
                 "Thanks for helping us. The support and service were beyond what I expected!"
               </p>
               <p className="text-xs sm:text-sm text-gray-500">
-                — Volunteer from Maharashtra
+                — Voter from Maharashtra
               </p>
             </div>
           </div>

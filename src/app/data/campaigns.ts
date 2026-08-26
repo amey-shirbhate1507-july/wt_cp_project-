@@ -174,7 +174,7 @@ export const campaigns: Campaign[] = [
     badge: 'Tax Benefit',
     shortDescription: 'A reliable vehicle will help the team reach more people every day.',
     story:
-      'Our food distribution work depends on a dependable vehicle. This campaign helps us continue supplying meals to underserved communities, senior citizens, and families in remote pockets of the city.\n\nEvery day, Sanjivani volunteers prepare and distribute meals to over 200 people across different parts of the city. Currently, we rely on borrowed vehicles and auto-rickshaws which limits our reach and increases costs. A dedicated vehicle will allow us to serve more communities, carry larger quantities of food safely, and respond faster to emergency food needs.\n\nYour contribution goes directly towards purchasing a reliable food distribution vehicle that will serve thousands of meals for years to come.',
+      'Our food distribution work depends on a dependable vehicle. This campaign helps us continue supplying meals to underserved communities, senior citizens, and families in remote pockets of the city.\n\nEvery day, Sanjivani voters prepare and distribute meals to over 200 people across different parts of the city. Currently, we rely on borrowed vehicles and auto-rickshaws which limits our reach and increases costs. A dedicated vehicle will allow us to serve more communities, carry larger quantities of food safely, and respond faster to emergency food needs.\n\nYour contribution goes directly towards purchasing a reliable food distribution vehicle that will serve thousands of meals for years to come.',
     fund: '₹1,50,000',
     goalAmount: 150000,
     raised: '₹80,000',

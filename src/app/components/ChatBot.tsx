@@ -6,7 +6,8 @@ import Image from 'next/image';
 const faqResponses: { [key: string]: string } = {
   'hi': 'Hi I am Shubham, how can I help you?.',
   'how to donate': 'You can donate by scanning our QR code or visiting the Donate section on our website.',
-  'how can i volunteer': 'Fill out the volunteer form on our site and our team will get in touch!',
+  'how can i volunteer': 'Fill out the voter form on our site and our team will get in touch!',
+  'how can i register as voter': 'Fill out the voter form on our site and our team will get in touch!',
   'what is your mission': 'Our mission is to provide healthcare and education access to underprivileged communities.',
   'how are donations used': 'Donations are used transparently for medical aid, education supplies, and outreach programs.',
 };

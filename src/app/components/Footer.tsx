@@ -6,157 +6,480 @@ import Image from 'next/image';
 
 export default function Footer() {
   const router = useRouter();
+
   return (
     <>
-      <footer className="bg-[#0B132A] text-white font-bold py-6 px-6 md:px-12 flex flex-col items-center">
-        <div className="max-w-7xl w-full flex flex-col items-center gap-6">
-          
-          {/* Redesigned Brand Social Media Icons */}
-          <div className="flex flex-col items-center justify-center gap-2 w-full">
-            <span className="text-xs font-bold text-slate-400">Follow Us</span>
-            <div className="flex gap-4 justify-center items-center">
-              {/* Twitter/X */}
-              <a 
-                href="https://x.com/SanjivaniNGO" /* Redirect to Sanjivani's official X page */
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="transition-transform hover:scale-110 block"
-                aria-label="X (Twitter)"
-              >
-                <Image src="/assets/icons/social/twitter.png" alt="X Logo" width={36} height={36} className="rounded-full" />
-              </a>
+      <footer className="bg-[#0B132A] text-white">
 
-              {/* Instagram */}
-              <a 
-                href="https://instagram.com/SanjivaniNGO" /* Redirect to Sanjivani's official Instagram page */
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="transition-transform hover:scale-110 block"
-                aria-label="Instagram"
-              >
-                <Image src="/assets/icons/social/instagram.png" alt="Instagram Logo" width={36} height={36} className="rounded-full" />
-              </a>
+        {/* Main Footer */}
+        <div className="max-w-7xl mx-auto px-6 md:px-10 py-10">
 
-              {/* Facebook */}
-              <a 
-                href="https://facebook.com/SanjivaniNGO" /* Redirect to Sanjivani's official Facebook page */
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="transition-transform hover:scale-110 block"
-                aria-label="Facebook"
-              >
-                <Image src="/assets/icons/social/facebook.jpg" alt="Facebook Logo" width={36} height={36} className="rounded-full" />
-              </a>
+          {/* ================= FOOTER COLUMNS ================= */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
 
-              {/* LinkedIn */}
-              <a 
-                href="https://linkedin.com/company/SanjivaniNGO" /* Redirect to Sanjivani's official LinkedIn page */
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="transition-transform hover:scale-110 block"
-                aria-label="LinkedIn"
-              >
-                <Image src="/assets/icons/social/linkedin.jpg" alt="LinkedIn Logo" width={36} height={36} className="rounded-full" />
-              </a>
+            {/* ================= COLUMN 1 ================= */}
+            <div>
+              <h3 className="text-[#E87B35] font-extrabold text-lg uppercase mb-5">
+                Sanjivani
+              </h3>
 
-              {/* WhatsApp */}
-              <a 
-                href="https://wa.me/918956253672" /* Redirect to Sanjivani's official WhatsApp contact */
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="transition-transform hover:scale-110 block"
-                aria-label="WhatsApp"
-              >
-                <Image src="/assets/icons/social/whatsapp.png" alt="WhatsApp Logo" width={36} height={36} className="rounded-full" />
-              </a>
+              <p className="text-slate-400 text-sm mb-4">
+                About the Party
+              </p>
 
-              {/* YouTube */}
-              <a 
-                href="https://youtube.com/@SanjivaniNGO" /* Redirect to Sanjivani's official YouTube channel */
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="transition-transform hover:scale-110 block"
-                aria-label="YouTube"
-              >
-                <Image src="/assets/icons/social/youtube.png" alt="YouTube Logo" width={36} height={36} className="rounded-full" />
-              </a>
+              <ul className="space-y-3 text-sm text-slate-300">
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    About Us
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    Contact Us
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    Privacy Policy
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    Terms & Conditions
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    Refund Policy
+                  </a>
+                </li>
+              </ul>
+
+              <hr className="border-white/10 my-5" />
+
+              <p className="text-slate-400 text-sm mb-3">
+                Documents
+              </p>
+
+              <ul className="space-y-3 text-sm text-slate-300">
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    IPR Compliance
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    GDPR Compliance
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    Cookie Policy
+                  </a>
+                </li>
+              </ul>
             </div>
+
+
+            {/* ================= COLUMN 2 ================= */}
+            <div>
+
+              <h3 className="text-[#E87B35] font-extrabold text-lg uppercase mb-5">
+                Leadership
+              </h3>
+
+              <p className="text-slate-400 text-sm mb-3">
+                Party Leadership
+              </p>
+
+              <ul className="space-y-3 text-sm text-slate-300">
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    Party President
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    National Leaders
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    State Leadership
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    Executive Members
+                  </a>
+                </li>
+              </ul>
+
+              <hr className="border-white/10 my-5" />
+
+              <h3 className="text-[#E87B35] font-extrabold text-lg uppercase mb-4">
+                Support
+              </h3>
+
+              <ul className="space-y-3 text-sm text-slate-300">
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    Donate in Honour of
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    Donate in Memory of
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    FAQ's
+                  </a>
+                </li>
+              </ul>
+
+            </div>
+
+
+            {/* ================= COLUMN 3 ================= */}
+            <div>
+
+              <h3 className="text-[#E87B35] font-extrabold text-lg uppercase mb-5">
+                Media Resources
+              </h3>
+
+              <ul className="space-y-3 text-sm text-slate-300">
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    News
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    Press Releases
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    Photo Gallery
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    Video Gallery
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    Events
+                  </a>
+                </li>
+              </ul>
+
+              <hr className="border-white/10 my-5" />
+
+              <h3 className="text-[#E87B35] font-extrabold text-lg uppercase mb-4">
+                Literature
+              </h3>
+
+              <ul className="space-y-3 text-sm text-slate-300">
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    Publications
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    Articles
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    Party Documents
+                  </a>
+                </li>
+              </ul>
+
+            </div>
+
+
+            {/* ================= COLUMN 4 ================= */}
+            <div>
+
+              <h3 className="text-[#E87B35] font-extrabold text-lg uppercase mb-5">
+                Organisation
+              </h3>
+
+              <ul className="space-y-3 text-sm text-slate-300">
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    National Organisation
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    State Organisation
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    District Organisation
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    Committees
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    Voter
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#" className="hover:text-[#E87B35]">
+                    Contact Us
+                  </a>
+                </li>
+              </ul>
+
+              {/* ================= ACTION BUTTONS ================= */}
+              <div className="mt-6 space-y-2">
+
+                <button
+                  onClick={() => router.push('/login')}
+                  className="w-full bg-[#2e3192] hover:opacity-90 px-4 py-2 text-sm font-bold"
+                >
+                  Login / Register
+                </button>
+
+                <button
+                  onClick={() => router.push('/vendor-registration')}
+                  className="w-full bg-[#38b39a] hover:opacity-90 px-4 py-2 text-sm font-bold"
+                >
+                  Vendor Registration
+                </button>
+
+                <button
+                  onClick={() => router.push('/donation/urgent-medical-emergency')}
+                  className="w-full bg-[#f26522] hover:opacity-90 px-4 py-2 text-sm font-bold"
+                >
+                  Donate
+                </button>
+
+              </div>
+
+            </div>
+
           </div>
 
-          {/* Redesigned Links Columns — Mobile horizontal scroll, Desktop 4-column grid */}
-          <div className="w-full overflow-x-auto md:overflow-visible scrollbar-hidden flex md:grid md:grid-cols-4 gap-8 py-3 px-4 md:px-0 whitespace-nowrap md:whitespace-normal justify-start border-t border-b border-white/10 my-1">
-            
-            {/* Column 1: Company */}
-            <div className="flex flex-col gap-3 text-left shrink-0 min-w-[140px] md:min-w-0">
-              <h3 className="font-extrabold text-[#E87B35] text-base uppercase tracking-wider">Sanjivani</h3>
-              <ul className="flex flex-col gap-2 text-sm text-slate-300 font-semibold">
-                <li><a href="#" className="hover:text-[#E87B35]">About Us</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Contact Us</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">IPR Compliance</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">GDPR Compliance</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Privacy Policy</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Terms & Conditions</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Refund Policy</a></li>
-              </ul>
-            </div>
 
-            {/* Column 2: Quick Links */}
-            <div className="flex flex-col gap-3 text-left shrink-0 min-w-[140px] md:min-w-0">
-              <h3 className="font-extrabold text-[#E87B35] text-base uppercase tracking-wider">Quick Links</h3>
-              <ul className="flex flex-col gap-2 text-sm text-slate-300 font-semibold">
-                <li><a href="#" className="hover:text-[#E87B35]">Login/Register</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Vendor Registration</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Corporate Registration</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Anti-Spam Policy</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Cookie Policy</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Abuse Policy</a></li>
-              </ul>
-            </div>
+          {/* ================= SOCIAL SECTION ================= */}
+          <div className="border-t border-white/10 mt-10 pt-6">
 
-            {/* Column 3: Services */}
-            <div className="flex flex-col gap-3 text-left shrink-0 min-w-[140px] md:min-w-0">
-              <h3 className="font-extrabold text-[#E87B35] text-base uppercase tracking-wider">Services</h3>
-              <ul className="flex flex-col gap-2 text-sm text-slate-300 font-semibold">
-                <li><a href="#" className="hover:text-[#E87B35]">Photo Gallery</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Video Gallery</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">NEWS</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Internship</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">CSR Opportunity</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Share NGO Banner</a></li>
-              </ul>
-            </div>
+            <div className="flex flex-col md:flex-row items-center justify-between gap-5">
 
-            {/* Column 4: Donate & Support */}
-            <div className="flex flex-col gap-3 text-left shrink-0 min-w-[140px] md:min-w-0">
-              <h3 className="font-extrabold text-[#E87B35] text-base uppercase tracking-wider">Support</h3>
-              <ul className="flex flex-col gap-2 text-sm text-slate-300 font-semibold">
-                <li><a href="#" className="hover:text-[#E87B35]">Donate in Honour of</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Donate in Memory of</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Donate on Occasion of</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Volunteer Publication</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">FAQ’s</a></li>
-              </ul>
+              <span className="text-sm text-slate-400 font-bold">
+                Connect with us:
+              </span>
+
+              <div className="flex gap-4">
+
+                {/* X */}
+                <a
+                  href="https://x.com/SanjivaniNGO"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-transform hover:scale-110"
+                >
+                  <Image
+                    src="/assets/icons/social/twitter.png"
+                    alt="X"
+                    width={32}
+                    height={32}
+                    className="rounded-full"
+                  />
+                </a>
+
+                {/* Instagram */}
+                <a
+                  href="https://instagram.com/SanjivaniNGO"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-transform hover:scale-110"
+                >
+                  <Image
+                    src="/assets/icons/social/instagram.png"
+                    alt="Instagram"
+                    width={32}
+                    height={32}
+                    className="rounded-full"
+                  />
+                </a>
+
+                {/* Facebook */}
+                <a
+                  href="https://facebook.com/SanjivaniNGO"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-transform hover:scale-110"
+                >
+                  <Image
+                    src="/assets/icons/social/facebook.jpg"
+                    alt="Facebook"
+                    width={32}
+                    height={32}
+                    className="rounded-full"
+                  />
+                </a>
+
+                {/* LinkedIn */}
+                <a
+                  href="https://linkedin.com/company/SanjivaniNGO"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-transform hover:scale-110"
+                >
+                  <Image
+                    src="/assets/icons/social/linkedin.jpg"
+                    alt="LinkedIn"
+                    width={32}
+                    height={32}
+                    className="rounded-full"
+                  />
+                </a>
+
+                {/* WhatsApp */}
+                <a
+                  href="https://wa.me/918956253672"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-transform hover:scale-110"
+                >
+                  <Image
+                    src="/assets/icons/social/whatsapp.png"
+                    alt="WhatsApp"
+                    width={32}
+                    height={32}
+                    className="rounded-full"
+                  />
+                </a>
+
+                {/* YouTube */}
+                <a
+                  href="https://youtube.com/@SanjivaniNGO"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-transform hover:scale-110"
+                >
+                  <Image
+                    src="/assets/icons/social/youtube.png"
+                    alt="YouTube"
+                    width={32}
+                    height={32}
+                    className="rounded-full"
+                  />
+                </a>
+
+              </div>
+
             </div>
 
           </div>
 
-          {/* Copyright Info */}
-          <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wider text-center mt-1">
-            &copy; {new Date().getFullYear()} Sanjivani National Party. All rights reserved.
-          </p>
+
+          {/* ================= BOTTOM BUTTONS ================= */}
+          <div className="flex flex-wrap justify-center gap-3 mt-7">
+
+            <button className="bg-[#38b39a] px-5 py-2 text-xs font-bold uppercase hover:opacity-90">
+              Photo Gallery
+            </button>
+
+            <button className="bg-[#560d7f] px-5 py-2 text-xs font-bold uppercase hover:opacity-90">
+              Video Gallery
+            </button>
+
+            <button className="bg-[#2e3192] px-5 py-2 text-xs font-bold uppercase hover:opacity-90">
+              News
+            </button>
+
+            <button
+              onClick={() => router.push('/donation/urgent-medical-emergency')}
+              className="bg-[#f26522] px-5 py-2 text-xs font-bold uppercase hover:opacity-90"
+            >
+              Donate
+            </button>
+
+          </div>
+
+
+          {/* ================= COPYRIGHT ================= */}
+          <div className="border-t border-white/10 mt-7 pt-5 text-center">
+
+            <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">
+              © {new Date().getFullYear()} Sanjivani National Party.
+              All rights reserved.
+            </p>
+
+          </div>
 
         </div>
+
       </footer>
 
-      {/* Floating Donate Button */}
-      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 md:bottom-6 md:right-28 md:left-auto md:translate-x-0 z-50">
+
+      {/* ================= FLOATING DONATE BUTTON ================= */}
+      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 md:bottom-6 md:right-8 md:left-auto md:translate-x-0 z-50">
+
         <button
           onClick={() => router.push('/donation/urgent-medical-emergency')}
-          className="relative overflow-hidden rounded-full bg-gradient-to-r from-[#FF7A00] via-[#E87B35] to-[#FF9E46] px-16 md:px-6 py-3 text-center text-sm font-black tracking-wider text-white shadow-[0_4px_20px_rgba(232,123,53,0.5)] transition-all duration-300 hover:scale-105 hover:shadow-[0_6px_25px_rgba(232,123,53,0.7)] active:scale-95 opacity-100"
+          className="
+            rounded-full
+            bg-gradient-to-r
+            from-[#FF7A00]
+            via-[#E87B35]
+            to-[#FF9E46]
+            px-12
+            md:px-6
+            py-3
+            text-sm
+            font-black
+            tracking-wider
+            text-white
+            shadow-[0_4px_20px_rgba(232,123,53,0.5)]
+            transition-all
+            duration-300
+            hover:scale-105
+            hover:shadow-[0_6px_25px_rgba(232,123,53,0.7)]
+            active:scale-95
+          "
         >
-          <span className="absolute inset-0 block w-full h-full bg-gradient-to-r from-transparent via-white/45 to-transparent -translate-x-full animate-[shimmer_2s_infinite]" />
           DONATE
         </button>
+
       </div>
     </>
   );
