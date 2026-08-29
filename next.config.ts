@@ -1,10 +1,18 @@
 import type { NextConfig } from "next";
-import path from 'path'
+import path from 'path';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  /* merged static assets under public/ngo-banner-next */
-   outputFileTracingRoot: path.join(__dirname),
+  outputFileTracingRoot: path.join(__dirname),
+  images: {
+    qualities: [75, 100],
+  },
+  allowedDevOrigins: [
+    '192.168.1.7',
+    '192.168.1.7:3000',
+    'localhost',
+    'localhost:3000',
+  ],
 };
 
 export default nextConfig;

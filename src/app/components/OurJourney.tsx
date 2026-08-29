@@ -221,7 +221,7 @@ export default function OurJourney() {
 
   return (
     <section className="relative w-full bg-[#f2f1f9] text-black font-sans overflow-hidden pt-0 pb-0 md:pt-0 md:pb-0">
-      <div className="absolute inset-0 opacity-5 bg-[url('/images/bg1.jpg')] bg-cover bg-center" />
+      <div className="absolute inset-0 opacity-5 bg-[url('/images/bgmain.jpg')] bg-cover bg-center" />
 
       <div className="relative z-10 h-full flex flex-col md:flex-row items-center justify-between px-4 sm:px-6 md:px-16 pt-0 pb-4 md:pt-0 md:pb-4 gap-4 sm:gap-6 md:gap-16">
         <AnimatePresence mode="wait">
