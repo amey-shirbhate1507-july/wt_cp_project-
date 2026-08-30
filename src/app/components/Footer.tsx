@@ -142,31 +142,14 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Column 3: Wings & Communities */}
-            <div className="flex flex-col gap-3 text-left shrink-0 min-w-[140px] md:min-w-0">
-              <h3 className="font-extrabold text-[#E87B35] text-base uppercase tracking-wider">Wings &amp; Communities</h3>
-              <ul className="flex flex-col gap-2 text-sm text-slate-300 font-semibold">
-                <li><a href="#" className="hover:text-[#E87B35]">Farmers&apos; Wing</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Women&apos;s Wing</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Youth Wing</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Student Wing</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Workers&apos; Wing</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Social Justice Wing</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Community Outreach</a></li>
-              </ul>
-            </div>
-
             {/* Column 4: Media Resources */}
             <div className="flex flex-col gap-3 text-left shrink-0 min-w-[140px] md:min-w-0">
               <h3 className="font-extrabold text-[#E87B35] text-base uppercase tracking-wider">Media Resources</h3>
               <ul className="flex flex-col gap-2 text-sm text-slate-300 font-semibold">
-                <li><a href="#" className="hover:text-[#E87B35]">Latest News</a></li>
                 <li><a href="#" className="hover:text-[#E87B35]">Press Releases</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Speeches</a></li>
                 <li><a href="#" className="hover:text-[#E87B35]">Articles &amp; Interviews</a></li>
                 <li><a href="#" className="hover:text-[#E87B35]">Photo Gallery</a></li>
                 <li><a href="#" className="hover:text-[#E87B35]">Video Gallery</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Media Downloads</a></li>
               </ul>
             </div>
 
