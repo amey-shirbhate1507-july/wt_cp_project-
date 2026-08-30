@@ -108,7 +108,6 @@ export default function Footer() {
                   <li><a href="#" className="hover:text-[#E87B35]">Party Manifesto</a></li>
                   <li><a href="#" className="hover:text-[#E87B35]">Policies &amp; Resolutions</a></li>
                   <li><a href="#" className="hover:text-[#E87B35]">Annual Reports</a></li>
-                  <li><a href="#" className="hover:text-[#E87B35]">Election Information</a></li>
                 </ul>
               </div>
 
@@ -137,10 +136,8 @@ export default function Footer() {
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">State Leadership</h4>
                 <ul className="flex flex-col gap-2 text-sm text-slate-300 font-semibold">
-                  <li><a href="#" className="hover:text-[#E87B35]">State Presidents</a></li>
                   <li><a href="#" className="hover:text-[#E87B35]">State Office Bearers</a></li>
                   <li><a href="#" className="hover:text-[#E87B35]">District Leadership</a></li>
-                  <li><a href="#" className="hover:text-[#E87B35]">Local Representatives</a></li>
                 </ul>
               </div>
             </div>
