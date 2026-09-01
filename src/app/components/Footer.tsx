@@ -112,18 +112,15 @@ export default function Footer() {
               </div>
 
               <ul className="flex flex-col gap-2 text-sm font-bold text-white mt-1 pt-2 border-t border-white/10">
-                <li><a href="#" className="hover:text-[#E87B35]">PRESIDENT&apos;S OFFICE</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">SOCIAL INITIATIVES</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">JOIN THE MOVEMENT</a></li>
               </ul>
             </div>
 
             {/* Column 2: Leadership */}
             <div className="flex flex-col gap-3 text-left shrink-0 min-w-[140px] md:min-w-0">
-              <h3 className="font-extrabold text-[#E87B35] text-base uppercase tracking-wider">Leadership</h3>
+              <h3 className="font-extrabold text-[#E87B35] text-base uppercase tracking-wider">LEADERSHIP</h3>
               
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Our Leadership</h4>
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">OUR LEADERSHIP</h4>
                 <ul className="flex flex-col gap-2 text-sm text-slate-300 font-semibold">
                   <li><a href="#" className="hover:text-[#E87B35]">Party President</a></li>
                   <li><a href="#" className="hover:text-[#E87B35]">National Leadership</a></li>
@@ -134,7 +131,7 @@ export default function Footer() {
               </div>
 
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">State Leadership</h4>
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">STATE LEADERSHIP</h4>
                 <ul className="flex flex-col gap-2 text-sm text-slate-300 font-semibold">
                   <li><a href="#" className="hover:text-[#E87B35]">State Office Bearers</a></li>
                   <li><a href="#" className="hover:text-[#E87B35]">District Leadership</a></li>
@@ -142,19 +139,14 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Column 6: Organisation */}
+            {/* Column 4: Media Resources */}
             <div className="flex flex-col gap-3 text-left shrink-0 min-w-[140px] md:min-w-0">
-              <h3 className="font-extrabold text-[#E87B35] text-base uppercase tracking-wider">Organisation</h3>
+              <h3 className="font-extrabold text-[#E87B35] text-base uppercase tracking-wider">Media Resources</h3>
               <ul className="flex flex-col gap-2 text-sm text-slate-300 font-semibold">
-                <li><a href="#" className="hover:text-[#E87B35]">National Executive Committee</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Parliamentary Committee</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Election Committee</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">National Office Bearers</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">State Units</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">District Units</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Local Committees</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Party Departments</a></li>
-                <li><a href="#" className="hover:text-[#E87B35]">Volunteer Network</a></li>
+                <li><a href="#" className="hover:text-[#E87B35]">Latest News</a></li>
+                <li><a href="#" className="hover:text-[#E87B35]">Interviews</a></li>
+                <li><a href="#" className="hover:text-[#E87B35]">Photo Gallery</a></li>
+                <li><a href="#" className="hover:text-[#E87B35]">Video Gallery</a></li>
               </ul>
             </div>
 

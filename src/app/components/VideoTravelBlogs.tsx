@@ -36,7 +36,7 @@ const VideoTravelBlogs = () => {
   return (
     <section className="pt-0 pb-8 bg-[#f2f1f9]">
       <h2 className="text-2xl sm:text-3xl font-bold text-center text-indigo-800 mb-6">
-        Join Social Work Enthusiast Team
+        Our Party Voters
       </h2>
 
       <div className="relative px-12">

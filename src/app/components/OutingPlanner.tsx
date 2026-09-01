@@ -1,30 +1,18 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 
 export default function OutingPlanner() {
-  const [formData, setFormData] = useState({
-    name: '',
-    mobile: '',
-    message: ''
-  });
-
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Simulate submit
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      setFormData({ name: '', mobile: '', message: '' });
-    }, 3000);
-  };
+  const notices = [
+    { id: 1, date: '15 Oct', title: 'Annual General Meeting scheduled at the Headquarters' },
+    { id: 2, date: '12 Oct', title: 'Blood Donation Camp organized in District A this weekend' },
+    { id: 3, date: '10 Oct', title: 'New Youth Wing recruitment drive starts next week' },
+    { id: 4, date: '08 Oct', title: 'Press conference by the Party President at 4 PM today' },
+    { id: 5, date: '05 Oct', title: 'Volunteer training program dates announced for all state units' },
+    { id: 6, date: '02 Oct', title: 'Policy draft on agriculture released for public feedback' },
+    { id: 7, date: '28 Sep', title: 'Women\'s Wing march for equality on Sunday' },
+    { id: 8, date: '25 Sep', title: 'Local committee elections results declared across 5 districts' },
+  ];
 
   return (
     <section className="relative w-full overflow-hidden bg-slate-900">
@@ -44,69 +32,21 @@ export default function OutingPlanner() {
         <div className="lg:col-span-6 text-white flex flex-col items-center lg:items-start justify-center">
           <div className="inline-block bg-white px-5 py-2.5 rounded-xl shadow-lg border border-purple-100">
             <span className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-purple-700 uppercase tracking-wide">
-              Weekend Social Work
+              NOTICE BOARD
             </span>
           </div>
         </div>
 
-        {/* Right Side: Interactive Discussion Form */}
-        <div className="lg:col-span-6 bg-black/20 border border-white/10 rounded-2xl p-4 sm:p-6 backdrop-blur-md shadow-2xl">
-          <form onSubmit={handleSubmit} className="space-y-3">
-            
-            {/* Input Row */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="relative">
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="Your Name"
-                  required
-                  className="w-full bg-transparent border-2 border-white/60 rounded-xl px-4 py-3 text-white placeholder-white/80 focus:border-white focus:outline-none transition-colors duration-200 font-bold text-sm"
-                />
+        {/* Right Side: Scrolling Notices */}
+        <div className="lg:col-span-6 bg-black/40 border border-white/20 rounded-2xl p-4 sm:p-6 backdrop-blur-md shadow-2xl h-[350px] overflow-hidden flex flex-col">
+          <div className="flex-1 overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-purple-500 scrollbar-track-white/10 space-y-4">
+            {notices.map((notice) => (
+              <div key={notice.id} className="bg-white/10 p-4 rounded-lg border border-white/10 hover:bg-white/20 transition-colors">
+                <div className="text-[#E87B35] font-bold text-xs mb-1 uppercase tracking-wider">{notice.date}</div>
+                <div className="text-white font-semibold text-sm sm:text-base">{notice.title}</div>
               </div>
-              <div className="relative">
-                <input
-                  type="tel"
-                  name="mobile"
-                  value={formData.mobile}
-                  onChange={handleChange}
-                  placeholder="Mobile Number"
-                  required
-                  className="w-full bg-transparent border-2 border-white/60 rounded-xl px-4 py-3 text-white placeholder-white/80 focus:border-white focus:outline-none transition-colors duration-200 font-bold text-sm"
-                />
-              </div>
-            </div>
-
-            {/* Message Textarea */}
-            <div className="relative">
-              <textarea
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                placeholder="Tell us your weekend social work plan"
-                required
-                rows={4}
-                className="w-full bg-transparent border-2 border-white/60 rounded-xl px-4 py-3 text-white placeholder-white/80 focus:border-white focus:outline-none transition-colors duration-200 font-bold text-sm resize-none"
-              />
-            </div>
-
-            {/* Submit Button */}
-            <div className="flex justify-center">
-              <button
-                type="submit"
-                disabled={submitted}
-                className="w-1/2 text-white font-bold py-2.5 rounded-md transition-transform hover:scale-105"
-                style={{
-                  background: 'linear-gradient(to right, #f97316, #ec4899)',
-                }}
-              >
-                {submitted ? 'Submitted Successfully' : 'CALL ME'}
-              </button>
-            </div>
-            
-          </form>
+            ))}
+          </div>
         </div>
 
       </div>
