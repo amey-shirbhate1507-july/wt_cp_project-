@@ -96,18 +96,13 @@ export default function Footer() {
                   <li><a href="#" className="hover:text-[#E87B35]">Our Vision</a></li>
                   <li><a href="#" className="hover:text-[#E87B35]">Our Mission</a></li>
                   <li><a href="#" className="hover:text-[#E87B35]">Our Values</a></li>
-                  <li><a href="#" className="hover:text-[#E87B35]">Party Philosophy</a></li>
-                  <li><a href="#" className="hover:text-[#E87B35]">History of the Party</a></li>
-                  <li><a href="#" className="hover:text-[#E87B35]">Constitution</a></li>
                 </ul>
               </div>
 
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Documents</h4>
                 <ul className="flex flex-col gap-2 text-sm text-slate-300 font-semibold">
-                  <li><a href="#" className="hover:text-[#E87B35]">Party Manifesto</a></li>
                   <li><a href="#" className="hover:text-[#E87B35]">Policies &amp; Resolutions</a></li>
-                  <li><a href="#" className="hover:text-[#E87B35]">Annual Reports</a></li>
                 </ul>
               </div>
 
@@ -119,24 +114,13 @@ export default function Footer() {
             <div className="flex flex-col gap-3 text-left shrink-0 min-w-[140px] md:min-w-0">
               <h3 className="font-extrabold text-[#E87B35] text-base uppercase tracking-wider">LEADERSHIP</h3>
               
-              <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">OUR LEADERSHIP</h4>
-                <ul className="flex flex-col gap-2 text-sm text-slate-300 font-semibold">
-                  <li><a href="#" className="hover:text-[#E87B35]">Party President</a></li>
-                  <li><a href="#" className="hover:text-[#E87B35]">National Leadership</a></li>
-                  <li><a href="#" className="hover:text-[#E87B35]">Executive Committee</a></li>
-                  <li><a href="#" className="hover:text-[#E87B35]">Senior Leaders</a></li>
-                  <li><a href="#" className="hover:text-[#E87B35]">Former Presidents</a></li>
-                </ul>
-              </div>
-
-              <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">STATE LEADERSHIP</h4>
-                <ul className="flex flex-col gap-2 text-sm text-slate-300 font-semibold">
-                  <li><a href="#" className="hover:text-[#E87B35]">State Office Bearers</a></li>
-                  <li><a href="#" className="hover:text-[#E87B35]">District Leadership</a></li>
-                </ul>
-              </div>
+              <ul className="flex flex-col gap-2 text-sm text-slate-300 font-semibold mt-1">
+                <li><a href="#" className="hover:text-[#E87B35]">Party President</a></li>
+                <li><a href="#" className="hover:text-[#E87B35]">National Leadership</a></li>
+                <li><a href="#" className="hover:text-[#E87B35]">State Leadership</a></li>
+                <li><a href="#" className="hover:text-[#E87B35]">District Leadership</a></li>
+                <li><a href="#" className="hover:text-[#E87B35]">Taluka Leadership</a></li>
+              </ul>
             </div>
 
             {/* Column 4: Media Resources */}
