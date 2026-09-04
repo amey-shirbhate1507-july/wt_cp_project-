@@ -86,27 +86,15 @@ export default function Footer() {
           {/* Redesigned Links Columns — Mobile horizontal scroll, Desktop grid */}
           <div className="w-full overflow-x-auto md:overflow-visible scrollbar-hidden flex md:grid md:grid-cols-3 lg:grid-cols-6 gap-8 py-3 px-4 md:px-0 whitespace-nowrap md:whitespace-normal justify-start border-t border-b border-white/10 my-1">
             
-            {/* Column 1: The Party */}
+            {/* Column 1: About Us */}
             <div className="flex flex-col gap-3 text-left shrink-0 min-w-[140px] md:min-w-0">
-              <h3 className="font-extrabold text-[#E87B35] text-base uppercase tracking-wider">The Party</h3>
+              <h3 className="font-extrabold text-[#E87B35] text-base uppercase tracking-wider">About Us</h3>
               
-              <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">About Sanjivani</h4>
-                <ul className="flex flex-col gap-2 text-sm text-slate-300 font-semibold">
-                  <li><a href="#" className="hover:text-[#E87B35]">Our Vision</a></li>
-                  <li><a href="#" className="hover:text-[#E87B35]">Our Mission</a></li>
-                  <li><a href="#" className="hover:text-[#E87B35]">Our Values</a></li>
-                </ul>
-              </div>
-
-              <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Documents</h4>
-                <ul className="flex flex-col gap-2 text-sm text-slate-300 font-semibold">
-                  <li><a href="#" className="hover:text-[#E87B35]">Policies &amp; Resolutions</a></li>
-                </ul>
-              </div>
-
-              <ul className="flex flex-col gap-2 text-sm font-bold text-white mt-1 pt-2 border-t border-white/10">
+              <ul className="flex flex-col gap-2 text-sm text-slate-300 font-semibold mt-1">
+                <li><a href="#" className="hover:text-[#E87B35]">Our Vision</a></li>
+                <li><a href="#" className="hover:text-[#E87B35]">Our Mission</a></li>
+                <li><a href="#" className="hover:text-[#E87B35]">Our Values</a></li>
+                <li><a href="#" className="hover:text-[#E87B35]">Contact Us</a></li>
               </ul>
             </div>
 
@@ -131,6 +119,27 @@ export default function Footer() {
                 <li><a href="#" className="hover:text-[#E87B35]">Interviews</a></li>
                 <li><a href="#" className="hover:text-[#E87B35]">Photo Gallery</a></li>
                 <li><a href="#" className="hover:text-[#E87B35]">Video Gallery</a></li>
+              </ul>
+            </div>
+
+            {/* Column 3: SNP In Parliament */}
+            <div className="flex flex-col gap-3 text-left shrink-0 min-w-[140px] md:min-w-0">
+              <h3 className="font-extrabold text-[#E87B35] text-base uppercase tracking-wider whitespace-nowrap">SNP In Parliament</h3>
+              <ul className="flex flex-col gap-2 text-sm text-slate-300 font-semibold mt-1">
+                <li><a href="#" className="hover:text-[#E87B35]">Lok Sabha Members</a></li>
+                <li><a href="#" className="hover:text-[#E87B35]">Rajya Sabha Members</a></li>
+                <li><a href="#" className="hover:text-[#E87B35]">Union Council of Ministers</a></li>
+              </ul>
+            </div>
+
+            {/* Column 5: Legal & Policies */}
+            <div className="flex flex-col gap-3 text-left shrink-0 min-w-[140px] md:min-w-0">
+              <h3 className="font-extrabold text-[#E87B35] text-base uppercase tracking-wider whitespace-nowrap">LEGAL & POLICIES</h3>
+              <ul className="flex flex-col gap-2 text-sm text-slate-300 font-semibold mt-1">
+                <li><a href="#" className="hover:text-[#E87B35]">Privacy Policies</a></li>
+                <li><a href="#" className="hover:text-[#E87B35]">Disclaimer</a></li>
+                <li><a href="#" className="hover:text-[#E87B35]">Constitution</a></li>
+                <li><a href="#" className="hover:text-[#E87B35]">Manifesto</a></li>
               </ul>
             </div>
 
