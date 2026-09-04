@@ -31,8 +31,8 @@ export default function OutingPlanner() {
         {/* Left Side: Copywriting Content */}
         <div className="lg:col-span-6 text-white flex flex-col items-center lg:items-start justify-center">
           <div className="inline-block bg-white px-5 py-2.5 rounded-xl shadow-lg border border-purple-100">
-            <span className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-purple-700 uppercase tracking-wide">
-              NOTICE BOARD
+            <span className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-purple-700 tracking-wide">
+              Party Notice Board
             </span>
           </div>
         </div>
