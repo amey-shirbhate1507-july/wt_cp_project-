@@ -13,7 +13,7 @@ export default function IssuesPage() {
     : mockIssues.filter(issue => issue.category === activeCategory);
 
   return (
-    <div className="min-h-screen bg-[#f9f8f4] flex flex-col">
+    <div className="min-h-screen bg-[#f2f1f9] flex flex-col">
       {/* Spacer for fixed appbar */}
       <div className="pt-20">
         <Appbar />
@@ -21,9 +21,9 @@ export default function IssuesPage() {
 
       <main className="flex-grow pb-20">
         {/* Header Section */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 text-center bg-[#eae8dd]">
-          <h1 className="text-5xl md:text-6xl font-black text-[#2f2b2b] mb-4 tracking-tight">
-            Latest <span className="font-serif italic text-gray-700 font-light">Issues.</span>
+        <section className="py-16 px-4 sm:px-6 lg:px-8 text-center bg-white shadow-sm border-b border-gray-100">
+          <h1 className="text-5xl md:text-6xl font-black text-indigo-900 mb-4 tracking-tight">
+            Latest <span className="font-serif italic text-indigo-600 font-light">Issues.</span>
           </h1>
           <p className="text-lg text-gray-700 max-w-2xl mx-auto font-medium">
             Every issue raised is a small act of rebellion. Browse, vote, comment, or raise your own.
@@ -37,17 +37,17 @@ export default function IssuesPage() {
               <button
                 key={category}
                 onClick={() => setActiveCategory(category)}
-                className={`px-4 py-2 text-xs md:text-sm font-bold border-2 transition-all shadow-sm ${
+                className={`px-4 py-2 text-xs md:text-sm font-bold border transition-all shadow-sm ${
                   activeCategory === category
-                    ? 'bg-[#5c2438] text-white border-[#5c2438]'
-                    : 'bg-[#e2dfd3] text-gray-800 border-gray-300 hover:bg-[#d6d2c4]'
+                    ? 'bg-indigo-600 text-white border-indigo-600'
+                    : 'bg-white text-indigo-900 border-indigo-200 hover:bg-indigo-50'
                 }`}
                 style={{ borderRadius: '4px' }}
               >
                 {category}
               </button>
             ))}
-            <button className="px-5 py-2 text-xs md:text-sm font-bold bg-[#1a1a1a] text-white border-2 border-[#1a1a1a] hover:bg-black transition-all shadow-sm rounded">
+            <button className="px-5 py-2 text-xs md:text-sm font-bold bg-indigo-900 text-white border border-indigo-900 hover:bg-indigo-800 transition-all shadow-sm rounded">
               + RAISE ISSUE
             </button>
           </div>
@@ -59,20 +59,20 @@ export default function IssuesPage() {
             {filteredIssues.map((issue) => (
               <div 
                 key={issue.id} 
-                className="break-inside-avoid bg-[#f4f3ec] border-2 border-gray-300 p-6 rounded-md shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group"
+                className="break-inside-avoid bg-white border border-indigo-100 p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group"
               >
                 {/* Status Bar */}
                 <div className="absolute top-0 left-0 w-full h-1 bg-gray-200">
                   {issue.votesProgress && (
                     <div 
-                      className="h-full bg-orange-400" 
+                      className="h-full bg-indigo-500" 
                       style={{ width: `${(issue.votesProgress.current / issue.votesProgress.target) * 100}%` }}
                     />
                   )}
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 mb-4 mt-2">
-                  <span className="text-xs font-bold text-[#b45d46] uppercase tracking-wide flex items-center">
+                  <span className="text-xs font-bold text-indigo-600 uppercase tracking-wide flex items-center">
                     <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
                     </svg>
@@ -80,13 +80,13 @@ export default function IssuesPage() {
                   </span>
                   
                   {issue.votesProgress && (
-                    <span className="text-xs font-bold bg-[#e8e4d9] text-gray-700 px-2 py-0.5 rounded">
+                    <span className="text-xs font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded">
                       {issue.votesProgress.current}/{issue.votesProgress.target}
                     </span>
                   )}
 
                   {issue.status && (
-                    <span className="text-xs font-bold text-orange-600 bg-[#fdecd5] px-2 py-0.5 rounded ml-auto">
+                    <span className="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded ml-auto">
                       {issue.status}
                     </span>
                   )}
@@ -102,7 +102,7 @@ export default function IssuesPage() {
 
                 <div className="flex items-center justify-between pt-4 border-t border-gray-300/50">
                   <div className="flex items-center space-x-2">
-                    <div className="w-8 h-8 rounded-full bg-gray-300 flex items-center justify-center text-gray-700 font-bold text-xs shadow-inner">
+                    <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 font-bold text-xs shadow-inner">
                       {issue.author.charAt(0)}
                     </div>
                     <div>
