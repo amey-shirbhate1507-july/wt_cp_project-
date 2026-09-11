@@ -11,6 +11,7 @@ import VideoTravelBlogs from '@/app/components/VideoTravelBlogs';
 import EmergencyART from '@/app/components/Emergency-ART';
 import Explore from '@/app/components/Explore';
 //import Businesspartner from '@/app/components/Businesspartner';
+import TrendingIssues from '@/app/components/TrendingIssues';
 import Appbar from "./components/screens/Appbar";
 import Categories from "./components/screens/Categories";
 import Donation from '@/app/components/Donation';
@@ -54,6 +55,7 @@ function MainHomePage() {
       <SDGGrid />
       <OutingPlanner />
       <Explore />
+      <TrendingIssues />
       <Testimonial />
       <Reviews />
       <FaqSection />
