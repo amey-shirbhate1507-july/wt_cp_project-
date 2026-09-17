@@ -61,12 +61,12 @@ export default function DonationPage() {
   return (
     <div className="flex flex-col bg-[#f2f1f9] pt-0 pb-6 md:pt-0 md:pb-6">
       <div className="w-full">
-        <h2 className="text-3xl sm:text-4xl font-bold text-center text-indigo-800 mb-8 px-4 md:px-10">
+        <h2 className="text-3xl sm:text-4xl font-bold text-center text-indigo-800 mt-6 md:mt-8 mb-8 px-4 md:px-10">
           Our Projects
         </h2>
 
         <div className="relative">
-          <button
+          <button suppressHydrationWarning
             onClick={() => scroll('left')}
             aria-label="Scroll campaigns left"
             title="Scroll campaigns left"
@@ -114,7 +114,7 @@ export default function DonationPage() {
                     </div>
 
                     {/* Share button — stops propagation so card click doesn't also trigger */}
-                    <button
+                    <button suppressHydrationWarning
                       onClick={(e) => {
                         e.stopPropagation();
                         if (navigator.share) {
@@ -157,7 +157,7 @@ export default function DonationPage() {
                         <span>{item.daysLeft} days left</span>
                       </div>
 
-                      <button
+                      <button suppressHydrationWarning
                         onClick={(e) => {
                           e.stopPropagation();
                           router.push(`/donation/${item.id}`);
@@ -173,7 +173,7 @@ export default function DonationPage() {
             })}
           </div>
 
-          <button
+          <button suppressHydrationWarning
             onClick={() => scroll('right')}
             aria-label="Scroll campaigns right"
             title="Scroll campaigns right"

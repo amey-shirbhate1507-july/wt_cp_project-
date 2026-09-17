@@ -46,16 +46,16 @@ function MainHomePage() {
       </div>
       <OurJourney />
       <Rank />
+      <OutingPlanner />
+      <TrendingIssues />
+      <EmergencyART />
       <Donation />
-      <VideoTravelBlogs />
       {/* <Businesspartner /> */}
       {/* <Vehicle />     */}
       {/* <Popular /> */}
-      <EmergencyART />
       <SDGGrid />
-      <OutingPlanner />
       <Explore />
-      <TrendingIssues />
+      <VideoTravelBlogs />
       <Testimonial />
       <Reviews />
       <FaqSection />

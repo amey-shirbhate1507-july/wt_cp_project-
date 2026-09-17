@@ -69,6 +69,7 @@ export default function IconSection() {
           return (
             <div
               key={index}
+              suppressHydrationWarning
               className={`
                cursor-pointer relative group
                flex flex-col items-center justify-center

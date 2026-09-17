@@ -76,7 +76,7 @@ const FaqItem = memo(
         initial={false}
         className="mb-6 bg-white border border-gray-200 rounded-2xl shadow hover:shadow-lg transition duration-300"
       >
-        <button
+        <button suppressHydrationWarning
           onClick={toggle}
           aria-expanded={isOpen}
           aria-controls={`faq-answer-${index}`}

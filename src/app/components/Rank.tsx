@@ -68,7 +68,7 @@ export default function Rank() {
 
         <div className="relative">
           {/* Left Navigation Chevron Button */}
-          <button
+          <button suppressHydrationWarning
             onClick={() => scroll('left')}
             className="absolute -left-2 sm:-left-4 top-1/2 -translate-y-1/2 z-10 bg-white border border-slate-200/80 shadow-md w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-50 transition active:scale-95"
             aria-label="Scroll left"
@@ -128,7 +128,7 @@ export default function Rank() {
           </div>
 
           {/* Right Navigation Chevron Button */}
-          <button
+          <button suppressHydrationWarning
             onClick={() => scroll('right')}
             className="absolute -right-2 sm:-right-4 top-1/2 -translate-y-1/2 z-10 bg-white border border-slate-200/80 shadow-md w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-50 transition active:scale-95"
             aria-label="Scroll right"

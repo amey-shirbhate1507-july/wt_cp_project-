@@ -277,6 +277,7 @@ export default function OurJourney() {
           <button
             onClick={goPrev}
             aria-label="Previous timeline event"
+            suppressHydrationWarning
             className="p-2 sm:p-3 rounded-full bg-gray-200 text-black hover:bg-orange-500 hover:text-white transition shadow-md"
           >
             <ChevronLeft size={20} />
@@ -284,6 +285,7 @@ export default function OurJourney() {
           <button
             onClick={goNext}
             aria-label="Next timeline event"
+            suppressHydrationWarning
             className="p-2 sm:p-3 rounded-full bg-gray-200 text-black hover:bg-orange-500 hover:text-white transition shadow-md"
           >
             <ChevronRight size={20} />
@@ -292,7 +294,7 @@ export default function OurJourney() {
 
         <div className="flex gap-6 overflow-x-auto px-3 sm:px-4 w-full max-w-4xl mx-auto scrollbar-hide">
           {timelineData.map((item, index) => (
-            <button
+            <button suppressHydrationWarning
               key={index}
               ref={(el) => {
               yearRefs.current[index] = el;
@@ -587,14 +589,14 @@ export default function OurJourney() {
 //       <div className="absolute bottom-0 w-full flex flex-col items-center pb-6 sm:pb-8 md:pb-10 z-20">
       
 //         <div className="flex gap-3 sm:gap-4 mb-3 sm:mb-4">
-//           <button
+//           <button suppressHydrationWarning
 //             onClick={goPrev}
 //             aria-label="Previous timeline event"
 //             className="p-2 sm:p-3 rounded-full bg-gray-200 hover:bg-orange-500 hover:text-white transition shadow-md"
 //           >
 //             <ChevronLeft size={20} />
 //           </button>
-//           <button
+//           <button suppressHydrationWarning
 //             onClick={goNext}
 //             aria-label="Next timeline event"
 //             className="p-2 sm:p-3 rounded-full bg-gray-200 hover:bg-orange-500 hover:text-white transition shadow-md"
@@ -606,7 +608,7 @@ export default function OurJourney() {
       
 //         <div className="flex gap-6 overflow-x-auto px-3 sm:px-4 w-full max-w-4xl mx-auto scrollbar-hide">
 //           {timelineData.map((item, index) => (
-//             <button
+//             <button suppressHydrationWarning
 //               key={index}
 //               onClick={() => setActiveIndex(index)}
 //               title={item.subtitle}

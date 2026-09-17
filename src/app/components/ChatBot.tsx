@@ -74,11 +74,11 @@ export default function ChatBot() {
       {open && (
         <div className="fixed bottom-24 right-6 w-80 bg-white shadow-xl rounded-2xl overflow-hidden z-50 animate-slide-up">
           <div className="flex justify-between items-center px-4 py-2 bg-gray-100 border-b">
-            <span className="font-semibold text-sm"><p>It&apos;s a chatbot</p></span>
-            <button onClick={toggleChat} className="text-gray-600">✕</button>
+            <span className="font-semibold text-base text-gray-900">It&apos;s a chatbot</span>
+            <button suppressHydrationWarning onClick={toggleChat} className="text-gray-600">✕</button>
           </div>
 
-          <div className="p-3 space-y-2 max-h-72 overflow-y-auto text-sm">
+          <div className="p-3 space-y-2 max-h-72 overflow-y-auto text-base">
             {messages.map((msg, idx) => (
               <div
                 key={idx}
@@ -114,9 +114,9 @@ export default function ChatBot() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
-              className="flex-grow px-3 py-2 text-sm border rounded-md outline-none"
+              className="flex-grow px-3 py-2 text-base text-gray-900 border rounded-md outline-none placeholder-gray-500"
             />
-            <button
+            <button suppressHydrationWarning
               onClick={handleSend}
               className="bg-green-600 text-white px-4 py-1 rounded-md text-sm"
             >

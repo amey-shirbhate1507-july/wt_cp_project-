@@ -102,7 +102,7 @@ export default function Reviews() {
         </div>
 
         <div className="w-full lg:w-[78%] relative flex items-center px-12">
-          <button
+          <button suppressHydrationWarning
             onClick={() => scroll('left')}
             className="absolute left-2 bg-white p-2 rounded-full shadow-md hover:bg-gray-100 transition z-10"
             aria-label="Previous review"
@@ -172,7 +172,7 @@ export default function Reviews() {
             ))}
           </div>
 
-          <button
+          <button suppressHydrationWarning
             onClick={() => scroll('right')}
             className="absolute right-2 bg-white p-2 rounded-full shadow-md hover:bg-gray-100 transition z-10"
             aria-label="Next review"

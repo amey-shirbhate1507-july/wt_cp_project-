@@ -144,7 +144,7 @@ export default function Navbar() {
           {/* Right side: hamburger on mobile | login always */}
           <div className="flex items-center gap-3">
             {/* Hamburger — mobile only */}
-            <button
+            <button suppressHydrationWarning
               onClick={openMenu}
               className="sm:hidden flex flex-col justify-center items-center gap-[5px] w-9 h-9 rounded-lg hover:bg-slate-100 transition"
               aria-label="Open menu"
@@ -187,7 +187,7 @@ export default function Navbar() {
             className="object-contain cursor-pointer"
             onClick={redirectToStartPage}
           />
-          <button
+          <button suppressHydrationWarning
             onClick={closeMenu}
             className="flex h-8 w-8 items-center justify-center rounded-full bg-red-500 text-white hover:bg-red-600 active:bg-red-700 transition"
             aria-label="Close menu"
@@ -202,7 +202,7 @@ export default function Navbar() {
           style={{ WebkitOverflowScrolling: 'touch' }}
         >
           {navItems.map((item, i) => (
-            <button
+            <button suppressHydrationWarning
               key={i}
               onClick={() => {
                 closeMenu();

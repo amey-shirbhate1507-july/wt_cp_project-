@@ -67,7 +67,7 @@ const Explore = () => {
       </h2>
 
       <div className="relative px-12">
-        <button
+        <button suppressHydrationWarning
           onClick={() => scroll('left')}
           className="absolute left-2 top-1/2 -translate-y-1/2 z-10 bg-white p-2 rounded-full shadow-md hover:bg-gray-200"
         >
@@ -94,7 +94,7 @@ const Explore = () => {
           ))}
         </div>
 
-        <button
+        <button suppressHydrationWarning
           onClick={() => scroll('right')}
           className="absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-white p-2 rounded-full shadow-md hover:bg-gray-200"
         >

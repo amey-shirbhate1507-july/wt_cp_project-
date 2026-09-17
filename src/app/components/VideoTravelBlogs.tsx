@@ -40,19 +40,19 @@ const VideoTravelBlogs = () => {
       </h2>
 
       <div className="relative px-12">
-        <button
-          onClick={() => scroll('left')}
-          className="absolute left-2 top-1/2 -translate-y-1/2 z-10 bg-white p-2 rounded-full shadow-md hover:bg-gray-200"
-          aria-label="Scroll left"
-        >
-          <ChevronLeft className="text-black" />
-        </button>
+          <button suppressHydrationWarning
+            onClick={() => scroll('left')}
+            className="absolute left-2 top-1/2 -translate-y-1/2 z-10 bg-white p-2 rounded-full shadow-md hover:bg-gray-200"
+            aria-label="Scroll left"
+          >
+            <ChevronLeft className="text-black" />
+          </button>
 
-        <div
-          ref={scrollRef}
-          className="flex gap-4 overflow-x-auto px-0 scrollbar-hide scroll-smooth justify-start xl:justify-center snap-x snap-mandatory scroll-pl-0 scroll-pr-0"
-        >
-          {countries.map(({ name, image }) => (
+          <div
+            ref={scrollRef}
+            className="flex gap-4 overflow-x-auto px-0 scrollbar-hide scroll-smooth justify-start xl:justify-center snap-x snap-mandatory scroll-pl-0 scroll-pr-0"
+          >
+            {countries.map(({ name, image }) => (
             <div
               key={name}
               className="w-full sm:w-[210px] sm:min-w-[210px] flex-shrink-0 rounded-2xl overflow-hidden shadow-md bg-white pb-3 snap-center"
@@ -67,9 +67,9 @@ const VideoTravelBlogs = () => {
               <div className="text-center mt-2 font-semibold text-indigo-900">{name}</div>
             </div>
           ))}
-        </div>
+          </div>
 
-        <button
+        <button suppressHydrationWarning
           onClick={() => scroll('right')}
           className="absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-white p-2 rounded-full shadow-md hover:bg-gray-200"
           aria-label="Scroll right"

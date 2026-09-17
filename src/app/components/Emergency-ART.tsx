@@ -49,7 +49,7 @@ const ContactSection = () => {
           </div>
 
           <div className="flex justify-center">
-            <button
+            <button suppressHydrationWarning
               type="submit"
               className="w-1/2 text-white font-bold py-2.5 rounded-md transition-transform hover:scale-105"
               style={{

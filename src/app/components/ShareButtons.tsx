@@ -62,7 +62,7 @@ export default function ShareButtons({ url, title, className = '' }: ShareButton
   return (
     <div className={`relative inline-block w-full ${className}`} ref={dropdownRef}>
       {/* Unified Trigger Button - Styled as off-white and rounded-full */}
-      <button
+      <button suppressHydrationWarning
         onClick={() => setIsOpen(!isOpen)}
         className="w-full bg-[#f8fafc] hover:bg-[#f1f5f9] text-slate-800 border border-slate-200/80 font-extrabold text-sm py-3.5 px-4 rounded-full shadow transition-all duration-200 flex items-center justify-center gap-2 relative overflow-hidden"
       >
@@ -79,7 +79,7 @@ export default function ShareButtons({ url, title, className = '' }: ShareButton
 
           <div className="grid grid-cols-2 gap-2 mt-1">
             {/* WhatsApp */}
-            <button
+            <button suppressHydrationWarning
               onClick={() => handleShare('whatsapp')}
               className="flex items-center gap-2 p-2.5 rounded-lg text-xs font-bold text-white bg-[#25D366] hover:bg-[#20ba59] transition-colors"
             >
@@ -88,7 +88,7 @@ export default function ShareButtons({ url, title, className = '' }: ShareButton
             </button>
 
             {/* Facebook */}
-            <button
+            <button suppressHydrationWarning
               onClick={() => handleShare('facebook')}
               className="flex items-center gap-2 p-2.5 rounded-lg text-xs font-bold text-white bg-[#1877F2] hover:bg-[#1565d8] transition-colors"
             >
@@ -97,7 +97,7 @@ export default function ShareButtons({ url, title, className = '' }: ShareButton
             </button>
 
             {/* Twitter/X */}
-            <button
+            <button suppressHydrationWarning
               onClick={() => handleShare('twitter')}
               className="flex items-center gap-2 p-2.5 rounded-lg text-xs font-bold text-white bg-[#000000] hover:bg-[#222222] transition-colors"
             >
@@ -106,7 +106,7 @@ export default function ShareButtons({ url, title, className = '' }: ShareButton
             </button>
 
             {/* Instagram Fallback */}
-            <button
+            <button suppressHydrationWarning
               onClick={() => handleShare('instagram')}
               className="flex items-center gap-2 p-2.5 rounded-lg text-xs font-bold text-white bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] hover:opacity-95 transition-opacity"
             >

@@ -82,14 +82,13 @@ export default function Login() {
     };
 
     return (
-        <div className='bg-[#eeeeee] min-h-screen flex items-center justify-center p-4 overflow-auto'>
-            <div className='w-full max-w-sm flex flex-col items-center justify-center'>
-                <form className='w-full px-6 py-8 shadow-xl hover:shadow-2xl rounded-2xl bg-white flex flex-col items-center justify-center transition-shadow duration-150'>
-                    <div className='text-center mb-1 flex flex-col justify-center items-center'>
-                        <Link className='justify-center flex' href="/">
-                            <img src="images/sanjivani-logo.png" className='w-[70%] h-auto' alt="Sanjivani Logo" />
+        <div className='bg-[#eeeeee] min-h-[100dvh] w-full flex items-center justify-center p-4 overflow-y-auto'>
+            <div className='w-full max-w-sm mx-auto flex flex-col items-center justify-center'>
+                <form className='w-full px-6 py-8 shadow-xl hover:shadow-2xl rounded-2xl bg-white flex flex-col items-center justify-center transition-shadow duration-150 mx-auto'>
+                    <div className='text-center mb-6 flex flex-col justify-center items-center w-full'>
+                        <Link className='justify-center flex w-full' href="/">
+                            <img src="images/sanjivani-logo.png" className='w-[70%] max-w-[220px] mx-auto h-auto' alt="Sanjivani Logo" />
                         </Link>
-                        
                     </div>
 
                     {formType === "login" && (

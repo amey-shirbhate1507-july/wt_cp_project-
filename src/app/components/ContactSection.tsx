@@ -164,7 +164,7 @@ export default function VoterSignUp() {
                 </select>
               </div>
 
-              <button
+              <button suppressHydrationWarning
                 type="submit"
                 className="btn btn-primary w-full gap-2"
                 disabled={submitted}

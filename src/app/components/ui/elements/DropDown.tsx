@@ -56,7 +56,7 @@ export default function DropDown({
                 {name && <p className="text-gray-500 text-xs">{name}</p>}
             </div>
 
-            <button
+            <button suppressHydrationWarning
                 type="button"
                 onClick={() => setOpen(prev => !prev)}
                 aria-haspopup="listbox"
