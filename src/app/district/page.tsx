@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
-import Link from 'next/link';
 import { Info, MapPin, Search, Users, Home, ClipboardList } from 'lucide-react';
 import Navbar from '@/app/components/sections/Navbar';
 import Footer from '@/app/components/Footer';
@@ -50,10 +49,10 @@ function DistrictContent() {
       <Navbar />
 
       {/* Main Container with top padding for fixed Navbar */}
-      <main className="flex-1 relative z-10 pt-20 pb-16 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto w-full flex flex-col items-center">
+      <main className="flex-1 relative z-10 pt-16 sm:pt-20 pb-16 px-3 sm:px-6 md:px-12 max-w-7xl mx-auto w-full flex flex-col items-center">
 
         {/* Header / Selection Info Badge */}
-        <div className="text-center mt-12 mb-4 flex flex-col items-center">
+        <div className="text-center mt-2 sm:mt-4 mb-2 sm:mb-3 flex flex-col items-center">
           <div className="inline-flex items-center gap-2 bg-white border border-slate-200 rounded-full px-4 py-1.5 text-xs text-slate-700 shadow-md backdrop-blur-md">
             <Info className="w-4 h-4 text-blue-600 shrink-0" />
             <span className="font-extrabold uppercase tracking-wider text-slate-800">
@@ -65,10 +64,10 @@ function DistrictContent() {
         </div>
 
         {/* ── 1. Interactive Maharashtra District Map (Plain Background, No Bounding Card) ── */}
-        <div className="w-full h-[550px] sm:h-[650px] md:h-[700px] flex items-center justify-center relative -mt-6 mb-0">
+        <div className="w-full max-w-4xl mx-auto flex items-center justify-center relative my-0 sm:my-2">
           <svg
-            viewBox="0 0 800 650"
-            className="w-full h-full drop-shadow-[0_8px_24px_rgba(15,23,42,0.06)] select-none transition-transform duration-500"
+            viewBox="-55 35 835 595"
+            className="w-full h-auto max-h-[58vh] sm:max-h-[70vh] drop-shadow-[0_8px_24px_rgba(15,23,42,0.06)] select-none transition-transform duration-500"
             xmlns="http://www.w3.org/2000/svg"
           >
             {/* Base Layer for All Districts */}
@@ -276,18 +275,18 @@ function DistrictContent() {
                     </p>
                   </div>
 
-                  <div className="mt-3 pt-3 border-t border-slate-100 flex justify-between items-center text-xs text-slate-500 px-1">
-                    <div className="flex items-center gap-1.5" title="Population">
-                      <Users className="w-3.5 h-3.5 text-slate-400" /> 
-                      <span className="font-semibold text-slate-700">{(district.name.length * 1.2 + 5).toFixed(1)}M</span>
+                  <div className="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2 whitespace-nowrap px-0.5">
+                    <div className="flex items-center gap-1.5 min-w-0" title="Population">
+                      <Users className="w-4 h-4 text-slate-500 shrink-0" /> 
+                      <span className="font-bold text-slate-800 text-[13px] sm:text-sm">{(district.name.length * 1.2 + 5).toFixed(1)}M</span>
                     </div>
-                    <div className="flex items-center gap-1.5" title="Villages">
-                      <Home className="w-3.5 h-3.5 text-slate-400" /> 
-                      <span className="font-semibold text-slate-700">{district.name.length * 145 + 120}</span>
+                    <div className="flex items-center gap-1.5 min-w-0" title="Villages">
+                      <Home className="w-4 h-4 text-slate-500 shrink-0" /> 
+                      <span className="font-bold text-slate-800 text-[13px] sm:text-sm">{district.name.length * 145 + 120}</span>
                     </div>
-                    <div className="flex items-center gap-1.5" title="Projects">
-                      <ClipboardList className="w-3.5 h-3.5 text-slate-400" /> 
-                      <span className="font-semibold text-blue-600">{(district.name.length % 7) + 12}</span>
+                    <div className="flex items-center gap-1.5 min-w-0" title="Projects">
+                      <ClipboardList className="w-4 h-4 text-slate-500 shrink-0" /> 
+                      <span className="font-bold text-blue-600 text-[13px] sm:text-sm">{(district.name.length % 7) + 12}</span>
                     </div>
                   </div>
                 </div>

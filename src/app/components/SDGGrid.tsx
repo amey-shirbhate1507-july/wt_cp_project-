@@ -4,6 +4,7 @@ import Image from 'next/image';
 import React from 'react';
 
 const goals = [
+  { id: 0, title: 'Sustainable Development Goals', color: 'bg-[#007dbb]', image: '/images/Popular/sdg18.jpg', isOverview: true },
   { id: 1, title: 'No Poverty', color: 'bg-[#e5243b]', image: '/images/Popular/sdg1.jpg' },
   { id: 2, title: 'Zero Hunger', color: 'bg-[#dda63a]', image: '/images/Popular/sdg2.jpg' },
   { id: 3, title: 'Good Health and Well-being', color: 'bg-[#4c9f38]', image: '/images/Popular/sdg3.jpg' },
@@ -21,7 +22,6 @@ const goals = [
   { id: 15, title: 'Life on Land', color: 'bg-[#56c02b]', image: '/images/Popular/sdg15.jpg' },
   { id: 16, title: 'Peace, Justice and Strong Institutions', color: 'bg-[#00689d]', image: '/images/Popular/sdg16.jpg' },
   { id: 17, title: 'Partnerships for the Goals', color: 'bg-[#19486a]', image: '/images/Popular/sdg17.jpg' },
-  { id: 18, title: 'SDG Goals Overview', color: 'bg-[#19486a]', image: '/images/Popular/sdg18.jpg' },
 ];
 
 export default function SDGGrid() {
@@ -49,13 +49,14 @@ export default function SDGGrid() {
                   src={goal.image}
                   alt={goal.title}
                   fill
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
                   className="object-cover"
                 />
               </div>
 
               {/* Hover/Active overlay card */}
               <div className={`absolute inset-0 ${goal.color} opacity-0 group-hover:opacity-95 flex flex-col justify-center items-center text-white text-center p-3 transition-opacity duration-300`}>
-                <p className="text-2xl font-black">Goal {goal.id}</p>
+                <p className="text-xl sm:text-2xl font-black">{goal.isOverview ? 'UN SDGs' : `Goal ${goal.id}`}</p>
                 <p className="text-xs sm:text-sm mt-2 font-bold px-1">{goal.title}</p>
               </div>
             </div>

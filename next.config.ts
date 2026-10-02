@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
     qualities: [75, 100],
   },
   allowedDevOrigins: [
+    '10.240.36.38',
+    '10.240.36.38:3000',
     '192.168.1.7',
     '192.168.1.7:3000',
     'localhost',
