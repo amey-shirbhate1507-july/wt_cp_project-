@@ -1,4 +1,4 @@
-﻿node_modules/
+node_modules/
 .next/
 dist/
 build/
@@ -17,3 +17,4 @@ Thumbs.db
 **/public/ngo-banner-next/assets/js/
 **/public/ngo-banner-next/assets/images/
 **/ngo-banner-next/node_modules/
+*.tsbuildinfo
