@@ -11,14 +11,21 @@ export async function GET() {
 
     return NextResponse.json({ 
       success: true, 
-      message: 'Successfully connected to XAMPP MySQL database! 🎉' 
+      message: 'Successfully connected to MySQL database! 🎉',
+      config: {
+        host: process.env.DB_HOST || 'localhost',
+        port: process.env.DB_PORT || 3306,
+        user: process.env.DB_USER || 'root',
+        database: process.env.DB_NAME || 'sanjivani_db'
+      }
     });
   } catch (error: any) {
     console.error('Database connection error:', error);
     return NextResponse.json({ 
       success: false, 
       message: 'Failed to connect to the database.',
-      error: error.message
+      error: error.message,
+      troubleshooting: 'Please check your .env.local file credentials and make sure your MySQL server is running and the database exists.'
     }, { status: 500 });
   }
 }
