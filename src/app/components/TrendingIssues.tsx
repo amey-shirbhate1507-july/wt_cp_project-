@@ -1,14 +1,34 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { mockIssues } from '@/app/data/mockIssues';
 
 export default function TrendingIssues() {
-  // Get top 3 issues by upvotes
-  const trendingIssues = [...mockIssues]
-    .sort((a, b) => b.upvotes - a.upvotes)
-    .slice(0, 3);
+  const [trendingIssues, setTrendingIssues] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchIssues() {
+      try {
+        const res = await fetch('/api/issues');
+        if (res.ok) {
+          const data = await res.json();
+          // Sort by upvotes (if needed) or just take top 3
+          const sorted = data.sort((a: any, b: any) => b.upvotes - a.upvotes).slice(0, 3);
+          setTrendingIssues(sorted);
+        }
+      } catch (error) {
+        console.error("Failed to fetch trending issues", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchIssues();
+  }, []);
+
+  if (loading) {
+    return <div className="py-20 text-center">Loading trending issues...</div>;
+  }
 
   return (
     <section className="pt-16 pb-4 bg-[#f2f1f9] relative">
@@ -67,7 +87,9 @@ export default function TrendingIssues() {
                   </div>
                   <div className="flex flex-col">
                     <span className="text-xs font-semibold text-gray-900">{issue.author}</span>
-                    <span className="text-xs text-gray-500">{issue.timeAgo}</span>
+                    <span className="text-xs text-gray-500">
+                      {issue.created_at ? new Date(issue.created_at).toLocaleDateString() : issue.timeAgo || 'Just now'}
+                    </span>
                   </div>
                 </div>
                 

@@ -1,18 +1,28 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 
 export default function OutingPlanner() {
-  const notices = [
-    { id: 1, date: '15 Oct', title: 'Annual General Meeting scheduled at the Headquarters' },
-    { id: 2, date: '12 Oct', title: 'Blood Donation Camp organized in District A this weekend' },
-    { id: 3, date: '10 Oct', title: 'New Youth Wing recruitment drive starts next week' },
-    { id: 4, date: '08 Oct', title: 'Press conference by the Party President at 4 PM today' },
-    { id: 5, date: '05 Oct', title: 'Volunteer training program dates announced for all state units' },
-    { id: 6, date: '02 Oct', title: 'Policy draft on agriculture released for public feedback' },
-    { id: 7, date: '28 Sep', title: 'Women\'s Wing march for equality on Sunday' },
-    { id: 8, date: '25 Sep', title: 'Local committee elections results declared across 5 districts' },
-  ];
+  const [notices, setNotices] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchNotices();
+  }, []);
+
+  const fetchNotices = async () => {
+    try {
+      const res = await fetch('/api/notices');
+      if (res.ok) {
+        const data = await res.json();
+        setNotices(data);
+      }
+    } catch (error) {
+      console.error("Failed to fetch notices", error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <section className="relative w-full overflow-hidden bg-slate-900">
@@ -40,15 +50,20 @@ export default function OutingPlanner() {
         {/* Right Side: Scrolling Notices */}
         <div className="lg:col-span-6 bg-black/40 border border-white/20 rounded-2xl p-4 sm:p-6 backdrop-blur-md shadow-2xl h-[350px] overflow-hidden flex flex-col">
           <div className="flex-1 overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-purple-500 scrollbar-track-white/10 space-y-4">
-            {notices.map((notice) => (
-              <div key={notice.id} className="bg-white/10 p-4 rounded-lg border border-white/10 hover:bg-white/20 transition-colors">
-                <div className="text-[#E87B35] font-bold text-xs mb-1 uppercase tracking-wider">{notice.date}</div>
-                <div className="text-white font-semibold text-sm sm:text-base">{notice.title}</div>
-              </div>
-            ))}
+            {loading ? (
+              <div className="text-white text-center py-10">Loading notices...</div>
+            ) : notices.length === 0 ? (
+              <div className="text-white/70 text-center py-10">No notices posted yet.</div>
+            ) : (
+              notices.map((notice) => (
+                <div key={notice.id} className="bg-white/10 p-4 rounded-lg border border-white/10 hover:bg-white/20 transition-colors">
+                  <div className="text-[#E87B35] font-bold text-xs mb-1 uppercase tracking-wider">{notice.date_label || notice.date}</div>
+                  <div className="text-white font-semibold text-sm sm:text-base">{notice.title}</div>
+                </div>
+              ))
+            )}
           </div>
         </div>
-
       </div>
     </section>
   );

@@ -277,15 +277,15 @@ function DistrictContent() {
 
                   <div className="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2 whitespace-nowrap px-0.5">
                     <div className="flex items-center gap-1.5 min-w-0" title="Population">
-                      <Users className="w-4 h-4 text-slate-500 shrink-0" /> 
+                      <Users className="w-4 h-4 text-slate-500 shrink-0" />
                       <span className="font-bold text-slate-800 text-[13px] sm:text-sm">{(district.name.length * 1.2 + 5).toFixed(1)}M</span>
                     </div>
                     <div className="flex items-center gap-1.5 min-w-0" title="Villages">
-                      <Home className="w-4 h-4 text-slate-500 shrink-0" /> 
+                      <Home className="w-4 h-4 text-slate-500 shrink-0" />
                       <span className="font-bold text-slate-800 text-[13px] sm:text-sm">{district.name.length * 145 + 120}</span>
                     </div>
                     <div className="flex items-center gap-1.5 min-w-0" title="Projects">
-                      <ClipboardList className="w-4 h-4 text-slate-500 shrink-0" /> 
+                      <ClipboardList className="w-4 h-4 text-slate-500 shrink-0" />
                       <span className="font-bold text-blue-600 text-[13px] sm:text-sm">{(district.name.length % 7) + 12}</span>
                     </div>
                   </div>
