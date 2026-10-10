@@ -2,6 +2,9 @@
 
 import { Suspense, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
+import Image from 'next/image';
+import { useSelector } from 'react-redux';
+import { RootState } from '@/store';
 import Download from '@/app/components/Download';
 import FaqSection from '@/app/components/FaqSection';
 import Footer from '@/app/components/Footer';
@@ -26,6 +29,11 @@ import Rank from '@/app/components/Rank';
 import MapLandingPage from '@/app/components/MapLandingPage';
 
 function MainHomePage() {
+  const searchParams = useSearchParams();
+  const urlSection = searchParams ? searchParams.get('section') : null;
+  const reduxSection = useSelector((state: RootState) => state.section?.activeSection);
+  const activeSection = urlSection || reduxSection || 'home';
+
   // Force scroll to top on every mount so the page always
   // starts from the Appbar + slider, never mid-page
   useEffect(() => {
@@ -33,14 +41,60 @@ function MainHomePage() {
   }, []);
 
   return (
-    <div className="relative z-10 pt-11 overflow-x-hidden bg-[#f2f1f9]">
+    <div className="relative z-10 pt-[72px] sm:pt-[76px] overflow-x-hidden bg-[#f2f1f9]">
       <Appbar />
       <div className="w-full aspect-[1280/719] bg-[#f2f1f9] relative overflow-hidden">
-        <iframe
-          src="/ngo-banner-next/assets/menu-below-slider.html"
-          title="NGO Banner Next"
-          className="absolute inset-0 w-full h-full border-0"
-        />
+        {activeSection === 'shelter' ? (
+          <div className="relative w-full h-full">
+            <Image
+              src="/images/shelter.jpg"
+              alt="Safe Space. Better Lives. - Shelter"
+              fill
+              priority
+              quality={100}
+              className="w-full h-full object-cover object-top"
+            />
+          </div>
+        ) : activeSection === 'clothes' ? (
+          <div className="relative w-full h-full">
+            <Image
+              src="/images/clothes.jpg"
+              alt="Repair. Reuse. Restore. - Clothes"
+              fill
+              priority
+              quality={100}
+              className="w-full h-full object-cover object-top"
+            />
+          </div>
+        ) : activeSection === 'food' ? (
+          <div className="relative w-full h-full">
+            <Image
+              src="/images/food-banner.jpg"
+              alt="From Farm to Family. - Food"
+              fill
+              priority
+              quality={100}
+              className="w-full h-full object-cover object-top"
+            />
+          </div>
+        ) : activeSection === 'water' ? (
+          <div className="relative w-full h-full">
+            <Image
+              src="/images/water-banner.jpg"
+              alt="Clean Water. Dignified Lives. - Water"
+              fill
+              priority
+              quality={100}
+              className="w-full h-full object-cover object-top"
+            />
+          </div>
+        ) : (
+          <iframe
+            src="/ngo-banner-next/assets/menu-below-slider.html"
+            title="NGO Banner Next"
+            className="absolute inset-0 w-full h-full border-0"
+          />
+        )}
         {/* Mask any white bleed at iframe bottom */}
         <div className="absolute bottom-0 left-0 w-full h-4 bg-[#f2f1f9]" />
       </div>

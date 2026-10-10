@@ -1,9 +1,11 @@
 import { configureStore } from "@reduxjs/toolkit";
-import travelTypeReducer from "./travelTypeSlice";  // adjust path as needed
+import travelTypeReducer from "./travelTypeSlice";
+import sectionReducer from "./sectionSlice";
 
 export const store = configureStore({
   reducer: {
     travelType: travelTypeReducer,
+    section: sectionReducer,
   },
 });
 

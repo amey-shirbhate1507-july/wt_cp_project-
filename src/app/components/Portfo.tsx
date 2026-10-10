@@ -5,11 +5,14 @@ import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const cardData = [
+  { title: 'Clean Water Support', image: '/images/water-banner.jpg', buttonText: 'PROJECTS' },
+  { title: 'Food Distribution', image: '/images/food-banner.jpg', buttonText: 'PROJECTS' },
+  { title: 'Clothes Support', image: '/images/clothes.jpg', buttonText: 'PROJECTS' },
+  { title: 'Shelter Support', image: '/images/shelter.jpg', buttonText: 'PROJECTS' },
   { title: 'Education', image: '/images/banner/b2.jpg', buttonText: 'PROJECTS' },
   { title: 'Healthcare Support', image: '/images/banner/b3.jpg', buttonText: 'PROJECTS' },
   { title: 'Elderly Care', image: '/images/oldage1.jpg', buttonText: 'PROJECTS' },
   { title: 'Solar Energy', image: '/images/banner/b5.jpg', buttonText: 'PROJECTS' },
-  { title: 'Food Distribution', image: '/images/food1.jpg', buttonText: 'PROJECTS' },
   { title: 'Rural Infrastructure', image: '/images/Infrastr.jpeg', buttonText: 'PROJECTS' },
 ];
 

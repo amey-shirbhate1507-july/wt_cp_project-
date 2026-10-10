@@ -220,6 +220,25 @@ $(function() {
     flex: 0 0 10px !important;
     opacity: 1 !important;
   }
+
+  /* Fit shelter, clothes, food & water slide backgrounds properly pinned to top */
+  .shelter-slide img.ls-bg,
+  .clothes-slide img.ls-bg,
+  .food-slide img.ls-bg,
+  .water-slide img.ls-bg,
+  #slide-shelter img.ls-bg,
+  #slide-clothes img.ls-bg,
+  #slide-food img.ls-bg,
+  #slide-water img.ls-bg,
+  .ls-slide img[src*="shelter.jpg"],
+  .ls-slide img[src*="clothes.jpg"],
+  .ls-slide img[src*="food-banner.jpg"],
+  .ls-slide img[src*="water-banner.jpg"] {
+    top: 0px !important;
+    margin-top: 0px !important;
+    object-fit: cover !important;
+    object-position: top center !important;
+  }
 </style>
 </head>
 <body style="background: #f2f1f9; margin: 0; padding: 0;">
@@ -274,6 +293,26 @@ $(function() {
 		<!-- Slide 9 (Original Slide 6) -->
 		<div class="ls-slide" data-ls="transition3d:63;timeshift:-1000;">			
 			<img src="/images/login-bg.png" class="ls-bg" alt="Slide background">
+		</div>
+
+		<!-- Slide 10 (Shelter Slide) -->
+		<div class="ls-slide shelter-slide" id="slide-shelter" data-ls="transition3d:53;timeshift:-1000;">			
+			<img src="/images/shelter.jpg" class="ls-bg" alt="Safe Space. Better Lives. - Shelter">
+		</div>
+
+		<!-- Slide 11 (Clothes Slide) -->
+		<div class="ls-slide clothes-slide" id="slide-clothes" data-ls="transition3d:53;timeshift:-1000;">			
+			<img src="/images/clothes.jpg" class="ls-bg" alt="Repair. Reuse. Restore. - Clothes">
+		</div>
+
+		<!-- Slide 12 (Food Slide) -->
+		<div class="ls-slide food-slide" id="slide-food" data-ls="transition3d:53;timeshift:-1000;">			
+			<img src="/images/food-banner.jpg" class="ls-bg" alt="From Farm to Family. - Food">
+		</div>
+
+		<!-- Slide 13 (Water Slide) -->
+		<div class="ls-slide water-slide" id="slide-water" data-ls="transition3d:53;timeshift:-1000;">			
+			<img src="/images/water-banner.jpg" class="ls-bg" alt="Clean Water. Dignified Lives. - Water">
 		</div>
 
 		<!-- Slide 10 (Right Padding - Copy of Slide 1) -->

@@ -4,6 +4,8 @@ import React, { useState } from 'react'
 import IconSection from './IconSection'
 import Image from 'next/image'
 import { useRouter, useSearchParams } from 'next/navigation'
+import { useDispatch } from 'react-redux'
+import { setActiveSection } from '@/store/sectionSlice'
 import { X } from 'lucide-react'
 
 // Icon imports for mobile drawer to match desktop
@@ -23,6 +25,7 @@ import { GiShipBow } from "react-icons/gi"
 
 export default function Navbar() {
   const router = useRouter();
+  const dispatch = useDispatch();
   const searchParams = useSearchParams();
   const stateFromParams = searchParams ? searchParams.get('state') : null;
   const [menuOpen, setMenuOpen] = useState(false);
@@ -208,13 +211,37 @@ export default function Navbar() {
                 closeMenu();
                 if (typeof window !== 'undefined') {
                   const urlParams = new URLSearchParams(window.location.search);
-                  const stateParam = urlParams.get('state') || sessionStorage.getItem('selectedState');
-                  if (item.title.toLowerCase() === 'login') {
+                  const stateParam = urlParams.get('state') || sessionStorage.getItem('selectedState') || 'Maharashtra';
+                  const titleLower = item.title.toLowerCase();
+
+                  if (titleLower === 'shelter') {
+                    dispatch(setActiveSection('shelter'));
+                    router.push(`/?state=${encodeURIComponent(stateParam)}&section=shelter`);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  } else if (titleLower === 'clothes') {
+                    dispatch(setActiveSection('clothes'));
+                    router.push(`/?state=${encodeURIComponent(stateParam)}&section=clothes`);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  } else if (titleLower === 'food') {
+                    dispatch(setActiveSection('food'));
+                    router.push(`/?state=${encodeURIComponent(stateParam)}&section=food`);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  } else if (titleLower === 'water') {
+                    dispatch(setActiveSection('water'));
+                    router.push(`/?state=${encodeURIComponent(stateParam)}&section=water`);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  } else if (titleLower === 'home') {
+                    dispatch(setActiveSection('home'));
+                    if (stateParam) {
+                      router.push(`/?state=${encodeURIComponent(stateParam)}`);
+                    } else {
+                      router.push('/');
+                    }
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  } else if (titleLower === 'login') {
                     router.push('/login');
-                  } else if (item.title.toLowerCase() === 'district' && stateParam?.toLowerCase() === 'maharashtra') {
+                  } else if (titleLower === 'district' && stateParam?.toLowerCase() === 'maharashtra') {
                     router.push('/district');
-                  } else if (item.title.toLowerCase() === 'home' && stateParam) {
-                    router.push(`/?state=${encodeURIComponent(stateParam)}`);
                   }
                 }
               }}
