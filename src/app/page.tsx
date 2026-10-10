@@ -16,7 +16,6 @@ import Explore from '@/app/components/Explore';
 //import Businesspartner from '@/app/components/Businesspartner';
 import TrendingIssues from '@/app/components/TrendingIssues';
 import Appbar from "./components/screens/Appbar";
-import Categories from "./components/screens/Categories";
 import Donation from '@/app/components/Donation';
 import OurJourney from '@/app/components/OurJourney';
 import ChatBot from '@/app/components/ChatBot';
@@ -82,6 +81,72 @@ function MainHomePage() {
             <Image
               src="/images/water-banner.jpg"
               alt="Clean Water. Dignified Lives. - Water"
+              fill
+              priority
+              quality={100}
+              className="w-full h-full object-cover object-top"
+            />
+          </div>
+        ) : activeSection === 'solar' ? (
+          <div className="relative w-full h-full">
+            <Image
+              src="/images/solar.jpg"
+              alt="Solar Energy - Empowering Rural Farmers"
+              fill
+              priority
+              quality={100}
+              className="w-full h-full object-cover object-top"
+            />
+          </div>
+        ) : activeSection === 'air' ? (
+          <div className="relative w-full h-full">
+            <Image
+              src="/images/air.jpg"
+              alt="Clean Air. Green Future. - Air"
+              fill
+              priority
+              quality={100}
+              className="w-full h-full object-cover object-top"
+            />
+          </div>
+        ) : activeSection === 'education' ? (
+          <div className="relative w-full h-full">
+            <Image
+              src="/images/education.jpg"
+              alt="Books Today. Leaders Tomorrow. - Education"
+              fill
+              priority
+              quality={100}
+              className="w-full h-full object-cover object-top"
+            />
+          </div>
+        ) : activeSection === 'medical' ? (
+          <div className="relative w-full h-full">
+            <Image
+              src="/images/medical.png"
+              alt="Healthy Mothers. Healthy Futures. - Medical"
+              fill
+              priority
+              quality={100}
+              className="w-full h-full object-cover object-top"
+            />
+          </div>
+        ) : activeSection === 'legal' ? (
+          <div className="relative w-full h-full">
+            <Image
+              src="/images/legal.jpg"
+              alt="Legal Awareness. Empowered Citizens. - Legal"
+              fill
+              priority
+              quality={100}
+              className="w-full h-full object-cover object-top"
+            />
+          </div>
+        ) : activeSection === 'work' ? (
+          <div className="relative w-full h-full">
+            <Image
+              src="/images/work.png"
+              alt="Learn Today. Work Tomorrow. - Work"
               fill
               priority
               quality={100}

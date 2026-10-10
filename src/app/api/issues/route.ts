@@ -1,14 +1,15 @@
 import { NextResponse } from 'next/server';
 import pool from '@/lib/db';
+import { mockIssues } from '@/app/data/mockIssues';
 
 // GET: Fetch all issues (for the Trending Issues section)
 export async function GET() {
   try {
-    const [rows] = await pool.query('SELECT * FROM issues ORDER BY created_at DESC');
-    return NextResponse.json(rows);
+    const [rows]: any = await pool.query('SELECT * FROM issues ORDER BY created_at DESC');
+    return NextResponse.json(rows && rows.length > 0 ? rows : mockIssues);
   } catch (error: any) {
-    console.error('Failed to fetch issues:', error);
-    return NextResponse.json({ error: 'Failed to fetch issues' }, { status: 500 });
+    console.error('Database issues fallback:', error?.message || error);
+    return NextResponse.json(mockIssues);
   }
 }
 

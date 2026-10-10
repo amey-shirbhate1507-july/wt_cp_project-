@@ -226,14 +226,32 @@ $(function() {
   .clothes-slide img.ls-bg,
   .food-slide img.ls-bg,
   .water-slide img.ls-bg,
+  .solar-slide img.ls-bg,
+  .air-slide img.ls-bg,
+  .education-slide img.ls-bg,
+  .medical-slide img.ls-bg,
+  .legal-slide img.ls-bg,
+  .work-slide img.ls-bg,
   #slide-shelter img.ls-bg,
   #slide-clothes img.ls-bg,
   #slide-food img.ls-bg,
   #slide-water img.ls-bg,
+  #slide-solar img.ls-bg,
+  #slide-air img.ls-bg,
+  #slide-education img.ls-bg,
+  #slide-medical img.ls-bg,
+  #slide-legal img.ls-bg,
+  #slide-work img.ls-bg,
   .ls-slide img[src*="shelter.jpg"],
   .ls-slide img[src*="clothes.jpg"],
   .ls-slide img[src*="food-banner.jpg"],
-  .ls-slide img[src*="water-banner.jpg"] {
+  .ls-slide img[src*="water-banner.jpg"],
+  .ls-slide img[src*="solar.jpg"],
+  .ls-slide img[src*="air.jpg"],
+  .ls-slide img[src*="education.jpg"],
+  .ls-slide img[src*="medical.png"],
+  .ls-slide img[src*="legal.jpg"],
+  .ls-slide img[src*="work.png"] {
     top: 0px !important;
     margin-top: 0px !important;
     object-fit: cover !important;
@@ -250,84 +268,54 @@ $(function() {
 </header><!--header-->	
 	<div id="layerslider" style="width: 100%; height: 719px; margin: 0px auto; padding:0; ">
 	
-		<!-- Slide 1 (Left Padding - Copy of Slide 4) -->
-		<div class="ls-slide" data-ls="transition3d:75;timeshift:-1000;">			
-			<img src="/images/111.jpg" class="ls-bg" alt="Slide background">
+		<!-- Air Slide -->
+		<div class="ls-slide air-slide" id="slide-air" data-ls="transition3d:53;timeshift:-1000;">			
+			<img src="/images/air.jpg" class="ls-bg" alt="Clean Air. Green Future. - Air">
 		</div>
 
-		<!-- Slide 2 (Left Padding - Copy of Slide 5) -->
-		<div class="ls-slide" data-ls="transition3d:63;timeshift:-1000;">			
-			<img src="/images/banner/b5.jpg" class="ls-bg" alt="Slide background">
-		</div>
-
-		<!-- Slide 3 (Left Padding - Copy of Slide 6) -->
-		<div class="ls-slide" data-ls="transition3d:63;timeshift:-1000;">			
-			<img src="/images/login-bg.png" class="ls-bg" alt="Slide background">
-		</div>
-
-		<!-- Slide 4 (Original Slide 1) -->
-		<div class="ls-slide" data-ls="transition3d:53; timeshift:-1000;">			
-			<img src="/images/banner/b1.jpg" class="ls-bg" alt="Slide background">
-		</div>
-
-		<!-- Slide 5 (Original Slide 2) -->
-		<div class="ls-slide" data-ls="transition3d:12;timeshift:-1000;">			
-			<img src="/images/banner/b3.jpg" class="ls-bg" alt="Slide background">
-		</div>
-
-		<!-- Slide 6 (Original Slide 3) -->
-		<div class="ls-slide" data-ls="transition3d:35;timeshift:-1000;">			
-			<img src="/images/banner/b2.jpg" class="ls-bg" alt="Slide background">
-		</div>
-
-		<!-- Slide 7 (Original Slide 4) -->
-		<div class="ls-slide" data-ls="transition3d:75;timeshift:-1000;">			
-			<img src="/images/111.jpg" class="ls-bg" alt="Slide background">
-		</div>
-
-		<!-- Slide 8 (Original Slide 5) -->
-		<div class="ls-slide" data-ls="transition3d:63;timeshift:-1000;">			
-			<img src="/images/banner/b5.jpg" class="ls-bg" alt="Slide background">
-		</div>
-
-		<!-- Slide 9 (Original Slide 6) -->
-		<div class="ls-slide" data-ls="transition3d:63;timeshift:-1000;">			
-			<img src="/images/login-bg.png" class="ls-bg" alt="Slide background">
-		</div>
-
-		<!-- Slide 10 (Shelter Slide) -->
-		<div class="ls-slide shelter-slide" id="slide-shelter" data-ls="transition3d:53;timeshift:-1000;">			
-			<img src="/images/shelter.jpg" class="ls-bg" alt="Safe Space. Better Lives. - Shelter">
-		</div>
-
-		<!-- Slide 11 (Clothes Slide) -->
-		<div class="ls-slide clothes-slide" id="slide-clothes" data-ls="transition3d:53;timeshift:-1000;">			
-			<img src="/images/clothes.jpg" class="ls-bg" alt="Repair. Reuse. Restore. - Clothes">
-		</div>
-
-		<!-- Slide 12 (Food Slide) -->
-		<div class="ls-slide food-slide" id="slide-food" data-ls="transition3d:53;timeshift:-1000;">			
-			<img src="/images/food-banner.jpg" class="ls-bg" alt="From Farm to Family. - Food">
-		</div>
-
-		<!-- Slide 13 (Water Slide) -->
+		<!-- Water Slide -->
 		<div class="ls-slide water-slide" id="slide-water" data-ls="transition3d:53;timeshift:-1000;">			
 			<img src="/images/water-banner.jpg" class="ls-bg" alt="Clean Water. Dignified Lives. - Water">
 		</div>
 
-		<!-- Slide 10 (Right Padding - Copy of Slide 1) -->
-		<div class="ls-slide" data-ls="transition3d:53; timeshift:-1000;">			
-			<img src="/images/banner/b1.jpg" class="ls-bg" alt="Slide background">
+		<!-- Food Slide -->
+		<div class="ls-slide food-slide" id="slide-food" data-ls="transition3d:53;timeshift:-1000;">			
+			<img src="/images/food-banner.jpg" class="ls-bg" alt="From Farm to Family. - Food">
 		</div>
 
-		<!-- Slide 11 (Right Padding - Copy of Slide 2) -->
-		<div class="ls-slide" data-ls="transition3d:12;timeshift:-1000;">			
-			<img src="/images/banner/b3.jpg" class="ls-bg" alt="Slide background">
+		<!-- Clothes Slide -->
+		<div class="ls-slide clothes-slide" id="slide-clothes" data-ls="transition3d:53;timeshift:-1000;">			
+			<img src="/images/clothes.jpg" class="ls-bg" alt="Repair. Reuse. Restore. - Clothes">
 		</div>
 
-		<!-- Slide 12 (Right Padding - Copy of Slide 3) -->
-		<div class="ls-slide" data-ls="transition3d:35;timeshift:-1000;">			
-			<img src="/images/banner/b2.jpg" class="ls-bg" alt="Slide background">
+		<!-- Shelter Slide -->
+		<div class="ls-slide shelter-slide" id="slide-shelter" data-ls="transition3d:53;timeshift:-1000;">			
+			<img src="/images/shelter.jpg" class="ls-bg" alt="Safe Space. Better Lives. - Shelter">
+		</div>
+
+		<!-- Solar Slide -->
+		<div class="ls-slide solar-slide" id="slide-solar" data-ls="transition3d:53;timeshift:-1000;">			
+			<img src="/images/solar.jpg" class="ls-bg" alt="Solar Energy - Solar">
+		</div>
+
+		<!-- Education Slide -->
+		<div class="ls-slide education-slide" id="slide-education" data-ls="transition3d:53;timeshift:-1000;">			
+			<img src="/images/education.jpg" class="ls-bg" alt="Books Today. Leaders Tomorrow. - Education">
+		</div>
+
+		<!-- Work Slide -->
+		<div class="ls-slide work-slide" id="slide-work" data-ls="transition3d:53;timeshift:-1000;">			
+			<img src="/images/work.png" class="ls-bg" alt="Learn Today. Work Tomorrow. - Work">
+		</div>
+
+		<!-- Medical Slide -->
+		<div class="ls-slide medical-slide" id="slide-medical" data-ls="transition3d:53;timeshift:-1000;">			
+			<img src="/images/medical.png" class="ls-bg" alt="Healthy Mothers. Healthy Futures. - Medical">
+		</div>
+
+		<!-- Legal Slide -->
+		<div class="ls-slide legal-slide" id="slide-legal" data-ls="transition3d:53;timeshift:-1000;">			
+			<img src="/images/legal.jpg" class="ls-bg" alt="Legal Awareness. Empowered Citizens. - Legal">
 		</div>
 
 	</div>

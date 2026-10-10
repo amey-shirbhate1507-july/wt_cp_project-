@@ -230,6 +230,30 @@ export default function Navbar() {
                     dispatch(setActiveSection('water'));
                     router.push(`/?state=${encodeURIComponent(stateParam)}&section=water`);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
+                  } else if (titleLower === 'solar') {
+                    dispatch(setActiveSection('solar'));
+                    router.push(`/?state=${encodeURIComponent(stateParam)}&section=solar`);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  } else if (titleLower === 'air') {
+                    dispatch(setActiveSection('air'));
+                    router.push(`/?state=${encodeURIComponent(stateParam)}&section=air`);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  } else if (titleLower === 'education') {
+                    dispatch(setActiveSection('education'));
+                    router.push(`/?state=${encodeURIComponent(stateParam)}&section=education`);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  } else if (titleLower === 'medical') {
+                    dispatch(setActiveSection('medical'));
+                    router.push(`/?state=${encodeURIComponent(stateParam)}&section=medical`);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  } else if (titleLower === 'legal') {
+                    dispatch(setActiveSection('legal'));
+                    router.push(`/?state=${encodeURIComponent(stateParam)}&section=legal`);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  } else if (titleLower === 'work') {
+                    dispatch(setActiveSection('work'));
+                    router.push(`/?state=${encodeURIComponent(stateParam)}&section=work`);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
                   } else if (titleLower === 'home') {
                     dispatch(setActiveSection('home'));
                     if (stateParam) {

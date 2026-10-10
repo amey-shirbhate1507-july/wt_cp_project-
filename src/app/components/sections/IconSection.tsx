@@ -63,6 +63,24 @@ export default function IconSection() {
     } else if (current === 'water') {
       const waterIdx = IconsData.findIndex(item => item.title.toLowerCase() === 'water');
       if (waterIdx !== -1) setSelectedIndex(waterIdx);
+    } else if (current === 'solar') {
+      const solarIdx = IconsData.findIndex(item => item.title.toLowerCase() === 'solar');
+      if (solarIdx !== -1) setSelectedIndex(solarIdx);
+    } else if (current === 'air') {
+      const airIdx = IconsData.findIndex(item => item.title.toLowerCase() === 'air');
+      if (airIdx !== -1) setSelectedIndex(airIdx);
+    } else if (current === 'education') {
+      const eduIdx = IconsData.findIndex(item => item.title.toLowerCase() === 'education');
+      if (eduIdx !== -1) setSelectedIndex(eduIdx);
+    } else if (current === 'medical') {
+      const medIdx = IconsData.findIndex(item => item.title.toLowerCase() === 'medical');
+      if (medIdx !== -1) setSelectedIndex(medIdx);
+    } else if (current === 'legal') {
+      const legalIdx = IconsData.findIndex(item => item.title.toLowerCase() === 'legal');
+      if (legalIdx !== -1) setSelectedIndex(legalIdx);
+    } else if (current === 'work') {
+      const workIdx = IconsData.findIndex(item => item.title.toLowerCase() === 'work');
+      if (workIdx !== -1) setSelectedIndex(workIdx);
     } else if (!urlSection || current === 'home') {
       setSelectedIndex(0);
     }
@@ -91,6 +109,30 @@ export default function IconSection() {
     } else if (titleLower === 'water') {
       dispatch(setActiveSection('water'));
       router.push(`/?state=${encodeURIComponent(stateParam)}&section=water`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (titleLower === 'solar') {
+      dispatch(setActiveSection('solar'));
+      router.push(`/?state=${encodeURIComponent(stateParam)}&section=solar`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (titleLower === 'air') {
+      dispatch(setActiveSection('air'));
+      router.push(`/?state=${encodeURIComponent(stateParam)}&section=air`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (titleLower === 'education') {
+      dispatch(setActiveSection('education'));
+      router.push(`/?state=${encodeURIComponent(stateParam)}&section=education`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (titleLower === 'medical') {
+      dispatch(setActiveSection('medical'));
+      router.push(`/?state=${encodeURIComponent(stateParam)}&section=medical`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (titleLower === 'legal') {
+      dispatch(setActiveSection('legal'));
+      router.push(`/?state=${encodeURIComponent(stateParam)}&section=legal`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (titleLower === 'work') {
+      dispatch(setActiveSection('work'));
+      router.push(`/?state=${encodeURIComponent(stateParam)}&section=work`);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (titleLower === 'home') {
       dispatch(setActiveSection('home'));
