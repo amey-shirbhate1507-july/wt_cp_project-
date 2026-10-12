@@ -8,7 +8,7 @@ const ContactSection = () => {
       className="bg-cover bg-center text-white flex items-center justify-center px-4 sm:px-6 md:px-10 py-8 md:py-12"
       style={{
         backgroundImage:
-          "linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('/images/placetovisit1.jpg')",
+          "linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.65)), url('/images/party-helpdesk-bg.jpg')",
       }}
     >
       <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-0 items-center">
