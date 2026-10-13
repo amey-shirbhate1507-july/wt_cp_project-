@@ -212,47 +212,17 @@ export default function Navbar() {
                 if (typeof window !== 'undefined') {
                   const urlParams = new URLSearchParams(window.location.search);
                   const stateParam = urlParams.get('state') || sessionStorage.getItem('selectedState') || 'Maharashtra';
+                  const isMaharashtra = stateParam?.toLowerCase() === 'maharashtra';
                   const titleLower = item.title.toLowerCase();
+                  const sectorList = ['air', 'water', 'food', 'clothes', 'shelter', 'solar', 'education', 'work', 'medical', 'legal'];
 
-                  if (titleLower === 'shelter') {
-                    dispatch(setActiveSection('shelter'));
-                    router.push(`/?state=${encodeURIComponent(stateParam)}&section=shelter`);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  } else if (titleLower === 'clothes') {
-                    dispatch(setActiveSection('clothes'));
-                    router.push(`/?state=${encodeURIComponent(stateParam)}&section=clothes`);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  } else if (titleLower === 'food') {
-                    dispatch(setActiveSection('food'));
-                    router.push(`/?state=${encodeURIComponent(stateParam)}&section=food`);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  } else if (titleLower === 'water') {
-                    dispatch(setActiveSection('water'));
-                    router.push(`/?state=${encodeURIComponent(stateParam)}&section=water`);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  } else if (titleLower === 'solar') {
-                    dispatch(setActiveSection('solar'));
-                    router.push(`/?state=${encodeURIComponent(stateParam)}&section=solar`);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  } else if (titleLower === 'air') {
-                    dispatch(setActiveSection('air'));
-                    router.push(`/?state=${encodeURIComponent(stateParam)}&section=air`);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  } else if (titleLower === 'education') {
-                    dispatch(setActiveSection('education'));
-                    router.push(`/?state=${encodeURIComponent(stateParam)}&section=education`);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  } else if (titleLower === 'medical') {
-                    dispatch(setActiveSection('medical'));
-                    router.push(`/?state=${encodeURIComponent(stateParam)}&section=medical`);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  } else if (titleLower === 'legal') {
-                    dispatch(setActiveSection('legal'));
-                    router.push(`/?state=${encodeURIComponent(stateParam)}&section=legal`);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  } else if (titleLower === 'work') {
-                    dispatch(setActiveSection('work'));
-                    router.push(`/?state=${encodeURIComponent(stateParam)}&section=work`);
+                  if (sectorList.includes(titleLower)) {
+                    dispatch(setActiveSection(titleLower));
+                    if (isMaharashtra) {
+                      router.push(`/projects?state=${encodeURIComponent(stateParam)}&section=${titleLower}`);
+                    } else {
+                      router.push(`/?state=${encodeURIComponent(stateParam)}&section=${titleLower}`);
+                    }
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   } else if (titleLower === 'home') {
                     dispatch(setActiveSection('home'));
@@ -264,7 +234,7 @@ export default function Navbar() {
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   } else if (titleLower === 'login') {
                     router.push('/login');
-                  } else if (titleLower === 'district' && stateParam?.toLowerCase() === 'maharashtra') {
+                  } else if (titleLower === 'district' && isMaharashtra) {
                     router.push('/district');
                   }
                 }

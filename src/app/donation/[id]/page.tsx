@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { campaigns as campaignsData } from '../../data/campaigns';
 import type { Campaign, CampaignDonation } from '../../data/campaigns';
+import { sectorProjects } from '../../data/sectorProjectsData';
 import ShareButtons from '../../components/ShareButtons';
 import { FaWhatsapp, FaFacebook, FaTwitter } from 'react-icons/fa';
 
@@ -442,7 +443,44 @@ export default function CampaignPage() {
   const [campaignState, setCampaignState] = useState<Campaign | null>(null);
   const [isExpanded, setIsExpanded] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
-  const baseCampaign = campaignsData.find((c) => c.id === id);
+  const sectorFallback = sectorProjects.find((s) => s.id === id);
+  const synthesizedCampaign: Campaign | undefined = sectorFallback
+    ? {
+        id: sectorFallback.id,
+        title: sectorFallback.title,
+        image: sectorFallback.image,
+        gallery: [sectorFallback.image],
+        category: sectorFallback.category,
+        badge: 'Tax Benefit',
+        urgency: sectorFallback.isUrgent ? 'Urgent' : undefined,
+        shortDescription: sectorFallback.shortDescription,
+        story: sectorFallback.story || sectorFallback.shortDescription,
+        fund: `₹${sectorFallback.goalAmount.toLocaleString('en-IN')}`,
+        goalAmount: sectorFallback.goalAmount,
+        raised: `₹${sectorFallback.raisedAmount.toLocaleString('en-IN')}`,
+        raisedAmount: sectorFallback.raisedAmount,
+        percent: `${Math.round((sectorFallback.raisedAmount / sectorFallback.goalAmount) * 100)}%`,
+        daysLeft: sectorFallback.daysLeft,
+        supporters: sectorFallback.supporters,
+        verified: sectorFallback.isVerified,
+        featured: true,
+        impactPoints: ['Verified grassroot intervention', 'Direct community support', 'Transparent tracking'],
+        updates: [],
+        campaignerName: 'Sanjivani National Party',
+        campaignerLocation: sectorFallback.location,
+        beneficiaryName: `${sectorFallback.category} Community Initiative`,
+        beneficiaryRelation: 'Direct Field Project',
+        beneficiaryStatus: 'Active Operation in Maharashtra',
+        donations: [
+          { initials: 'SK', name: 'Sanjivani Supporter', amount: 5000 },
+          { initials: 'AN', name: 'Anonymous Donor', amount: 2500 },
+        ],
+        sharesCount: 45,
+        documents: [],
+      }
+    : undefined;
+
+  const baseCampaign = campaignsData.find((c) => c.id === id) || synthesizedCampaign || campaignsData[0];
 
   useEffect(() => {
     if (baseCampaign && !campaignState) setCampaignState({ ...baseCampaign });
