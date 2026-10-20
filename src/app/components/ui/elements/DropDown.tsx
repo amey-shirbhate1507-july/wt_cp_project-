@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react'
+import Image from 'next/image'
 
 export type DropDownOptions = {
     label: string
@@ -40,7 +41,7 @@ export default function DropDown({
     }, [])
 
     const handleSelect = (val: string) => {
-        onChange && onChange(val)
+        onChange?.(val)
         setOpen(false)
     }
 
@@ -64,9 +65,11 @@ export default function DropDown({
                 className="text-2xl w-full font-semibold rounded-md mt-1 text-gray-700 bg-transparent text-left flex justify-between items-center focus:outline-none transition-all duration-300"
             >
                 {selectedLabel}
-                <img
+                <Image
                     src="/icons/dropdownArrow.svg"
                     alt="Toggle Dropdown"
+                    width={20}
+                    height={20}
                     className={`w-5 h-5 ml-2 transform transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
 
             </button>

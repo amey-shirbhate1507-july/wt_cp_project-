@@ -14,7 +14,7 @@ interface Props {
   fund: string;
 }
 
-export default function DonationCampaign({ id, title, image, fund }: Props) {
+export default function DonationCampaign({ title, image }: Props) {
   const donations = [
     '₹ 70,000 From shubham',
     '₹ 20,000 From rutuja',

@@ -24,28 +24,28 @@ interface IconData {
   iconPath: ReactElement;
 }
 
+const IconsData: IconData[] = [
+  { title: 'Home', iconPath: <FaPersonMilitaryRifle fontSize={25}/> },
+  { title: 'District', iconPath: <MdBabyChangingStation fontSize={25}/>},
+  { title: 'Air', iconPath: <FaPlaneUp fontSize={25}/>},
+  { title: 'Water', iconPath: <GiShipBow fontSize={25}/> },
+  { title: 'Food', iconPath:<PiPlantLight fontSize={25}/> },
+  { title: 'Clothes', iconPath: <GiBroom fontSize={25}/>},
+  { title: 'Shelter', iconPath: <PiStudentBold fontSize={25}/>},
+  { title: 'Solar', iconPath: <MdOutlineSolarPower fontSize={25}/> },
+  { title: 'Education', iconPath: <GiTeacher fontSize={25}/> },
+  { title: 'Work', iconPath: <FaLaptopCode fontSize={25}/> },
+  { title: 'Medical', iconPath: <FaBriefcaseMedical fontSize={25} /> },
+  { title: 'Legal', iconPath: <GoLaw fontSize={25}/> },
+  { title: 'Login', iconPath: <FiPower fontSize={25}/>},
+];
+
 export default function IconSection() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const dispatch = useDispatch();
   const reduxSection = useSelector((state: RootState) => state.section?.activeSection);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-
-  const IconsData: IconData[] = [
-    { title: 'Home', iconPath: <FaPersonMilitaryRifle fontSize={25}/> },
-    { title: 'District', iconPath: <MdBabyChangingStation fontSize={25}/>},
-    { title: 'Air', iconPath: <FaPlaneUp fontSize={25}/>},
-    { title: 'Water', iconPath: <GiShipBow fontSize={25}/> },
-    { title: 'Food', iconPath:<PiPlantLight fontSize={25}/> },
-    { title: 'Clothes', iconPath: <GiBroom fontSize={25}/>},
-    { title: 'Shelter', iconPath: <PiStudentBold fontSize={25}/>},
-    { title: 'Solar', iconPath: <MdOutlineSolarPower fontSize={25}/> },
-    { title: 'Education', iconPath: <GiTeacher fontSize={25}/> },
-    { title: 'Work', iconPath: <FaLaptopCode fontSize={25}/> },
-    { title: 'Medical', iconPath: <FaBriefcaseMedical fontSize={25} /> },
-    { title: 'Legal', iconPath: <GoLaw fontSize={25}/> },
-    { title: 'Login', iconPath: <FiPower fontSize={25}/>},
-  ];
 
   // Sync selected index based on active section param or Redux state
   useEffect(() => {
@@ -98,11 +98,7 @@ export default function IconSection() {
 
     if (sectorList.includes(titleLower)) {
       dispatch(setActiveSection(titleLower));
-      if (isMaharashtra) {
-        router.push(`/projects?state=${encodeURIComponent(stateParam)}&section=${titleLower}`);
-      } else {
-        router.push(`/?state=${encodeURIComponent(stateParam)}&section=${titleLower}`);
-      }
+      router.push(`/projects?state=${encodeURIComponent(stateParam)}&section=${titleLower}`);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (titleLower === 'home') {
       dispatch(setActiveSection('home'));

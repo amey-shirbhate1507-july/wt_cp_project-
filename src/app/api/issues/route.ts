@@ -63,6 +63,7 @@ export async function POST(request: Request) {
     }
 
   } catch (error: any) {
+    console.error('Failed to create issue:', error);
     return NextResponse.json({ error: 'Failed to create issue' }, { status: 500 });
   }
 }

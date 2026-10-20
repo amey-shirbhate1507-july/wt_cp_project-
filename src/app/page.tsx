@@ -14,11 +14,8 @@ import VideoTravelBlogs from '@/app/components/VideoTravelBlogs';
 import EmergencyART from '@/app/components/Emergency-ART';
 import Explore from '@/app/components/Explore';
 //import Businesspartner from '@/app/components/Businesspartner';
-import TrendingIssues from '@/app/components/TrendingIssues';
 import Appbar from "./components/screens/Appbar";
 import Donation from '@/app/components/Donation';
-import OurJourney from '@/app/components/OurJourney';
-import ChatBot from '@/app/components/ChatBot';
 import Reviews from '@/app/components/Reviews';
 import Testimonial from '@/app/components/Testimonial';
 import SDGGrid from '@/app/components/SDGGrid';
@@ -33,11 +30,20 @@ function MainHomePage() {
   const reduxSection = useSelector((state: RootState) => state.section?.activeSection);
   const activeSection = urlSection || reduxSection || 'home';
 
-  // Force scroll to top on every mount so the page always
-  // starts from the Appbar + slider, never mid-page
+  // Scroll to top by default on home, but if legal is active, smooth scroll down to Our Projects
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, []);
+    if (activeSection === 'legal') {
+      const timer = setTimeout(() => {
+        const el = document.getElementById('our-projects');
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 350);
+      return () => clearTimeout(timer);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }, [activeSection]);
 
   return (
     <div className="relative z-10 pt-[72px] sm:pt-[76px] overflow-x-hidden bg-[#f2f1f9]">
@@ -163,10 +169,8 @@ function MainHomePage() {
         {/* Mask any white bleed at iframe bottom */}
         <div className="absolute bottom-0 left-0 w-full h-4 bg-[#f2f1f9]" />
       </div>
-      <OurJourney />
       <Rank />
       <OutingPlanner />
-      <TrendingIssues />
       <EmergencyART />
       <Donation />
       {/* <Businesspartner /> */}
@@ -179,7 +183,6 @@ function MainHomePage() {
       <Reviews />
       <FaqSection />
       <Download />
-      <ChatBot />
       {/* <SocialMenu /> */}
       <Footer />
     </div>

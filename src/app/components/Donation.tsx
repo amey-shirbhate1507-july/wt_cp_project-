@@ -1,11 +1,13 @@
 'use client';
 
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
-import { useRef, useEffect, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useRef, useEffect } from 'react';
+import { useSelector } from 'react-redux';
+import { RootState } from '@/store';
 import { ChevronLeft, ChevronRight, Share2 } from 'lucide-react';
-import DonationPopup from '@/app/urgent/DonationPopup';
 import { campaigns as sharedCampaigns } from '@/app/data/campaigns';
+import { sectorProjects } from '@/app/data/sectorProjectsData';
 
 // Derive card data from the shared campaigns source for consistency
 const campaigns = sharedCampaigns.map((c) => ({
@@ -22,9 +24,15 @@ const campaigns = sharedCampaigns.map((c) => ({
 
 export default function DonationPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const scrollRef = useRef<HTMLDivElement>(null);
-  const [showDonationPopup, setShowDonationPopup] = useState(false);
-  const [activeCampaign, setActiveCampaign] = useState<any>(null);
+
+  const urlSection = searchParams ? searchParams.get('section') : null;
+  const reduxSection = useSelector((state: RootState) => state.section?.activeSection);
+  const activeSection = (urlSection || reduxSection)?.toLowerCase();
+  const isLegal = activeSection === 'legal';
+
+  const legalProjects = sectorProjects.filter((p) => p.section === 'legal');
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollRef.current) {
@@ -43,15 +51,7 @@ export default function DonationPage() {
     }
   };
 
-  const handleDonateClick = (campaign: any) => {
-    setActiveCampaign(campaign);
-    setShowDonationPopup(true);
-  };
 
-  const handleDonate = (amount: number, isMonthly: boolean) => {
-    console.log('Donation amount:', amount, 'Monthly:', isMonthly);
-    setShowDonationPopup(false);
-  };
 
   useEffect(() => {
     document.documentElement.style.height = 'auto';
@@ -59,21 +59,61 @@ export default function DonationPage() {
   }, []);
 
   return (
-    <div className="flex flex-col bg-[#f2f1f9] pt-0 pb-6 md:pt-0 md:pb-6">
-      <div className="w-full">
-        <h2 className="text-3xl sm:text-4xl font-bold text-center text-indigo-800 mt-6 md:mt-8 mb-8 px-4 md:px-10">
-          Our Projects
-        </h2>
+    <div id="our-projects" className="flex flex-col bg-[#f2f1f9] pt-0 pb-10 md:pt-0 md:pb-12 scroll-mt-24">
+      {isLegal ? (
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8">
+            <h2 className="text-3xl sm:text-4xl font-bold text-center text-indigo-800 mt-6 md:mt-8 mb-2">
+              Our Projects
+            </h2>
+            <div className="w-20 h-1 bg-[#E87B35] mx-auto mb-3 rounded-full" />
+            <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto font-medium">
+              Legal Practice Areas & Citizen Aid Initiatives
+            </p>
+          </div>
 
-        <div className="relative">
-          <button suppressHydrationWarning
-            onClick={() => scroll('left')}
-            aria-label="Scroll campaigns left"
-            title="Scroll campaigns left"
-            className="absolute left-0 top-1/2 transform -translate-y-1/2 z-10 bg-white rounded-full shadow-md p-2 hover:bg-gray-100"
-          >
-            <ChevronLeft size={24} className="text-black" />
-          </button>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 w-full">
+            {legalProjects.map((item) => (
+              <div
+                key={item.id}
+                className="relative h-[175px] sm:h-[185px] lg:h-[195px] w-full overflow-hidden rounded-2xl shadow-md cursor-pointer group bg-slate-900 border border-slate-200/50 hover:shadow-2xl hover:-translate-y-1.5 hover:border-[#E87B35]/70 transition-all duration-300 select-none flex items-center justify-center"
+                onClick={() => router.push(`/donation/${item.id}`)}
+              >
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                  className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                />
+                <div className="absolute inset-0 bg-black/45 group-hover:bg-black/60 transition-colors duration-300" />
+                <div className="relative z-10 p-4 text-center flex flex-col items-center justify-center w-full">
+                  <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight leading-snug drop-shadow-md group-hover:text-amber-200 transition-colors">
+                    {item.title}
+                  </h3>
+                  <span className="mt-2.5 inline-flex items-center gap-1 text-xs font-bold text-orange-300 bg-black/70 px-3.5 py-1 rounded-full border border-orange-400/40 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-1.5 group-hover:translate-y-0 shadow-lg">
+                    Legal Aid & Advisory &rarr;
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div className="w-full">
+          <h2 className="text-3xl sm:text-4xl font-bold text-center text-indigo-800 mt-6 md:mt-8 mb-8 px-4 md:px-10">
+            Our Projects
+          </h2>
+
+          <div className="relative">
+            <button suppressHydrationWarning
+              onClick={() => scroll('left')}
+              aria-label="Scroll campaigns left"
+              title="Scroll campaigns left"
+              className="absolute left-0 top-1/2 transform -translate-y-1/2 z-10 bg-white rounded-full shadow-md p-2 hover:bg-gray-100"
+            >
+              <ChevronLeft size={24} className="text-black" />
+            </button>
 
           <div
             ref={scrollRef}
@@ -183,13 +223,7 @@ export default function DonationPage() {
           </button>
         </div>
       </div>
-
-      {/* Donation Popup */}
-      <DonationPopup
-        isOpen={showDonationPopup}
-        onClose={() => setShowDonationPopup(false)}
-        onDonate={handleDonate}
-      />
+      )}
     </div>
   );
 }

@@ -1,20 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { TbDeviceMobileDown } from "react-icons/tb";
 
 export default function Download() {
-  const [mobile, setMobile] = useState('');
-
-  const handleSubmit = () => {
-    if (mobile) {
-      alert(`App link sent to: +91 ${mobile}`);   
-    } else {
-      alert('Please enter your mobile number');
-    }
-  }; 
 
   return (
   <div className='bg-[#f2f1f9] pt-2 pb-4 px-4'>

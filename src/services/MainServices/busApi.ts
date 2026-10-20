@@ -1,4 +1,4 @@
-import { AxiosResponse } from "axios";
+
 import baseApi from "../baseApi";
 // import { Driver } from "@/interfaces/apiInterfaces";
 export type Driver = any;

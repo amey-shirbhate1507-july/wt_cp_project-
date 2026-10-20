@@ -10,24 +10,13 @@ import {
   CheckCircle2, 
   AlertCircle, 
   ArrowLeft,
-  RefreshCw,
   Building2,
-  Lock,
-  UserCheck
+  Lock
 } from "lucide-react";
 import Appbar from "../components/screens/Appbar";
 import FormInput from "../components/ui/elements/FormInput";
 import { sendOtp, verifyOtp, login, LoginRequest } from "@/services/auth";
-import { registerVendor, RegisterVendorReq } from "@/services/vendor/registerVendor";
 import { registerCorporate, RegisterCorporateReq } from "@/services/corporate/registerCorporate";
-
-const VendorRegisterInit: RegisterVendorReq = {
-  name: "",
-  location: "",
-  mobileNumber: "",
-  emailAddress: "",
-  password: "",
-};
 
 const CorporateRegisterInit: RegisterCorporateReq = {
   companyName: "",
@@ -42,9 +31,9 @@ const CorporateRegisterInit: RegisterCorporateReq = {
 export default function LoginPage() {
   const router = useRouter();
 
-  // Active view: 'login-phone' | 'login-otp' | 'password-login' | 'vendor-register' | 'corporate-register'
+  // Active view: 'login-phone' | 'login-otp' | 'password-login' | 'corporate-register'
   const [viewState, setViewState] = useState<
-    "login-phone" | "login-otp" | "password-login" | "vendor-register" | "corporate-register"
+    "login-phone" | "login-otp" | "password-login" | "corporate-register"
   >("login-phone");
 
   // Phone number state
@@ -70,7 +59,6 @@ export default function LoginPage() {
   });
 
   // Registration states
-  const [vendorRegister, setVendorRegister] = useState<RegisterVendorReq>(VendorRegisterInit);
   const [corporateRegister, setCorporateRegister] = useState<RegisterCorporateReq>(CorporateRegisterInit);
 
   // Countdown timer effect
@@ -267,18 +255,7 @@ export default function LoginPage() {
     }
   };
 
-  const handleVendorSubmit = async () => {
-    setLoading(true);
-    try {
-      await registerVendor(vendorRegister);
-      setSuccessMsg("Vendor registered successfully!");
-      setTimeout(() => setViewState("login-phone"), 1500);
-    } catch {
-      setPhoneError("Registration failed. Please check information.");
-    } finally {
-      setLoading(false);
-    }
-  };
+
 
   const handleCorporateSubmit = async () => {
     setLoading(true);

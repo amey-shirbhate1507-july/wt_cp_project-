@@ -18,7 +18,6 @@ export default function DonationStoryPage() {
 
   // Scroll detection for fixed donate bar
   const [showDonateBar, setShowDonateBar] = useState(false);
-  let lastScrollY = 0;
 
   useEffect(() => {
     if (!id) return;
@@ -41,6 +40,7 @@ export default function DonationStoryPage() {
   }, [id]);
 
   useEffect(() => {
+    let lastScrollY = window.scrollY;
     const handleScroll = () => {
       const currentY = window.scrollY;
       if (currentY < lastScrollY) {
@@ -51,7 +51,7 @@ export default function DonationStoryPage() {
       lastScrollY = currentY;
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 

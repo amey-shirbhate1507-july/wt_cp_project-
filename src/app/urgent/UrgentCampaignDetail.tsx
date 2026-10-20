@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import { Share2, Users, Copy, Stethoscope, Shield, Handshake, Check } from 'lucide-react';
 import DonationPopup from './DonationPopup';
@@ -16,7 +16,6 @@ interface CampaignProps {
 }
 
 export default function UrgentCampaignDetail({ campaign }: { campaign: CampaignProps }) {
-  const [currentPage, setCurrentPage] = useState(0);
   const itemsPerPage = 5;
   const [copied, setCopied] = useState(false);
   const [storyExpanded, setStoryExpanded] = useState(false);

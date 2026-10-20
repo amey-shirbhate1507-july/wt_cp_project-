@@ -63,6 +63,7 @@ export async function POST(request: Request) {
     }
 
   } catch (error: any) {
+    console.error('Failed to create notice:', error);
     return NextResponse.json({ error: 'Failed to create notice' }, { status: 500 });
   }
 }

@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
-import { useRef, useState, useEffect, useCallback } from 'react';
+import { useRef, useState, useEffect, useCallback, useMemo } from 'react';
 import {
   ArrowLeft,
   BadgeCheck,
@@ -25,7 +25,7 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import { campaigns as campaignsData } from '../../data/campaigns';
-import type { Campaign, CampaignDonation } from '../../data/campaigns';
+import type { Campaign } from '../../data/campaigns';
 import { sectorProjects } from '../../data/sectorProjectsData';
 import ShareButtons from '../../components/ShareButtons';
 import { FaWhatsapp, FaFacebook, FaTwitter } from 'react-icons/fa';
@@ -61,7 +61,7 @@ const playSuccessSound = () => {
     const now = ctx.currentTime;
     chime(523.25, now, 0.4);
     chime(783.99, now + 0.15, 0.6);
-  } catch (_) { /* ignore audio errors */ }
+  } catch { /* ignore audio errors */ }
 };
 
 /* ==============================================
@@ -230,30 +230,7 @@ function FloatingDonateBar({ onDonateClick }: { title: string; onDonateClick: ()
   );
 }
 
-/* ==============================================
-   BLANK DOCUMENT TEMPLATE — SVG placeholder
-   ============================================== */
-function BlankDocPlaceholder({ index }: { index: number }) {
-  const labels = ['Hospital Bill', 'Medical Report', 'Prescription'];
-  const label = labels[index] ?? `Document ${index + 1}`;
-  return (
-    <div className="flex flex-col items-center justify-between rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 p-5" style={{ minHeight: 200 }}>
-      {/* Paper icon */}
-      <svg viewBox="0 0 80 96" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-16 h-20 opacity-40">
-        <rect x="4" y="4" width="72" height="88" rx="6" fill="white" stroke="#CBD5E1" strokeWidth="2" />
-        <path d="M52 4v20h20" stroke="#CBD5E1" strokeWidth="2" fill="none" />
-        <line x1="16" y1="42" x2="64" y2="42" stroke="#CBD5E1" strokeWidth="2" strokeLinecap="round" />
-        <line x1="16" y1="54" x2="64" y2="54" stroke="#CBD5E1" strokeWidth="2" strokeLinecap="round" />
-        <line x1="16" y1="66" x2="48" y2="66" stroke="#CBD5E1" strokeWidth="2" strokeLinecap="round" />
-        <line x1="16" y1="78" x2="56" y2="78" stroke="#CBD5E1" strokeWidth="2" strokeLinecap="round" />
-      </svg>
-      <div className="mt-3 text-center">
-        <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">{label}</p>
-        <p className="mt-1 text-[10px] text-slate-300 font-medium">Will be uploaded soon</p>
-      </div>
-    </div>
-  );
-}
+
 
 /* ==============================================
    DOCUMENTS SECTION
@@ -443,9 +420,14 @@ export default function CampaignPage() {
   const [campaignState, setCampaignState] = useState<Campaign | null>(null);
   const [isExpanded, setIsExpanded] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
-  const sectorFallback = sectorProjects.find((s) => s.id === id);
-  const synthesizedCampaign: Campaign | undefined = sectorFallback
-    ? {
+
+  const baseCampaign = useMemo<Campaign | undefined>(() => {
+    const fromShared = campaignsData.find((c) => c.id === id);
+    if (fromShared) return fromShared;
+
+    const sectorFallback = sectorProjects.find((s) => s.id === id);
+    if (sectorFallback) {
+      return {
         id: sectorFallback.id,
         title: sectorFallback.title,
         image: sectorFallback.image,
@@ -477,14 +459,16 @@ export default function CampaignPage() {
         ],
         sharesCount: 45,
         documents: [],
-      }
-    : undefined;
+      };
+    }
 
-  const baseCampaign = campaignsData.find((c) => c.id === id) || synthesizedCampaign || campaignsData[0];
+    return campaignsData[0];
+  }, [id]);
 
+  // Reset local donation state when navigating to a different campaign
   useEffect(() => {
-    if (baseCampaign && !campaignState) setCampaignState({ ...baseCampaign });
-  }, [baseCampaign, campaignState]);
+    setCampaignState(null);
+  }, [id]);
 
   const campaign = campaignState || baseCampaign;
 
@@ -501,7 +485,7 @@ export default function CampaignPage() {
 
   const openDonation = () => setShowTransaction(true);
 
-  const handleDonate = (amount: number, _isMonthly: boolean) => {
+  const handleDonate = (amount: number) => {
     setDonationAmount(amount);
     setShowTransaction(false);
     setShowPayment(true);
@@ -510,16 +494,17 @@ export default function CampaignPage() {
   const handlePaymentSuccess = useCallback(() => {
     setShowPayment(false);
     setCampaignState((prev) => {
-      if (!prev) return prev;
+      const current = prev || baseCampaign;
+      if (!current) return null;
       return {
-        ...prev,
-        raisedAmount: prev.raisedAmount + donationAmount,
-        supporters: prev.supporters + 1,
-        donations: [{ initials: 'YO', name: 'You', amount: donationAmount }, ...prev.donations],
+        ...current,
+        raisedAmount: current.raisedAmount + donationAmount,
+        supporters: current.supporters + 1,
+        donations: [{ initials: 'YO', name: 'You', amount: donationAmount }, ...current.donations],
       };
     });
     setDonationAmount(0);
-  }, [donationAmount]);
+  }, [donationAmount, baseCampaign]);
 
   if (!campaign) {
     return (

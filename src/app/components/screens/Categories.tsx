@@ -1,6 +1,6 @@
 import React from 'react'
 import IconSection from '../sections/IconSection'
-import { Icon } from 'lucide-react'
+
 
 export default function Categories() {
     return (

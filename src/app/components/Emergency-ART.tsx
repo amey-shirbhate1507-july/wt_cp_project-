@@ -5,7 +5,7 @@ import React from 'react';
 const ContactSection = () => {
   return (
     <section
-      className="bg-cover bg-center text-white flex items-center justify-center px-4 sm:px-6 md:px-10 py-8 md:py-12"
+      className="bg-cover bg-center text-white flex items-center justify-center px-4 sm:px-6 md:px-10 py-10 md:py-14 my-8 sm:my-12 md:my-16 shadow-sm"
       style={{
         backgroundImage:
           "linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.65)), url('/images/party-helpdesk-bg.jpg')",

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+
 import { FaRupeeSign, FaChevronRight } from 'react-icons/fa';
 
 export default function Banner() {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 
 const reviews = [
@@ -94,10 +95,12 @@ export default function Reviews() {
           <p className="mt-2 text-gray-700 text-sm sm:text-base md:text-lg">
             Based on <span className="font-bold">46 reviews</span>
           </p>
-          <img
+          <Image
             src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg"
             alt="Google"
-            className="w-20 sm:w-28 mt-3"
+            width={112}
+            height={36}
+            className="w-20 sm:w-28 mt-3 h-auto"
           />
         </div>
 
@@ -123,9 +126,11 @@ export default function Reviews() {
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-3 min-w-0">
                       {review.avatar.startsWith("/") ? (
-                        <img
+                        <Image
                           src={review.avatar}
                           alt={review.name}
+                          width={48}
+                          height={48}
                           className="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover shrink-0"
                         />
                       ) : (
@@ -142,9 +147,11 @@ export default function Reviews() {
                         </p>
                       </div>
                     </div>
-                    <img
+                    <Image
                       src="/images/owner.jpg"
                       alt="Owner"
+                      width={36}
+                      height={36}
                       className="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover shrink-0"
                     />
                   </div>

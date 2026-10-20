@@ -60,15 +60,7 @@ export default function Navbar() {
     }
   }, [stateFromParams]);
 
-  const redirectToLogin = () => router.push('/login');
-  const redirectToHome = () => {
-    closeMenu();
-    if (activeState) {
-      router.push(`/?state=${encodeURIComponent(activeState)}`);
-    } else {
-      router.push('/');
-    }
-  };
+
   const redirectToStartPage = () => {
     closeMenu();
     if (typeof window !== 'undefined') {
@@ -218,11 +210,7 @@ export default function Navbar() {
 
                   if (sectorList.includes(titleLower)) {
                     dispatch(setActiveSection(titleLower));
-                    if (isMaharashtra) {
-                      router.push(`/projects?state=${encodeURIComponent(stateParam)}&section=${titleLower}`);
-                    } else {
-                      router.push(`/?state=${encodeURIComponent(stateParam)}&section=${titleLower}`);
-                    }
+                    router.push(`/projects?state=${encodeURIComponent(stateParam)}&section=${titleLower}`);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   } else if (titleLower === 'home') {
                     dispatch(setActiveSection('home'));
