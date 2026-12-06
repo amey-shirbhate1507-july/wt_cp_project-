@@ -48,6 +48,44 @@ export default function Navbar() {
     }
   };
   const [activeState, setActiveState] = useState<string | null>(stateFromParams);
+  const [loggedUser, setLoggedUser] = useState<{ name: string; phone?: string } | null>(null);
+
+  // Sync logged-in user from localStorage client-side
+  React.useEffect(() => {
+    const syncUser = () => {
+      if (typeof window === 'undefined') return;
+      const token = localStorage.getItem('token');
+      const userName = localStorage.getItem('userName');
+      const userPhone = localStorage.getItem('userPhone');
+      if (token && (userName || userPhone)) {
+        setLoggedUser({
+          name: userName || `User ${userPhone?.slice(-4) || ''}`,
+          phone: userPhone || undefined,
+        });
+      } else {
+        setLoggedUser(null);
+      }
+    };
+    syncUser();
+    window.addEventListener('sanjivani-auth-change', syncUser);
+    window.addEventListener('storage', syncUser);
+    return () => {
+      window.removeEventListener('sanjivani-auth-change', syncUser);
+      window.removeEventListener('storage', syncUser);
+    };
+  }, []);
+
+  const handleLogout = () => {
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('token');
+      localStorage.removeItem('userName');
+      localStorage.removeItem('userPhone');
+      localStorage.removeItem('loginTime');
+      window.dispatchEvent(new Event('sanjivani-auth-change'));
+    }
+    setLoggedUser(null);
+    closeMenu();
+  };
 
   // Sync state from sessionStorage client-side after initial mount to prevent SSR hydration mismatch
   React.useEffect(() => {
@@ -136,8 +174,18 @@ export default function Navbar() {
             <IconSection />
           </div>
 
-          {/* Right side: hamburger on mobile | login always */}
-          <div className="flex items-center gap-3">
+          {/* Right side: logged-in user initial on mobile | hamburger */}
+          <div className="flex items-center gap-2 sm:gap-3">
+            {loggedUser && (
+              <div className="sm:hidden flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 rounded-full pl-1 pr-2.5 py-0.5">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#1b6b3e] text-white text-xs font-extrabold">
+                  {loggedUser.name.trim().charAt(0).toUpperCase() || 'U'}
+                </span>
+                <span className="text-[11px] font-bold text-[#14532d] max-w-[80px] truncate">
+                  {loggedUser.name.trim().split(/\s+/)[0]}
+                </span>
+              </div>
+            )}
             {/* Hamburger — mobile only */}
             <button suppressHydrationWarning
               onClick={openMenu}
@@ -196,7 +244,34 @@ export default function Navbar() {
           className="flex-1 overflow-y-auto py-2 px-2 pb-4 space-y-0.5"
           style={{ WebkitOverflowScrolling: 'touch' }}
         >
-          {navItems.map((item, i) => (
+          {navItems.map((item, i) => {
+            if (item.title.toLowerCase() === 'login' && loggedUser) {
+              const firstLetter = loggedUser.name.trim().charAt(0).toUpperCase() || 'U';
+              return (
+                <div key={i} className="mt-2 pt-2 border-t border-slate-100 px-2 space-y-2">
+                  <div className="flex items-center gap-2.5 px-2 py-1.5 rounded-xl bg-emerald-50">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1b6b3e] text-white text-xs font-extrabold">
+                      {firstLetter}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-extrabold text-[#14532d] truncate">{loggedUser.name}</p>
+                      {loggedUser.phone && (
+                        <p className="text-[10px] text-slate-600">+91 {loggedUser.phone}</p>
+                      )}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="w-full py-2 px-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-extrabold uppercase tracking-wider transition-colors text-center"
+                  >
+                    Logout
+                  </button>
+                </div>
+              );
+            }
+
+            return (
             <button suppressHydrationWarning
               key={i}
               onClick={() => {
@@ -204,7 +279,6 @@ export default function Navbar() {
                 if (typeof window !== 'undefined') {
                   const urlParams = new URLSearchParams(window.location.search);
                   const stateParam = urlParams.get('state') || sessionStorage.getItem('selectedState') || 'Maharashtra';
-                  const isMaharashtra = stateParam?.toLowerCase() === 'maharashtra';
                   const titleLower = item.title.toLowerCase();
                   const sectorList = ['air', 'water', 'food', 'clothes', 'shelter', 'solar', 'education', 'work', 'medical', 'legal'];
 
@@ -222,8 +296,9 @@ export default function Navbar() {
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   } else if (titleLower === 'login') {
                     router.push('/login');
-                  } else if (titleLower === 'district' && isMaharashtra) {
-                    router.push('/district');
+                  } else if (titleLower === 'district') {
+                    router.push(`/district?state=${encodeURIComponent(stateParam)}`);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
                   }
                 }
               }}
@@ -234,7 +309,8 @@ export default function Navbar() {
               </span>
               {item.title}
             </button>
-          ))}
+            );
+          })}
         </nav>
       </div>
     </>

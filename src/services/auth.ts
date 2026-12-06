@@ -12,6 +12,7 @@ export interface SendOtpRequest {
 export interface VerifyOtpRequest {
     mobileNumber: string;
     otp: string;
+    name?: string;
 }
 
 export interface AuthResponse {
@@ -28,7 +29,17 @@ export const login = async (data:LoginRequest):Promise<AuthResponse> =>{
     return response.data;
 }
 
-export const sendOtp = async (data: SendOtpRequest): Promise<{ success: boolean; message: string; devOtp?: string }> => {
+export interface SendOtpResponse {
+    success: boolean;
+    message: string;
+    deliveryMode?: 'sms' | 'dev-fallback';
+    provider?: string;
+    gatewayError?: string;
+    devOtp?: string;
+    expiresInSeconds?: number;
+}
+
+export const sendOtp = async (data: SendOtpRequest): Promise<SendOtpResponse> => {
     // Call the OTP API route
     const localRes = await fetch('/api/auth/otp', {
         method: 'POST',
@@ -46,7 +57,12 @@ export const verifyOtp = async (data: VerifyOtpRequest): Promise<AuthResponse> =
     const localRes = await fetch('/api/auth/otp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'verify', mobileNumber: data.mobileNumber, otp: data.otp })
+        body: JSON.stringify({
+            action: 'verify',
+            mobileNumber: data.mobileNumber,
+            otp: data.otp,
+            name: data.name,
+        })
     });
     const resData = await localRes.json();
     if (!localRes.ok || !resData.success) {
@@ -55,6 +71,9 @@ export const verifyOtp = async (data: VerifyOtpRequest): Promise<AuthResponse> =
     return {
         token: resData.token || `jwt-${Date.now()}`,
         roles: ['ROLE_USER'],
-        user: { mobileNumber: data.mobileNumber }
+        user: {
+            name: resData.user?.name || data.name,
+            mobileNumber: data.mobileNumber,
+        }
     };
 }

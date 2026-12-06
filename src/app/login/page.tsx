@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { Suspense, useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { 
   Phone, 
+  User,
   Loader2, 
   CheckCircle2, 
   AlertCircle, 
@@ -28,15 +29,19 @@ const CorporateRegisterInit: RegisterCorporateReq = {
   role: "ROLE_CORPORATE",
 };
 
-export default function LoginPage() {
+function LoginPageContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const loginReason = searchParams ? searchParams.get("reason") : null;
 
   // Active view: 'login-phone' | 'login-otp' | 'password-login' | 'corporate-register'
   const [viewState, setViewState] = useState<
     "login-phone" | "login-otp" | "password-login" | "corporate-register"
   >("login-phone");
 
-  // Phone number state
+  // Name & Phone number state
+  const [fullName, setFullName] = useState("");
+  const [nameError, setNameError] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
   const [phoneError, setPhoneError] = useState("");
 
@@ -48,6 +53,7 @@ export default function LoginPage() {
   const [timer, setTimer] = useState(45);
   const [isTimerActive, setIsTimerActive] = useState(false);
   const [devOtp, setDevOtp] = useState<string | null>(null);
+  const [gatewayError, setGatewayError] = useState<string | null>(null);
 
   // References for the 6 OTP input boxes
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
@@ -60,6 +66,27 @@ export default function LoginPage() {
 
   // Registration states
   const [corporateRegister, setCorporateRegister] = useState<RegisterCorporateReq>(CorporateRegisterInit);
+
+  // Prefill name/phone if user was redirected from Party Help Desk
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const pending = sessionStorage.getItem("pendingHelpDesk");
+    if (pending) {
+      try {
+        const parsed = JSON.parse(pending);
+        if (parsed.name && !fullName) setFullName(String(parsed.name));
+        if (parsed.mobile && !phoneNumber) {
+          let digits = String(parsed.mobile).replace(/\D/g, "");
+          if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
+          else if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
+          setPhoneNumber(digits.slice(0, 10));
+        }
+      } catch {
+        // Ignore malformed draft
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Countdown timer effect
   useEffect(() => {
@@ -94,17 +121,27 @@ export default function LoginPage() {
     return digits || "89******2839";
   };
 
-  // Handle phone input changes
+  // Handle phone input changes (strip +91 / leading 0 if pasted)
   const handlePhoneChange = (val: string) => {
-    // Only allow digits up to 10
-    const cleaned = val.replace(/\D/g, "").slice(0, 10);
-    setPhoneNumber(cleaned);
+    let digits = val.replace(/\D/g, "");
+    if (digits.length === 12 && digits.startsWith("91")) {
+      digits = digits.slice(2);
+    } else if (digits.length === 11 && digits.startsWith("0")) {
+      digits = digits.slice(1);
+    }
+    setPhoneNumber(digits.slice(0, 10));
     if (phoneError) setPhoneError("");
   };
 
   // Generate OTP handler
   const handleGenerateOtp = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
+    const trimmedName = fullName.trim();
+    if (trimmedName.length < 2) {
+      setNameError("Please enter your full name (at least 2 characters)");
+      return;
+    }
+
     const cleaned = phoneNumber.replace(/\D/g, "");
     if (!/^[6-9]\d{9}$/.test(cleaned)) {
       setPhoneError("Please enter a valid 10-digit mobile number starting with 6, 7, 8, or 9");
@@ -112,18 +149,21 @@ export default function LoginPage() {
     }
 
     setLoading(true);
+    setNameError("");
     setPhoneError("");
     try {
       const res = await sendOtp({ mobileNumber: cleaned });
       setDevOtp(res.devOtp || null);
+      setGatewayError(res.gatewayError || null);
       setOtp(["", "", "", "", "", ""]);
       setOtpError("");
       setSuccessMsg(res.message || "OTP sent successfully to your mobile number");
       setTimer(45);
       setIsTimerActive(true);
       setViewState("login-otp");
-    } catch (err: any) {
-      setPhoneError(err?.message || "Failed to send OTP. Please try again.");
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Failed to send OTP. Please try again.";
+      setPhoneError(msg);
     } finally {
       setLoading(false);
     }
@@ -189,17 +229,32 @@ export default function LoginPage() {
       const resp = await verifyOtp({
         mobileNumber: phoneNumber,
         otp: fullOtp,
+        name: fullName.trim(),
       });
 
-      // Save token if available
+      const resolvedName = resp.user?.name || fullName.trim() || `User ${phoneNumber.slice(-4)}`;
+
+      // Save user session info for Navbar display
       if (typeof window !== "undefined") {
         if (resp.token) localStorage.setItem("token", resp.token);
+        localStorage.setItem("userName", resolvedName);
         localStorage.setItem("userPhone", phoneNumber);
+        localStorage.setItem(
+          "loginTime",
+          new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })
+        );
+        window.dispatchEvent(new Event("sanjivani-auth-change"));
       }
 
       setSuccessMsg("OTP verified successfully! Redirecting...");
       setTimeout(() => {
-        router.push("/");
+        const savedState =
+          typeof window !== "undefined" ? sessionStorage.getItem("selectedState") : null;
+        if (savedState) {
+          router.push(`/?state=${encodeURIComponent(savedState)}`);
+        } else {
+          router.push("/");
+        }
       }, 1000);
     } catch (err: any) {
       setOtpError(err?.message || "Invalid OTP. Please check and try again.");
@@ -217,16 +272,26 @@ export default function LoginPage() {
     try {
       const res = await sendOtp({ mobileNumber: phoneNumber });
       setDevOtp(res.devOtp || null);
+      setGatewayError(res.gatewayError || null);
       setOtp(["", "", "", "", "", ""]);
       setTimer(45);
       setIsTimerActive(true);
       setSuccessMsg(res.message || "New OTP sent successfully");
       inputRefs.current[0]?.focus();
-    } catch (err: any) {
-      setOtpError(err?.message || "Failed to resend OTP.");
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Failed to resend OTP.";
+      setOtpError(msg);
     } finally {
       setLoading(false);
     }
+  };
+
+  // Auto-fill dev OTP helper when testing locally without SMS provider keys
+  const handleAutoFillDevOtp = () => {
+    if (!devOtp) return;
+    setOtp(devOtp.slice(0, 6).split(""));
+    setOtpError("");
+    inputRefs.current[5]?.focus();
   };
 
   // Change phone number handler
@@ -234,6 +299,8 @@ export default function LoginPage() {
     setOtp(["", "", "", "", "", ""]);
     setOtpError("");
     setSuccessMsg("");
+    setDevOtp(null);
+    setGatewayError(null);
     setIsTimerActive(false);
     setViewState("login-phone");
   };
@@ -243,11 +310,37 @@ export default function LoginPage() {
     setLoading(true);
     try {
       const resp = await login(passwordAuth);
-      if (typeof window !== "undefined" && resp.token) {
-        localStorage.setItem("token", resp.token);
+      const resolvedName = resp.user?.name || passwordAuth.mobileNumber;
+      await fetch("/api/auth/login-history", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: resolvedName,
+          mobileNumber: passwordAuth.mobileNumber,
+          loginMethod: "password",
+        }),
+      }).catch(() => null);
+
+      if (typeof window !== "undefined") {
+        if (resp.token) localStorage.setItem("token", resp.token);
+        localStorage.setItem("userName", resolvedName);
+        localStorage.setItem("userPhone", passwordAuth.mobileNumber);
+        localStorage.setItem(
+          "loginTime",
+          new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })
+        );
+        window.dispatchEvent(new Event("sanjivani-auth-change"));
       }
       setSuccessMsg("Logged in successfully! Redirecting...");
-      setTimeout(() => router.push("/"), 1000);
+      setTimeout(() => {
+        const savedState =
+          typeof window !== "undefined" ? sessionStorage.getItem("selectedState") : null;
+        if (savedState) {
+          router.push(`/?state=${encodeURIComponent(savedState)}`);
+        } else {
+          router.push("/");
+        }
+      }, 1000);
     } catch {
       setPhoneError("Login failed. Check your mobile number and password.");
     } finally {
@@ -297,6 +390,13 @@ export default function LoginPage() {
           <div className="w-full max-w-[440px]">
             <div className="bg-white rounded-2xl sm:rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-gray-100 p-7 sm:p-9 transition-all">
 
+              {loginReason === "helpdesk" && (
+                <div className="mb-5 flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-amber-800">
+                  <AlertCircle className="w-4 h-4 shrink-0 text-amber-600" />
+                  <span>Please login to submit your Party Help Desk request.</span>
+                </div>
+              )}
+
               {/* ────────────────────────────────────────────────────────── */}
               {/* STEP 1: WELCOME BACK / ENTER PHONE NUMBER                  */}
               {/* ────────────────────────────────────────────────────────── */}
@@ -311,6 +411,42 @@ export default function LoginPage() {
                   </p>
 
                   <form onSubmit={handleGenerateOtp} className="space-y-4">
+                    <div>
+                      <label
+                        htmlFor="fullName"
+                        className="block text-xs sm:text-sm font-semibold text-gray-700 mb-1.5"
+                      >
+                        Full Name
+                      </label>
+                      <div
+                        className={`flex items-center border rounded-lg px-3.5 py-3 bg-white transition-all ${
+                          nameError
+                            ? "border-red-400 focus-within:ring-2 focus-within:ring-red-100"
+                            : "border-gray-200 focus-within:border-[#1b6b3e] focus-within:ring-2 focus-within:ring-[#1b6b3e]/15"
+                        }`}
+                      >
+                        <User className="w-4 h-4 text-gray-400 mr-2.5 flex-shrink-0" />
+                        <input
+                          id="fullName"
+                          type="text"
+                          value={fullName}
+                          onChange={(e) => {
+                            setFullName(e.target.value);
+                            if (nameError) setNameError("");
+                          }}
+                          placeholder="Enter your full name"
+                          className="w-full text-sm text-gray-800 placeholder:text-gray-400 outline-none bg-transparent font-normal"
+                        />
+                      </div>
+
+                      {nameError && (
+                        <p className="text-xs text-red-500 mt-1.5 flex items-center gap-1 font-medium">
+                          <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
+                          <span>{nameError}</span>
+                        </p>
+                      )}
+                    </div>
+
                     <div>
                       <label
                         htmlFor="phoneNumber"
@@ -348,7 +484,7 @@ export default function LoginPage() {
 
                     <button
                       type="submit"
-                      disabled={loading || phoneNumber.length < 10}
+                      disabled={loading || phoneNumber.length < 10 || fullName.trim().length < 2}
                       className="w-full mt-6 py-3.5 bg-[#1b6b3e] hover:bg-[#155a33] active:bg-[#114728] text-white font-semibold text-sm sm:text-base rounded-lg transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       {loading ? (
@@ -401,10 +537,24 @@ export default function LoginPage() {
 
                   {/* Development fallback alert if no external SMS gateway is configured yet */}
                   {devOtp && (
-                    <div className="mb-4 py-2 px-3 bg-amber-50 border border-amber-200 rounded-lg text-center text-xs text-amber-800">
-                      <span>SMS Gateway not configured in .env.local yet.</span>
-                      <div className="mt-1 font-semibold text-amber-900">
-                        Dispatched OTP: <span className="font-bold tracking-widest text-sm bg-white px-2 py-0.5 rounded border border-amber-300 ml-1 select-all">{devOtp}</span>
+                    <div className="mb-4 py-2.5 px-3 bg-amber-50 border border-amber-200 rounded-lg text-center text-xs text-amber-800">
+                      <span>
+                        {gatewayError
+                          ? `SMS gateway error (${gatewayError}). Using fallback OTP:`
+                          : "No SMS API key configured in .env.local yet — add FAST2SMS_API_KEY, MSG91_AUTH_KEY, or TWILIO_* for live handset SMS."}
+                      </span>
+                      <div className="mt-1.5 flex items-center justify-center gap-2 font-semibold text-amber-900">
+                        <span>Test OTP:</span>
+                        <span className="font-bold tracking-widest text-sm bg-white px-2 py-0.5 rounded border border-amber-300 select-all">
+                          {devOtp}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={handleAutoFillDevOtp}
+                          className="px-2 py-0.5 rounded bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold transition-colors cursor-pointer"
+                        >
+                          Auto-fill
+                        </button>
                       </div>
                     </div>
                   )}
@@ -674,5 +824,13 @@ export default function LoginPage() {
         © {new Date().getFullYear()} Sanjivani National Party. All rights reserved.
       </footer>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#f0f2f5]" />}>
+      <LoginPageContent />
+    </Suspense>
   );
 }

@@ -1,7 +1,7 @@
 "use client"
 
 import React, { ReactElement, useEffect, useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/store';
 import { setActiveSection } from '@/store/sectionSlice';
@@ -41,14 +41,61 @@ const IconsData: IconData[] = [
 ];
 
 export default function IconSection() {
+  const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
   const dispatch = useDispatch();
   const reduxSection = useSelector((state: RootState) => state.section?.activeSection);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [loggedUser, setLoggedUser] = useState<{ name: string; phone?: string; loginTime?: string } | null>(null);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
 
-  // Sync selected index based on active section param or Redux state
+  // Sync logged-in user from localStorage (client-side only to prevent hydration mismatch)
   useEffect(() => {
+    const syncUser = () => {
+      if (typeof window === 'undefined') return;
+      const token = localStorage.getItem('token');
+      const userName = localStorage.getItem('userName');
+      const userPhone = localStorage.getItem('userPhone');
+      const loginTime = localStorage.getItem('loginTime');
+      if (token && (userName || userPhone)) {
+        setLoggedUser({
+          name: userName || `User ${userPhone?.slice(-4) || ''}`,
+          phone: userPhone || undefined,
+          loginTime: loginTime || undefined,
+        });
+      } else {
+        setLoggedUser(null);
+      }
+    };
+    syncUser();
+    window.addEventListener('sanjivani-auth-change', syncUser);
+    window.addEventListener('storage', syncUser);
+    return () => {
+      window.removeEventListener('sanjivani-auth-change', syncUser);
+      window.removeEventListener('storage', syncUser);
+    };
+  }, [pathname]);
+
+  const handleLogout = () => {
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('token');
+      localStorage.removeItem('userName');
+      localStorage.removeItem('userPhone');
+      localStorage.removeItem('loginTime');
+      window.dispatchEvent(new Event('sanjivani-auth-change'));
+    }
+    setUserMenuOpen(false);
+    setLoggedUser(null);
+  };
+
+  // Sync selected index based on active route, section param, or Redux state
+  useEffect(() => {
+    if (pathname === '/district') {
+      const districtIdx = IconsData.findIndex(item => item.title.toLowerCase() === 'district');
+      if (districtIdx !== -1) setSelectedIndex(districtIdx);
+      return;
+    }
     const urlSection = searchParams ? searchParams.get('section') : null;
     const current = (urlSection || reduxSection)?.toLowerCase();
     if (current === 'shelter') {
@@ -84,7 +131,7 @@ export default function IconSection() {
     } else if (!urlSection || current === 'home') {
       setSelectedIndex(0);
     }
-  }, [searchParams, reduxSection]);
+  }, [pathname, searchParams, reduxSection]);
 
   const handleIconClick = (data: IconData, index: number) => {
     setSelectedIndex(index);
@@ -92,7 +139,6 @@ export default function IconSection() {
 
     const urlParams = new URLSearchParams(window.location.search);
     const stateParam = urlParams.get('state') || sessionStorage.getItem('selectedState') || 'Maharashtra';
-    const isMaharashtra = stateParam?.toLowerCase() === 'maharashtra';
     const titleLower = data.title.toLowerCase();
     const sectorList = ['air', 'water', 'food', 'clothes', 'shelter', 'solar', 'education', 'work', 'medical', 'legal'];
 
@@ -110,12 +156,9 @@ export default function IconSection() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (titleLower === 'login') {
       router.push('/login');
-    } else if (titleLower === 'district' && isMaharashtra) {
-      if (window.location.pathname === '/district') {
-        window.location.reload();
-      } else {
-        router.push('/district');
-      }
+    } else if (titleLower === 'district') {
+      router.push(`/district?state=${encodeURIComponent(stateParam)}`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
@@ -124,9 +167,60 @@ export default function IconSection() {
       <div className="flex flex-wrap sm:flex-nowrap justify-center items-center">
         {IconsData.map((data, index) => {
           const isSelected = selectedIndex === index;
+          const isLoginItem = data.title.toLowerCase() === 'login';
           const labelClass = isSelected
             ? 'text-xs font-bold text-blue-600'
             : 'text-xs font-bold text-black';
+
+          if (isLoginItem && loggedUser) {
+            const firstLetter = loggedUser.name.trim().charAt(0).toUpperCase() || 'U';
+            const firstName = loggedUser.name.trim().split(/\s+/)[0] || loggedUser.name;
+            return (
+              <div key={index} className="relative flex-grow sm:flex-grow-0">
+                <button
+                  type="button"
+                  onClick={() => setUserMenuOpen((prev) => !prev)}
+                  className="cursor-pointer flex flex-col items-center justify-center px-2 py-1 rounded-lg min-h-[64px] sm:min-w-[56px] transition-all duration-300 hover:bg-emerald-50"
+                  title={`${loggedUser.name} — Click for account options`}
+                >
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#1b6b3e] text-white text-xs font-extrabold shadow-sm">
+                    {firstLetter}
+                  </span>
+                  <span className="text-xs font-bold text-[#14532d] mt-1 text-center truncate max-w-[68px]">
+                    {firstName}
+                  </span>
+                </button>
+
+                {userMenuOpen && (
+                  <div className="absolute right-0 top-full mt-2 w-56 rounded-xl bg-white border border-slate-200 shadow-xl p-3 z-50 text-left">
+                    <div className="flex items-center gap-2.5 pb-2.5 border-b border-slate-100">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1b6b3e] text-white text-sm font-extrabold">
+                        {firstLetter}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-slate-900 truncate">{loggedUser.name}</p>
+                        {loggedUser.phone && (
+                          <p className="text-[11px] text-slate-500">+91 {loggedUser.phone}</p>
+                        )}
+                      </div>
+                    </div>
+                    {loggedUser.loginTime && (
+                      <p className="text-[10px] text-slate-500 mt-2">
+                        Logged in: {loggedUser.loginTime}
+                      </p>
+                    )}
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="mt-2.5 w-full py-1.5 px-3 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold transition-colors cursor-pointer"
+                    >
+                      Logout
+                    </button>
+                  </div>
+                )}
+              </div>
+            );
+          }
 
           return (
             <div

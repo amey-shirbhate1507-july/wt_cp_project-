@@ -1,7 +1,8 @@
 export interface DistrictInfo {
   id: string;
   name: string;
-  marathiName: string;
+  marathiName?: string;
+  localName?: string;
   headquarters: string;
   image: string;
   cx: number;

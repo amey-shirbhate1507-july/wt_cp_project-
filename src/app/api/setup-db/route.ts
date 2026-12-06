@@ -31,6 +31,19 @@ export async function GET() {
       )
     `);
 
+    await connection.query(`
+      CREATE TABLE IF NOT EXISTS login_logs (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        user_name VARCHAR(150) NOT NULL,
+        mobile_number VARCHAR(20) NOT NULL,
+        login_date VARCHAR(40) NOT NULL,
+        login_time VARCHAR(40) NOT NULL,
+        login_at DATETIME NOT NULL,
+        login_method VARCHAR(30) DEFAULT 'otp',
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+
     // 2. Check if the table is empty
     const [rows]: any = await connection.query('SELECT COUNT(*) as count FROM issues');
     

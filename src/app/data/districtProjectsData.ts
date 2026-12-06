@@ -1,0 +1,1306 @@
+export type DistrictProjectStatus = 'done' | 'in-progress' | 'working';
+
+export interface DistrictProject {
+  id: string;
+  title: string;
+  sector: string;
+  status: DistrictProjectStatus;
+  progress: number;
+  image: string;
+  location: string;
+  budget: string;
+  beneficiaries: string;
+  shortDescription: string;
+  timeline: string;
+}
+
+interface UniqueProjectSeed {
+  title: string;
+  sector: string;
+  status: DistrictProjectStatus;
+  image: string;
+  budget: string;
+  beneficiaries: string;
+  shortDescription: string;
+}
+
+interface CoreTemplate {
+  key: string;
+  title: (districtName: string) => string;
+  sector: string;
+  image: string;
+  budget: string;
+  beneficiaries: string;
+  shortDescription: (districtName: string) => string;
+}
+
+const CORE_TEMPLATES: CoreTemplate[] = [
+  {
+    key: 'water-ro',
+    title: (d) => `Clean Drinking Water Filtration & School RO Units in ${d}`,
+    sector: 'Water',
+    image: '/images/water.jpg',
+    budget: '₹12.5 Lakh',
+    beneficiaries: '18,000+ residents',
+    shortDescription: (d) =>
+      `Installing community RO filtration kiosks and safe drinking water units across Zilla Parishad schools in ${d}.`,
+  },
+  {
+    key: 'mobile-health',
+    title: (d) => `Mobile Primary Health & Maternal Care Camp — ${d}`,
+    sector: 'Medical',
+    image: '/images/medical.png',
+    budget: '₹18.0 Lakh',
+    beneficiaries: '9,500+ patients',
+    shortDescription: (d) =>
+      `Doorstep primary health checkups, maternal care diagnostics, and essential medicines across rural talukas of ${d}.`,
+  },
+  {
+    key: 'solar-lights',
+    title: (d) => `Solar Streetlights & Gram Panchayat Rooftop Solar in ${d}`,
+    sector: 'Solar',
+    image: '/images/solar.jpg',
+    budget: '₹22.0 Lakh',
+    beneficiaries: '24 villages',
+    shortDescription: (d) =>
+      `Deploying dusk-to-dawn LED solar streetlights and clean rooftop solar micro-systems for public buildings in ${d}.`,
+  },
+  {
+    key: 'digital-schools',
+    title: (d) => `Digital Classroom & Scholarship Kits for ${d} ZP Schools`,
+    sector: 'Education',
+    image: '/images/education.jpg',
+    budget: '₹15.0 Lakh',
+    beneficiaries: '4,200+ students',
+    shortDescription: (d) =>
+      `Equipping government primary and secondary classrooms in ${d} with smart projectors, learning tablets, and study kits.`,
+  },
+  {
+    key: 'annapurna-food',
+    title: (d) => `Annapurna Community Nutrition & Ration Relief Drive — ${d}`,
+    sector: 'Food',
+    image: '/images/food-banner.jpg',
+    budget: '₹10.5 Lakh',
+    beneficiaries: '12,000+ families',
+    shortDescription: (d) =>
+      `Monthly nutrition kits, fortified ration packs, and midday meal support for vulnerable households in ${d}.`,
+  },
+];
+
+// Status patterns for the 5 shared core projects (varied across districts so all 3 statuses appear)
+const CORE_STATUS_PATTERNS: DistrictProjectStatus[][] = [
+  ['done', 'in-progress', 'done', 'working', 'in-progress'],
+  ['in-progress', 'done', 'working', 'done', 'in-progress'],
+  ['done', 'working', 'in-progress', 'done', 'working'],
+  ['working', 'done', 'done', 'in-progress', 'done'],
+];
+
+const DISTRICT_DISPLAY_NAMES: Record<string, string> = {
+  ahilyanagar: 'Ahilyanagar',
+  akola: 'Akola',
+  amravati: 'Amravati',
+  chhatrapatisambhajinagar: 'Chhatrapati Sambhajinagar',
+  beed: 'Beed',
+  bhandara: 'Bhandara',
+  buldhana: 'Buldhana',
+  chandrapur: 'Chandrapur',
+  dhule: 'Dhule',
+  gadchiroli: 'Gadchiroli',
+  gondia: 'Gondia',
+  hingoli: 'Hingoli',
+  jalgaon: 'Jalgaon',
+  jalna: 'Jalna',
+  kolhapur: 'Kolhapur',
+  latur: 'Latur',
+  mumbaicity: 'Mumbai City',
+  mumbaisuburban: 'Mumbai Suburban',
+  nagpur: 'Nagpur',
+  nanded: 'Nanded',
+  nandurbar: 'Nandurbar',
+  nashik: 'Nashik',
+  dharashiv: 'Dharashiv',
+  palghar: 'Palghar',
+  parbhani: 'Parbhani',
+  pune: 'Pune',
+  raigad: 'Raigad',
+  ratnagiri: 'Ratnagiri',
+  sangli: 'Sangli',
+  satara: 'Satara',
+  sindhudurg: 'Sindhudurg',
+  solapur: 'Solapur',
+  thane: 'Thane',
+  wardha: 'Wardha',
+  washim: 'Washim',
+  yavatmal: 'Yavatmal',
+};
+
+// 4 districts intentionally have 0 projects (empty-state showcase)
+const ZERO_PROJECT_DISTRICTS = new Set(['bhandara', 'hingoli', 'sindhudurg', 'washim']);
+
+const UNIQUE_PROJECTS_BY_DISTRICT: Record<string, UniqueProjectSeed[]> = {
+  // ── 10 MAJOR HUB DISTRICTS (5 shared + 5..7 unique = 10..12 projects) ──────────
+  pune: [
+    {
+      title: 'Urban Miyawaki Micro-Forests Across Industrial Corridors',
+      sector: 'Air',
+      status: 'done',
+      image: '/images/air.jpg',
+      budget: '₹28.0 Lakh',
+      beneficiaries: '14 urban wards',
+      shortDescription: 'Planted dense native Miyawaki forest patches across Pimpri-Chinchwad and Pune belt to curb particulate pollution.',
+    },
+    {
+      title: 'Rural ZP School STEM & Science Lab Kits',
+      sector: 'Education',
+      status: 'done',
+      image: '/images/education.jpg',
+      budget: '₹14.0 Lakh',
+      beneficiaries: '38 rural schools',
+      shortDescription: 'Delivered hands-on science experiment kits, microscopes, and reference libraries to taluka schools.',
+    },
+    {
+      title: 'Mulshi & Velhe Solar Micro-Grid Electrification',
+      sector: 'Solar',
+      status: 'done',
+      image: '/images/solar.jpg',
+      budget: '₹32.0 Lakh',
+      beneficiaries: '16 hilly hamlets',
+      shortDescription: 'Clean off-grid solar backup systems powering community halls and evening study centers in western ghats.',
+    },
+    {
+      title: 'Rural-Periurban Youth IT & Job Placement Cell',
+      sector: 'Work',
+      status: 'in-progress',
+      image: '/images/work.png',
+      budget: '₹19.5 Lakh',
+      beneficiaries: '1,400+ youth',
+      shortDescription: 'Practical coding, digital accounting, and interview readiness bootcamps connecting rural youth to employers.',
+    },
+    {
+      title: 'Clean Water ATMs for Peri-Urban Gram Panchayats',
+      sector: 'Water',
+      status: 'in-progress',
+      image: '/images/water-banner.jpg',
+      budget: '₹21.0 Lakh',
+      beneficiaries: '22,000+ citizens',
+      shortDescription: 'Automated 24x7 chilled drinking water dispensing kiosks installed across high-footfall junctions.',
+    },
+    {
+      title: 'Free Dialysis & Cardiac Care Support Center',
+      sector: 'Medical',
+      status: 'working',
+      image: '/images/commandhospital.png',
+      budget: '₹45.0 Lakh',
+      beneficiaries: '3,200+ patients',
+      shortDescription: 'Subsidized dialysis sessions, ECG screening, and emergency cardiac aid for low-income families.',
+    },
+    {
+      title: 'Senior Citizen Home-Care & Physiotherapy Helpline',
+      sector: 'Medical',
+      status: 'working',
+      image: '/images/oldage.jpg',
+      budget: '₹13.5 Lakh',
+      beneficiaries: '1,800+ elders',
+      shortDescription: 'Weekly home nurse visits, mobility aids, and regular blood-pressure checks for elderly citizens living alone.',
+    },
+  ],
+  mumbaicity: [
+    {
+      title: 'Night-Shelter & Winter Blanket Distribution Drive',
+      sector: 'Clothes',
+      status: 'done',
+      image: '/images/clothes.jpg',
+      budget: '₹9.5 Lakh',
+      beneficiaries: '6,500+ citizens',
+      shortDescription: 'Distributed warm blankets, clothing packs, and hygiene kits across South and Central Mumbai shelters.',
+    },
+    {
+      title: 'Free Eye Checkup & Cataract Surgery Camp',
+      sector: 'Medical',
+      status: 'done',
+      image: '/images/medicalhelp.png',
+      budget: '₹16.5 Lakh',
+      beneficiaries: '2,900+ patients',
+      shortDescription: 'Completed free vision screening, prescription spectacles, and zero-cost cataract operations for senior citizens.',
+    },
+    {
+      title: 'Urban Miyawaki Pocket Forest Initiative',
+      sector: 'Air',
+      status: 'in-progress',
+      image: '/images/envx.jpg',
+      budget: '₹24.0 Lakh',
+      beneficiaries: '9 civic plots',
+      shortDescription: 'Transforming unused municipal strips into dense native green lungs to lower urban heat.',
+    },
+    {
+      title: 'Daily Wage Worker Legal Aid & Welfare Clinic',
+      sector: 'Legal',
+      status: 'in-progress',
+      image: '/images/legal.jpg',
+      budget: '₹11.0 Lakh',
+      beneficiaries: '4,100+ workers',
+      shortDescription: 'Free legal counseling, labor card registration, and social-security scheme enrollment camps.',
+    },
+    {
+      title: 'Cancer & Critical Cardiac Patient Aid Desk',
+      sector: 'Medical',
+      status: 'working',
+      image: '/images/patient.png',
+      budget: '₹52.0 Lakh',
+      beneficiaries: '1,100+ families',
+      shortDescription: 'Financial assistance, lodging guidance, and medicine support for families visiting tertiary hospitals.',
+    },
+    {
+      title: 'Street Children Evening Learning & Nutrition Vans',
+      sector: 'Education',
+      status: 'working',
+      image: '/images/children.jpg',
+      budget: '₹17.0 Lakh',
+      beneficiaries: '1,650+ children',
+      shortDescription: 'Mobile classroom vans offering foundational literacy, nutritious snacks, and school enrollment support.',
+    },
+  ],
+  mumbaisuburban: [
+    {
+      title: 'Senior Citizen Community Meals & Care Program',
+      sector: 'Food',
+      status: 'done',
+      image: '/images/oldage1.jpg',
+      budget: '₹14.5 Lakh',
+      beneficiaries: '2,400+ elders',
+      shortDescription: 'Daily hot nutritious tiffins and monthly wellness checkups delivered across Andheri, Borivali, and Kurla.',
+    },
+    {
+      title: 'Suburban Railway Emergency First-Aid Kiosks',
+      sector: 'Medical',
+      status: 'done',
+      image: '/images/medical.png',
+      budget: '₹19.0 Lakh',
+      beneficiaries: '15 station zones',
+      shortDescription: 'Trained paramedic response booths equipped with stretchers, AED units, and trauma kits.',
+    },
+    {
+      title: 'Low-Emission Clean Air Feeder Shuttle Support',
+      sector: 'Air',
+      status: 'in-progress',
+      image: '/images/envx.jpg',
+      budget: '₹30.0 Lakh',
+      beneficiaries: '8 transit corridors',
+      shortDescription: 'Clean electric feeder vans and roadside dust-mitigation green planters along high-traffic corridors.',
+    },
+    {
+      title: 'Community Sanitation & Clean Water Stations',
+      sector: 'Water',
+      status: 'in-progress',
+      image: '/images/water-banner.jpg',
+      budget: '₹23.0 Lakh',
+      beneficiaries: '30,000+ residents',
+      shortDescription: 'Upgrading high-density settlement water pipelines and installing filtered drinking water taps.',
+    },
+    {
+      title: 'Women Self-Help Tailoring & E-Commerce Hub',
+      sector: 'Work',
+      status: 'working',
+      image: '/images/women.jpg',
+      budget: '₹16.0 Lakh',
+      beneficiaries: '850+ women',
+      shortDescription: 'Industrial sewing machines, packaging training, and direct online marketplace onboarding for women groups.',
+    },
+    {
+      title: 'Suburban Youth Digital & Coding Skill Lab',
+      sector: 'Work',
+      status: 'working',
+      image: '/images/work.png',
+      budget: '₹18.5 Lakh',
+      beneficiaries: '1,200+ students',
+      shortDescription: 'Free computer certification, Tally, and web-development cohorts for college dropouts and job seekers.',
+    },
+  ],
+  nagpur: [
+    {
+      title: 'School Dust-Barrier Plantation & Clean Air Monitors',
+      sector: 'Air',
+      status: 'done',
+      image: '/images/tree_plant.jpg',
+      budget: '₹16.0 Lakh',
+      beneficiaries: '42 schools',
+      shortDescription: 'Planted dense green boundary hedges and installed live AQI sensors across school campuses.',
+    },
+    {
+      title: 'Differently-Abled Mobility & Assistive Aids Camp',
+      sector: 'Medical',
+      status: 'done',
+      image: '/images/differabled.jpg',
+      budget: '₹13.0 Lakh',
+      beneficiaries: '950+ beneficiaries',
+      shortDescription: 'Provided motorized tricycles, hearing aids, and prosthetic fittings across Nagpur rural and urban blocks.',
+    },
+    {
+      title: 'Summer Heatwave Chilled Water & Shelter Booths',
+      sector: 'Shelter',
+      status: 'in-progress',
+      image: '/images/shelter.jpg',
+      budget: '₹14.5 Lakh',
+      beneficiaries: '40,000+ commuters',
+      shortDescription: 'Shaded cooling canopies, ORS stations, and chilled drinking water dispensers for peak Vidarbha summers.',
+    },
+    {
+      title: 'Orange Growers Solar Cold Storage Collective',
+      sector: 'Solar',
+      status: 'in-progress',
+      image: '/images/solar.jpg',
+      budget: '₹36.0 Lakh',
+      beneficiaries: '600+ orchard farmers',
+      shortDescription: 'Zero-diesel solar cooling chambers reducing post-harvest citrus spoilage across Katol and Narkhed.',
+    },
+    {
+      title: 'Rural-to-Urban Student Coding Bootcamp',
+      sector: 'Work',
+      status: 'working',
+      image: '/images/work.png',
+      budget: '₹17.5 Lakh',
+      beneficiaries: '1,100+ youth',
+      shortDescription: 'Mentorship-driven software and digital marketing training for youth from neighboring talukas.',
+    },
+    {
+      title: 'Free Essential Medicine Bank at Rural Clinics',
+      sector: 'Medical',
+      status: 'working',
+      image: '/images/medicalhelp.png',
+      budget: '₹15.5 Lakh',
+      beneficiaries: '14,000+ patients',
+      shortDescription: 'Continuous restocking of chronic-care and pediatric medicines at primary health sub-centers.',
+    },
+  ],
+  nashik: [
+    {
+      title: '5,000 Native Trees Highway Green Buffer Zone',
+      sector: 'Air',
+      status: 'done',
+      image: '/images/tree_plant.jpg',
+      budget: '₹19.0 Lakh',
+      beneficiaries: '45 km corridor',
+      shortDescription: 'Completed native tree plantation with drip watering guards along major Nashik highway stretches.',
+    },
+    {
+      title: 'Godavari Riverbank Clean-Up & Bio-Waste Drive',
+      sector: 'Air',
+      status: 'done',
+      image: '/images/environ.jpg',
+      budget: '₹14.0 Lakh',
+      beneficiaries: '18 ghat zones',
+      shortDescription: 'Community volunteer riverfront cleaning, floral waste composting, and public awareness boards.',
+    },
+    {
+      title: 'Grape & Onion Farmer Cold-Chain Support',
+      sector: 'Food',
+      status: 'in-progress',
+      image: '/images/food.JPG',
+      budget: '₹34.0 Lakh',
+      beneficiaries: '1,200+ farmers',
+      shortDescription: 'Subsidized ventilated storage units and solar dehydration sheds for Niphad and Lasalgaon farmers.',
+    },
+    {
+      title: 'Tribal Ashram School Digital Library Upgrade',
+      sector: 'Education',
+      status: 'in-progress',
+      image: '/images/education.jpg',
+      budget: '₹13.5 Lakh',
+      beneficiaries: '2,800+ students',
+      shortDescription: 'Offline Marathi/English e-learning servers and solar power backup for Peint and Surgana schools.',
+    },
+    {
+      title: 'Tribal Taluka Winter Clothes & Blanket Drive',
+      sector: 'Clothes',
+      status: 'working',
+      image: '/images/clothes.jpg',
+      budget: '₹8.5 Lakh',
+      beneficiaries: '5,400+ residents',
+      shortDescription: 'Warm sweaters, woollen blankets, and school uniforms distributed across Igatpuri and Trimbakeshwar.',
+    },
+  ],
+  thane: [
+    {
+      title: 'Urban Slum Children Evening Learning Centers',
+      sector: 'Education',
+      status: 'done',
+      image: '/images/children.jpg',
+      budget: '₹15.0 Lakh',
+      beneficiaries: '2,300+ children',
+      shortDescription: 'Neighborhood after-school tutoring hubs with books, uniforms, and nutritious evening snacks.',
+    },
+    {
+      title: 'Industrial Belt Clean Air Quality Monitors',
+      sector: 'Air',
+      status: 'done',
+      image: '/images/air.jpg',
+      budget: '₹16.5 Lakh',
+      beneficiaries: '12 industrial zones',
+      shortDescription: 'Community air-quality display boards and tree plantation drives around Thane-Belapur clusters.',
+    },
+    {
+      title: 'Lake Rejuvenation & Miyawaki Green Belt',
+      sector: 'Air',
+      status: 'in-progress',
+      image: '/images/plant.jpg',
+      budget: '₹26.0 Lakh',
+      beneficiaries: '7 urban lakes',
+      shortDescription: 'De-weeding, natural wetland filtration, and native lakeside tree belts across Thane and Kalyan.',
+    },
+    {
+      title: 'Women Entrepreneurship & Micro-Enterprise Desk',
+      sector: 'Work',
+      status: 'in-progress',
+      image: '/images/entrepreneurship.jpeg',
+      budget: '₹14.0 Lakh',
+      beneficiaries: '950+ women',
+      shortDescription: 'Business registration, FSSAI licensing, and zero-fee bookkeeping workshops for SHG entrepreneurs.',
+    },
+    {
+      title: 'Daily Wage Worker Legal & Ration Card Camp',
+      sector: 'Legal',
+      status: 'working',
+      image: '/images/legal.jpg',
+      budget: '₹9.0 Lakh',
+      beneficiaries: '6,200+ workers',
+      shortDescription: 'Weekly documentation camps assisting migrant workers with ration portability and health cards.',
+    },
+  ],
+  chhatrapatisambhajinagar: [
+    {
+      title: 'MIDC Industrial Belt Tree Plantation Drive',
+      sector: 'Air',
+      status: 'done',
+      image: '/images/plant.jpg',
+      budget: '₹21.0 Lakh',
+      beneficiaries: '15,000+ saplings',
+      shortDescription: 'Created dense green dust-shield belts around Waluj and Chikalthana industrial estates.',
+    },
+    {
+      title: 'Rural Rainwater Percolation & Check-Dam Repairs',
+      sector: 'Water',
+      status: 'done',
+      image: '/images/Infrastr.jpeg',
+      budget: '₹27.0 Lakh',
+      beneficiaries: '19 villages',
+      shortDescription: 'Desilted community bunds and percolation tanks to replenish groundwater in drought-prone pockets.',
+    },
+    {
+      title: 'Youth Technical & CNC Skill Workshop',
+      sector: 'Work',
+      status: 'in-progress',
+      image: '/images/skill.jpeg',
+      budget: '₹22.5 Lakh',
+      beneficiaries: '900+ trainees',
+      shortDescription: 'Hands-on industrial machining, EV maintenance, and electrical certification aligned to local factories.',
+    },
+    {
+      title: 'Maternal & Child Health Mobile Clinic Van',
+      sector: 'Medical',
+      status: 'in-progress',
+      image: '/images/medical.png',
+      budget: '₹18.5 Lakh',
+      beneficiaries: '7,400+ mothers',
+      shortDescription: 'Antenatal ultrasound checkups, anemia screening, and iron supplements in remote talukas.',
+    },
+    {
+      title: 'Heritage Zone Eco-Cleanliness & Water Kiosks',
+      sector: 'Water',
+      status: 'working',
+      image: '/images/water.jpg',
+      budget: '₹13.0 Lakh',
+      beneficiaries: '25,000+ visitors',
+      shortDescription: 'Plastic-free heritage corridors with filtered drinking water stations and local youth guides.',
+    },
+  ],
+  ahilyanagar: [
+    {
+      title: 'Farm Pond Lining & Micro-Irrigation Support',
+      sector: 'Water',
+      status: 'done',
+      image: '/images/Infrastr.jpeg',
+      budget: '₹29.0 Lakh',
+      beneficiaries: '420+ farm families',
+      shortDescription: 'Provided high-density farm pond liners and drip kits to stabilize rabi crops in Parner and Karjat.',
+    },
+    {
+      title: 'Village Solar Streetlight Corridor Project',
+      sector: 'Solar',
+      status: 'done',
+      image: '/images/solar.jpg',
+      budget: '₹17.0 Lakh',
+      beneficiaries: '28 gram panchayats',
+      shortDescription: 'Installed 320 high-lumen solar poles improving night safety for rural commuters and students.',
+    },
+    {
+      title: 'Rural Women Dairy & Self-Help Skill Center',
+      sector: 'Work',
+      status: 'in-progress',
+      image: '/images/women.jpg',
+      budget: '₹15.5 Lakh',
+      beneficiaries: '1,100+ women',
+      shortDescription: 'Clean milk-testing equipment, cattle nutrition training, and cooperative accounting support.',
+    },
+    {
+      title: 'Drought-Resilient Community Grain Bank',
+      sector: 'Food',
+      status: 'in-progress',
+      image: '/images/food1.jpg',
+      budget: '₹14.0 Lakh',
+      beneficiaries: '3,800+ households',
+      shortDescription: 'Decentralized millet and pulse storage hubs guaranteeing emergency food security during dry spells.',
+    },
+    {
+      title: 'Highway Trauma & Ambulance Assistance Point',
+      sector: 'Medical',
+      status: 'working',
+      image: '/images/medicalhelp.png',
+      budget: '₹21.0 Lakh',
+      beneficiaries: '3 highway junctions',
+      shortDescription: '24-hour rapid-response first-aid posts along Pune-Ahilyanagar and Shirdi corridors.',
+    },
+  ],
+  kolhapur: [
+    {
+      title: 'Flood-Resilient Community Relief Shelter Center',
+      sector: 'Shelter',
+      status: 'done',
+      image: '/images/shelter.jpg',
+      budget: '₹31.0 Lakh',
+      beneficiaries: '4,500+ residents',
+      shortDescription: 'Elevated multipurpose relief shelters with backup solar power and dry ration storage for monsoon floods.',
+    },
+    {
+      title: 'Rural School Bench, Solar & Library Upgrade',
+      sector: 'Education',
+      status: 'done',
+      image: '/images/education.jpg',
+      budget: '₹13.5 Lakh',
+      beneficiaries: '32 ZP schools',
+      shortDescription: 'Replaced worn classroom furniture and delivered Marathi science and storybooks.',
+    },
+    {
+      title: 'Panchganga Riverbank Clean-Up & Filtration',
+      sector: 'Water',
+      status: 'in-progress',
+      image: '/images/water-banner.jpg',
+      budget: '₹25.0 Lakh',
+      beneficiaries: '16 riverbank villages',
+      shortDescription: 'Community silt clearance, natural reed-bed water treatment, and village water testing.',
+    },
+    {
+      title: 'Organic Sugarcane Trash Bio-Composting Units',
+      sector: 'Air',
+      status: 'in-progress',
+      image: '/images/plant.jpg',
+      budget: '₹16.0 Lakh',
+      beneficiaries: '700+ farmers',
+      shortDescription: 'Replacing field-burning with rapid microbial shredder-composters to cut smoke and enrich soil.',
+    },
+    {
+      title: 'Rural Youth Sports & Wrestling Akhada Upgrade',
+      sector: 'Work',
+      status: 'working',
+      image: '/images/happy.jpg',
+      budget: '₹12.5 Lakh',
+      beneficiaries: '1,500+ youth',
+      shortDescription: 'Modern wrestling mats, nutrition guidance, and rural athletics coaching support.',
+    },
+  ],
+  solapur: [
+    {
+      title: 'Clean Air Filters for Rural Classrooms',
+      sector: 'Air',
+      status: 'done',
+      image: '/images/environ.jpg',
+      budget: '₹12.0 Lakh',
+      beneficiaries: '26 rural schools',
+      shortDescription: 'Installed low-power air purification units and shaded green courtyards in dusty school zones.',
+    },
+    {
+      title: 'Village Solar Water Pumping Stations',
+      sector: 'Solar',
+      status: 'done',
+      image: '/images/solar.jpg',
+      budget: '₹24.5 Lakh',
+      beneficiaries: '14 villages',
+      shortDescription: 'Replaced diesel water pumps with zero-emission solar borewell lifting systems.',
+    },
+    {
+      title: 'Textile & Powerloom Workers Health Clinic',
+      sector: 'Medical',
+      status: 'in-progress',
+      image: '/images/patient.png',
+      budget: '₹19.0 Lakh',
+      beneficiaries: '5,800+ workers',
+      shortDescription: 'Free respiratory, vision, and orthopedic screening tailored for Solapur chaddar and powerloom workers.',
+    },
+    {
+      title: 'Farmer Crop Insurance & Legal Help Desk',
+      sector: 'Legal',
+      status: 'in-progress',
+      image: '/images/legal.jpg',
+      budget: '₹9.5 Lakh',
+      beneficiaries: '3,400+ farmers',
+      shortDescription: 'Free assistance with e-Pik Pahani, PMFBY claim documentation, and land title corrections.',
+    },
+    {
+      title: 'Drought-Resilient Drip Irrigation Kit Drive',
+      sector: 'Water',
+      status: 'working',
+      image: '/images/water.jpg',
+      budget: '₹21.5 Lakh',
+      beneficiaries: '520+ smallholders',
+      shortDescription: 'Distributing precision drip lines and water-saving mulch sheets across dryland talukas.',
+    },
+  ],
+
+  // ── 15 DISTRICTS WITH 8 PROJECTS (5 shared + 3 unique) ─────────────────────
+  amravati: [
+    {
+      title: 'Melghat Tribal Nutrition & Child Care Center',
+      sector: 'Food',
+      status: 'done',
+      image: '/images/children.jpg',
+      budget: '₹18.0 Lakh',
+      beneficiaries: '3,100+ children',
+      shortDescription: 'Fortified daily meals, growth monitoring, and pediatric outreach across Chikhaldara and Dharni.',
+    },
+    {
+      title: 'Solar Cold Storage for Orange Growers',
+      sector: 'Solar',
+      status: 'in-progress',
+      image: '/images/solar.jpg',
+      budget: '₹28.0 Lakh',
+      beneficiaries: '450+ farmers',
+      shortDescription: 'Community solar-powered cold chambers preserving citrus harvests across Morshi and Warud.',
+    },
+    {
+      title: 'Forest-Edge Emergency Medical Response Van',
+      sector: 'Medical',
+      status: 'working',
+      image: '/images/commandhospital.png',
+      budget: '₹19.5 Lakh',
+      beneficiaries: '32 forest hamlets',
+      shortDescription: 'All-terrain ambulance equipped for snakebite care, deliveries, and urgent referrals.',
+    },
+  ],
+  beed: [
+    {
+      title: 'Drought-Relief Drinking Water Tanker Network',
+      sector: 'Water',
+      status: 'done',
+      image: '/images/water-banner.jpg',
+      budget: '₹22.0 Lakh',
+      beneficiaries: '42 scarcity villages',
+      shortDescription: 'Coordinated clean drinking water tanker supply and village storage tanks during summer peak.',
+    },
+    {
+      title: 'Seasonal Migrant Workers Children Hostel',
+      sector: 'Shelter',
+      status: 'in-progress',
+      image: '/images/shelter.jpg',
+      budget: '₹24.0 Lakh',
+      beneficiaries: '650+ students',
+      shortDescription: 'Safe residential schooling support so sugarcane-cutter children continue education uninterrupted.',
+    },
+    {
+      title: 'Rural Women Health & Hygiene Awareness Drive',
+      sector: 'Medical',
+      status: 'working',
+      image: '/images/medical.png',
+      budget: '₹11.5 Lakh',
+      beneficiaries: '8,200+ women',
+      shortDescription: 'Free hemoglobin screening, sanitary kit distribution, and gynecological consultations.',
+    },
+  ],
+  chandrapur: [
+    {
+      title: 'Anti-Dust Air Purifiers for Mining-Belt Schools',
+      sector: 'Air',
+      status: 'done',
+      image: '/images/environ.jpg',
+      budget: '₹15.0 Lakh',
+      beneficiaries: '28 schools',
+      shortDescription: 'HEPA classroom purifiers and window dust screens for schools near coal and cement clusters.',
+    },
+    {
+      title: '10,000 Native Saplings Smog Buffer Belt',
+      sector: 'Air',
+      status: 'in-progress',
+      image: '/images/tree_plant.jpg',
+      budget: '₹19.0 Lakh',
+      beneficiaries: '18 villages',
+      shortDescription: 'Multi-layer native tree belts reducing airborne coal dust across Ballarpur and Rajura.',
+    },
+    {
+      title: 'Respiratory Care & Nebulizer Support Camp',
+      sector: 'Medical',
+      status: 'working',
+      image: '/images/patient.png',
+      budget: '₹13.5 Lakh',
+      beneficiaries: '4,600+ residents',
+      shortDescription: 'Monthly pulmonary function tests, inhalers, and pediatric nebulizers at community camps.',
+    },
+  ],
+  dhule: [
+    {
+      title: 'Tribal Ashram Shala Solar Lighting Upgrade',
+      sector: 'Solar',
+      status: 'done',
+      image: '/images/solar.jpg',
+      budget: '₹16.5 Lakh',
+      beneficiaries: '20 residential schools',
+      shortDescription: 'Reliable solar lighting and ceiling fans for Sakri and Shirpur hostel classrooms.',
+    },
+    {
+      title: 'Women Handicraft & Textile Entrepreneurship Cell',
+      sector: 'Work',
+      status: 'in-progress',
+      image: '/images/entrepreneurship.jpeg',
+      budget: '₹12.5 Lakh',
+      beneficiaries: '720+ women',
+      shortDescription: 'Design training, sewing toolkits, and exhibition market linkages for rural women artisans.',
+    },
+    {
+      title: 'Highway First-Aid & Free Medicine Counter',
+      sector: 'Medical',
+      status: 'working',
+      image: '/images/medicalhelp.png',
+      budget: '₹14.0 Lakh',
+      beneficiaries: 'NH-52 corridor',
+      shortDescription: 'Emergency roadside trauma stabilization and free essential medicines along major highway stretches.',
+    },
+  ],
+  gadchiroli: [
+    {
+      title: 'Clean Hand-Pump Installation in Forest Hamlets',
+      sector: 'Water',
+      status: 'done',
+      image: '/images/water.jpg',
+      budget: '₹17.5 Lakh',
+      beneficiaries: '35 remote hamlets',
+      shortDescription: 'Deep borewells and India Mark-II hand pumps providing safe year-round drinking water.',
+    },
+    {
+      title: 'Off-Grid Solar Microgrids for Remote Villages',
+      sector: 'Solar',
+      status: 'in-progress',
+      image: '/images/solar.jpg',
+      budget: '₹34.0 Lakh',
+      beneficiaries: '14 forest villages',
+      shortDescription: 'Independent solar mini-grids powering household bulbs, flour mills, and community radios.',
+    },
+    {
+      title: 'Mobile Tribal Medical & Malaria Screening Unit',
+      sector: 'Medical',
+      status: 'working',
+      image: '/images/commandhospital.png',
+      budget: '₹21.0 Lakh',
+      beneficiaries: '11,000+ residents',
+      shortDescription: 'Rapid malaria testing, mosquito-net distribution, and primary doctor outreach across Etapalli and Bhamragad.',
+    },
+  ],
+  jalgaon: [
+    {
+      title: 'Banana Crop Waste Bio-Composting Units',
+      sector: 'Air',
+      status: 'done',
+      image: '/images/plant.jpg',
+      budget: '₹16.0 Lakh',
+      beneficiaries: '540+ farmers',
+      shortDescription: 'Converting banana stem waste into organic fertilizer and fiber instead of open burning.',
+    },
+    {
+      title: 'Solar Irrigation Pump Assistance Program',
+      sector: 'Solar',
+      status: 'in-progress',
+      image: '/images/solar.jpg',
+      budget: '₹29.0 Lakh',
+      beneficiaries: '310+ farms',
+      shortDescription: 'Technical facilitation and community solar pump hubs reducing daytime farm electricity bottlenecks.',
+    },
+    {
+      title: 'Heatwave Cooling Shelters & Drinking Water Points',
+      sector: 'Shelter',
+      status: 'working',
+      image: '/images/shelter.jpg',
+      budget: '₹11.0 Lakh',
+      beneficiaries: '25,000+ commuters',
+      shortDescription: 'Shaded rest sheds and cool drinking water stations across busy bus stands and markets.',
+    },
+  ],
+  latur: [
+    {
+      title: 'Urban Rainwater Harvesting for Schools & Hostels',
+      sector: 'Water',
+      status: 'done',
+      image: '/images/water.jpg',
+      budget: '₹18.5 Lakh',
+      beneficiaries: '34 institutions',
+      shortDescription: 'Rooftop rainwater collection pits recharging borewells across Latur city educational hubs.',
+    },
+    {
+      title: 'Student Competitive Exam Library & Study Hall',
+      sector: 'Education',
+      status: 'in-progress',
+      image: '/images/education.jpg',
+      budget: '₹20.0 Lakh',
+      beneficiaries: '1,800+ students',
+      shortDescription: 'Quiet solar-powered reading rooms with competitive exam books and free Wi-Fi study desks.',
+    },
+    {
+      title: 'Pulses & Soybean Farmer Legal Advisory Desk',
+      sector: 'Legal',
+      status: 'working',
+      image: '/images/legal.jpg',
+      budget: '₹8.5 Lakh',
+      beneficiaries: '2,900+ farmers',
+      shortDescription: 'Free help with crop-loss claims, MSP procurement registration, and cooperative disputes.',
+    },
+  ],
+  nanded: [
+    {
+      title: 'Godavari Ghat Cleanliness & Waste Bins Drive',
+      sector: 'Air',
+      status: 'done',
+      image: '/images/environ.jpg',
+      budget: '₹12.5 Lakh',
+      beneficiaries: '14 river ghats',
+      shortDescription: 'Installed segregated waste bins, green planters, and regular riverfront sanitation drives.',
+    },
+    {
+      title: 'Community Meal & Mobile Food Relief Van',
+      sector: 'Food',
+      status: 'in-progress',
+      image: '/images/foodcar.png',
+      budget: '₹15.0 Lakh',
+      beneficiaries: '9,000+ meals/month',
+      shortDescription: 'Hot nutritious meals served near district hospitals and bus depots for patient families.',
+    },
+    {
+      title: 'Women Legal Rights & Pension Assistance Cell',
+      sector: 'Legal',
+      status: 'working',
+      image: '/images/legal.jpg',
+      budget: '₹9.0 Lakh',
+      beneficiaries: '3,300+ women',
+      shortDescription: 'Guided legal support for widow pensions, property rights, and domestic welfare entitlements.',
+    },
+  ],
+  nandurbar: [
+    {
+      title: 'Malnutrition Eradication & Poshaan Kits Drive',
+      sector: 'Food',
+      status: 'done',
+      image: '/images/food1.jpg',
+      budget: '₹17.0 Lakh',
+      beneficiaries: '4,200+ children',
+      shortDescription: 'Protein-rich nutrition packs and monthly weight tracking across Akkalkuwa and Dhadgaon.',
+    },
+    {
+      title: 'Tribal Village Solar Water Pumping Stations',
+      sector: 'Solar',
+      status: 'in-progress',
+      image: '/images/solar.jpg',
+      budget: '₹26.0 Lakh',
+      beneficiaries: '18 hill padas',
+      shortDescription: 'Solar overhead water tanks ending long daily walks for drinking water in hilly hamlets.',
+    },
+    {
+      title: 'Mobile Maternal & Neonatal Health Van',
+      sector: 'Medical',
+      status: 'working',
+      image: '/images/medical.png',
+      budget: '₹19.0 Lakh',
+      beneficiaries: '5,100+ mothers',
+      shortDescription: 'Routine checkups, safe delivery referrals, and neonatal care kits across remote tribal belts.',
+    },
+  ],
+  palghar: [
+    {
+      title: 'Warli Artisan Fair-Trade & Skill Collective',
+      sector: 'Work',
+      status: 'done',
+      image: '/images/entrepreneurship.jpeg',
+      budget: '₹13.5 Lakh',
+      beneficiaries: '480+ artisan families',
+      shortDescription: 'Direct buyer exhibitions, eco-packaging, and fair pricing workshops for Warli folk artists.',
+    },
+    {
+      title: 'Coastal & Tribal Clean Drinking Water Wells',
+      sector: 'Water',
+      status: 'in-progress',
+      image: '/images/water.jpg',
+      budget: '₹20.5 Lakh',
+      beneficiaries: '22 hamlets',
+      shortDescription: 'Sanitary well-ring repairs, chlorination, and solar pumps across Jawhar, Mokhada, and Dahanu.',
+    },
+    {
+      title: 'Sickle-Cell Screening & Pediatric Care Camp',
+      sector: 'Medical',
+      status: 'working',
+      image: '/images/children.jpg',
+      budget: '₹16.0 Lakh',
+      beneficiaries: '6,800+ residents',
+      shortDescription: 'Early genetic screening, folic acid kits, and specialist counseling in tribal blocks.',
+    },
+  ],
+  raigad: [
+    {
+      title: 'Coastal Mangrove Conservation & Green Belt',
+      sector: 'Air',
+      status: 'done',
+      image: '/images/tree_plant.jpg',
+      budget: '₹18.0 Lakh',
+      beneficiaries: '12 coastal villages',
+      shortDescription: 'Restored coastal mangrove nurseries protecting shorelines against high tides and salinity.',
+    },
+    {
+      title: 'Cyclone-Ready Community Shelter Upgrade',
+      sector: 'Shelter',
+      status: 'in-progress',
+      image: '/images/shelter.jpg',
+      budget: '₹29.5 Lakh',
+      beneficiaries: '5,200+ coastal residents',
+      shortDescription: 'Reinforced roofs, solar backup, and drinking water tanks at coastal emergency shelters.',
+    },
+    {
+      title: 'Fisherfolk Women Micro-Enterprise & Cold Boxes',
+      sector: 'Work',
+      status: 'working',
+      image: '/images/women.jpg',
+      budget: '₹14.5 Lakh',
+      beneficiaries: '650+ women',
+      shortDescription: 'Insulated ice boxes, hygienic drying racks, and direct market collectives along Alibag-Uran coast.',
+    },
+  ],
+  ratnagiri: [
+    {
+      title: 'Mango & Cashew Growers Solar Dryer Project',
+      sector: 'Solar',
+      status: 'done',
+      image: '/images/solar.jpg',
+      budget: '₹21.0 Lakh',
+      beneficiaries: '390+ orchard owners',
+      shortDescription: 'Hygienic solar dehydration domes helping Konkan farmers process value-added fruit products.',
+    },
+    {
+      title: 'Coastal Village Rainwater & Spring Conservation',
+      sector: 'Water',
+      status: 'in-progress',
+      image: '/images/water.jpg',
+      budget: '₹19.0 Lakh',
+      beneficiaries: '17 hill villages',
+      shortDescription: 'Check-bunds and spring-box tanks preserving monsoon runoff for summer drinking water.',
+    },
+    {
+      title: 'Konkan Senior Citizen Home Healthcare Van',
+      sector: 'Medical',
+      status: 'working',
+      image: '/images/oldage.jpg',
+      budget: '₹15.5 Lakh',
+      beneficiaries: '3,400+ elders',
+      shortDescription: 'Doorstep doctor visits, blood tests, and medicine delivery for elderly villagers.',
+    },
+  ],
+  sangli: [
+    {
+      title: 'Desilting of Traditional Percolation Tanks',
+      sector: 'Water',
+      status: 'done',
+      image: '/images/Infrastr.jpeg',
+      budget: '₹24.0 Lakh',
+      beneficiaries: '21 villages',
+      shortDescription: 'Deepened historical percolation tanks in Jat and Atpadi to boost summer water storage.',
+    },
+    {
+      title: 'Turmeric & Grape Growers Quality Testing Lab',
+      sector: 'Food',
+      status: 'in-progress',
+      image: '/images/food1.jpg',
+      budget: '₹22.0 Lakh',
+      beneficiaries: '1,100+ farmers',
+      shortDescription: 'Low-cost soil moisture, residue testing, and export-grade sorting support for farmers.',
+    },
+    {
+      title: 'Flood-Affected Family Rehabilitation Kits',
+      sector: 'Clothes',
+      status: 'working',
+      image: '/images/clothes.jpg',
+      budget: '₹11.5 Lakh',
+      beneficiaries: '2,200+ families',
+      shortDescription: 'Emergency clothing, bedding, school bags, and household starter kits for Krishna-basin villages.',
+    },
+  ],
+  satara: [
+    {
+      title: 'Rainwater Harvesting in Rural Primary Schools',
+      sector: 'Water',
+      status: 'done',
+      image: '/images/water-banner.jpg',
+      budget: '₹15.5 Lakh',
+      beneficiaries: '36 schools',
+      shortDescription: 'Installed rooftop rainwater gutters and 10,000-liter storage tanks across Man and Khatav.',
+    },
+    {
+      title: 'Valley Cleanliness & Eco-Tourism Volunteers',
+      sector: 'Air',
+      status: 'in-progress',
+      image: '/images/environ.jpg',
+      budget: '₹12.0 Lakh',
+      beneficiaries: '9 eco-zones',
+      shortDescription: 'Zero-plastic visitor checkpoints and local youth green marshals around Kaas and Mahabaleshwar.',
+    },
+    {
+      title: 'Ex-Servicemen & Farmer Legal Aid Cell',
+      sector: 'Legal',
+      status: 'working',
+      image: '/images/legal.jpg',
+      budget: '₹9.5 Lakh',
+      beneficiaries: '2,600+ families',
+      shortDescription: 'Dedicated documentation and pension grievance assistance for veteran families and farmers.',
+    },
+  ],
+  yavatmal: [
+    {
+      title: 'Farmer Family Welfare & Education Scholarships',
+      sector: 'Education',
+      status: 'done',
+      image: '/images/education.jpg',
+      budget: '₹19.5 Lakh',
+      beneficiaries: '1,450+ students',
+      shortDescription: 'Tuition stipends, textbooks, and vocational college support for children of distressed farmers.',
+    },
+    {
+      title: 'Sustainable Zero-Debt Agro Counseling Centers',
+      sector: 'Food',
+      status: 'in-progress',
+      image: '/images/food1.jpg',
+      budget: '₹16.5 Lakh',
+      beneficiaries: '2,200+ farmers',
+      shortDescription: 'Soil health testing, multi-crop rotation training, and low-input organic pest guidance.',
+    },
+    {
+      title: 'Rural Mental Health & Free Medical Helpline',
+      sector: 'Medical',
+      status: 'working',
+      image: '/images/medical.png',
+      budget: '₹14.0 Lakh',
+      beneficiaries: '6,000+ residents',
+      shortDescription: 'Confidential village counseling camps, tele-psychiatry, and primary health checkups.',
+    },
+  ],
+
+  // ── 7 DISTRICTS WITH 7 PROJECTS (5 shared + 2 unique) ──────────────────────
+  akola: [
+    {
+      title: 'Cotton Farmer Legal & Crop Insurance Aid Desk',
+      sector: 'Legal',
+      status: 'done',
+      image: '/images/legal.jpg',
+      budget: '₹9.5 Lakh',
+      beneficiaries: '3,100+ farmers',
+      shortDescription: 'Assisted small cotton cultivators with insurance claim verification and fair mandi documentation.',
+    },
+    {
+      title: 'Desilting of Morna Basin Percolation Tanks',
+      sector: 'Water',
+      status: 'in-progress',
+      image: '/images/water-banner.jpg',
+      budget: '₹21.0 Lakh',
+      beneficiaries: '16 villages',
+      shortDescription: 'Restoring storage capacity of rural bunds and recharging wells across Akot and Balapur.',
+    },
+  ],
+  buldhana: [
+    {
+      title: 'Rural Primary School Bench & Library Upgrade',
+      sector: 'Education',
+      status: 'done',
+      image: '/images/education.jpg',
+      budget: '₹12.5 Lakh',
+      beneficiaries: '29 schools',
+      shortDescription: 'Supplied sturdy dual-desks, storybooks, and math learning kits to rural schools.',
+    },
+    {
+      title: 'Lonar Crater Eco-Green Belt Plantation',
+      sector: 'Air',
+      status: 'in-progress',
+      image: '/images/tree_plant.jpg',
+      budget: '₹16.0 Lakh',
+      beneficiaries: '8,000+ saplings',
+      shortDescription: 'Planting native biodiversity corridors and plastic-free trail markers around Lonar heritage zone.',
+    },
+  ],
+  dharashiv: [
+    {
+      title: 'Rainwater Harvesting & Borewell Recharge Units',
+      sector: 'Water',
+      status: 'done',
+      image: '/images/water-banner.jpg',
+      budget: '₹20.0 Lakh',
+      beneficiaries: '24 villages',
+      shortDescription: 'Constructed silt-trap recharge pits around community borewells in Tuljapur and Paranda.',
+    },
+    {
+      title: 'Community Grain Bank for Small Farmers',
+      sector: 'Food',
+      status: 'in-progress',
+      image: '/images/food.JPG',
+      budget: '₹13.5 Lakh',
+      beneficiaries: '2,900+ households',
+      shortDescription: 'Weather-proof village storage bins protecting pulse and jowar harvests from spoilage.',
+    },
+  ],
+  gondia: [
+    {
+      title: 'Rice-Mill Worker Safety & Clean Air Mask Kits',
+      sector: 'Air',
+      status: 'done',
+      image: '/images/air.jpg',
+      budget: '₹10.5 Lakh',
+      beneficiaries: '3,600+ workers',
+      shortDescription: 'Distributed respiratory protection gear, dust extractors, and lung checkups across mill clusters.',
+    },
+    {
+      title: 'Village Anganwadi Toy & Nutrition Upgrade',
+      sector: 'Education',
+      status: 'in-progress',
+      image: '/images/children.jpg',
+      budget: '₹11.5 Lakh',
+      beneficiaries: '45 anganwadis',
+      shortDescription: 'Early-childhood play kits, clean mats, and fortified snacks for preschool children.',
+    },
+  ],
+  jalna: [
+    {
+      title: 'Check-Dam Desilting & Watershed Restoration',
+      sector: 'Water',
+      status: 'done',
+      image: '/images/Infrastr.jpeg',
+      budget: '₹23.5 Lakh',
+      beneficiaries: '19 villages',
+      shortDescription: 'Widened stream channels and repaired check-dams to hold monsoon water across Ambad and Bhokardan.',
+    },
+    {
+      title: 'Steel-Belt Worker Air & Lung Screening Camp',
+      sector: 'Medical',
+      status: 'in-progress',
+      image: '/images/patient.png',
+      budget: '₹15.0 Lakh',
+      beneficiaries: '4,200+ workers',
+      shortDescription: 'Free chest X-rays, spirometry screening, and protective safety kits for foundry workers.',
+    },
+  ],
+  parbhani: [
+    {
+      title: 'Agro-Waste Smog Prevention Composting Pits',
+      sector: 'Air',
+      status: 'done',
+      image: '/images/plant.jpg',
+      budget: '₹13.0 Lakh',
+      beneficiaries: '410+ farms',
+      shortDescription: 'Turned cotton and soybean crop residue into enriched organic compost instead of field burning.',
+    },
+    {
+      title: 'Village Road Repair & Solar Beacon Project',
+      sector: 'Solar',
+      status: 'working',
+      image: '/images/road.png',
+      budget: '₹19.5 Lakh',
+      beneficiaries: '15 link roads',
+      shortDescription: 'Patching rural market approach roads and installing solar reflective warning beacons.',
+    },
+  ],
+  wardha: [
+    {
+      title: 'Khadi & Rural Artisan Spinning Equipment Support',
+      sector: 'Clothes',
+      status: 'done',
+      image: '/images/clothes.jpg',
+      budget: '₹14.0 Lakh',
+      beneficiaries: '520+ weavers',
+      shortDescription: 'Upgraded solar-assisted charkhas and looms boosting daily income for village khadi artisans.',
+    },
+    {
+      title: 'Village Organic Farming & Native Seed Bank',
+      sector: 'Food',
+      status: 'in-progress',
+      image: '/images/food.JPG',
+      budget: '₹12.5 Lakh',
+      beneficiaries: '850+ farmers',
+      shortDescription: 'Community seed preservation library and natural manure training across Sevagram and Arvi.',
+    },
+  ],
+};
+
+function getDefaultProgress(status: DistrictProjectStatus, index: number): number {
+  if (status === 'done') return 100;
+  if (status === 'in-progress') return 55 + ((index * 11) % 30);
+  return 20 + ((index * 9) % 30);
+}
+
+function getTimelineLabel(status: DistrictProjectStatus, index: number): string {
+  if (status === 'done') {
+    const months = ['Jan 2026', 'Mar 2026', 'May 2026', 'Jul 2026', 'Sep 2026'];
+    return `Completed • ${months[index % months.length]}`;
+  }
+  if (status === 'in-progress') {
+    const quarters = ['Target: Dec 2026', 'Target: Jan 2027', 'Target: Feb 2027'];
+    return `In Progress • ${quarters[index % quarters.length]}`;
+  }
+  return 'Active Field Work • Ongoing';
+}
+
+export function getProjectsForDistrict(districtId: string): DistrictProject[] {
+  const id = districtId.toLowerCase();
+  if (ZERO_PROJECT_DISTRICTS.has(id)) {
+    return [];
+  }
+
+  const displayName = DISTRICT_DISPLAY_NAMES[id];
+  if (!displayName) {
+    return [];
+  }
+
+  const uniqueSeeds = UNIQUE_PROJECTS_BY_DISTRICT[id] || [];
+
+  // Deterministic pattern index per district so core statuses vary realistically
+  const idHash = id.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+  const pattern = CORE_STATUS_PATTERNS[idHash % CORE_STATUS_PATTERNS.length];
+
+  const coreProjects: DistrictProject[] = CORE_TEMPLATES.map((tpl, idx) => {
+    const status = pattern[idx];
+    return {
+      id: `${id}-core-${tpl.key}`,
+      title: tpl.title(displayName),
+      sector: tpl.sector,
+      status,
+      progress: getDefaultProgress(status, idx + idHash),
+      image: tpl.image,
+      location: `${displayName}, Maharashtra`,
+      budget: tpl.budget,
+      beneficiaries: tpl.beneficiaries,
+      shortDescription: tpl.shortDescription(displayName),
+      timeline: getTimelineLabel(status, idx + idHash),
+    };
+  });
+
+  const uniqueProjects: DistrictProject[] = uniqueSeeds.map((seed, idx) => ({
+    id: `${id}-unique-${idx + 1}`,
+    title: seed.title,
+    sector: seed.sector,
+    status: seed.status,
+    progress: getDefaultProgress(seed.status, idx + 3),
+    image: seed.image,
+    location: `${displayName}, Maharashtra`,
+    budget: seed.budget,
+    beneficiaries: seed.beneficiaries,
+    shortDescription: seed.shortDescription,
+    timeline: getTimelineLabel(seed.status, idx + 2),
+  }));
+
+  // Interleave unique and core projects so the "All" view immediately showcases variety
+  return [...uniqueProjects, ...coreProjects];
+}
