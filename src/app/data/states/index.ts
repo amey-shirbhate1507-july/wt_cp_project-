@@ -1,4 +1,5 @@
 import type { DistrictInfo } from '@/app/data/districtData';
+import type { DistrictProject } from '@/app/data/districtProjectsData';
 import type { DistrictPath } from '@/app/data/maharashtraMapData';
 
 export interface StateMapMeta {
@@ -14,6 +15,13 @@ export interface StateMapData {
   meta: StateMapMeta;
   districts: DistrictInfo[];
   paths: DistrictPath[];
+  projectCounts: Record<string, number>;
+}
+
+export interface DistrictDetailData {
+  meta: StateMapMeta;
+  district: DistrictInfo;
+  projects: DistrictProject[];
 }
 
 export const FALLBACK_DISTRICT_IMAGE = '/assets/districts/fallback-district.png';
@@ -134,83 +142,220 @@ export async function loadStateMapData(slug: string): Promise<StateMapData | nul
 
   switch (meta.slug) {
     case 'maharashtra': {
-      const [{ maharashtraDistrictsData }, { maharashtraMapPaths }] = await Promise.all([
-        import('@/app/data/districtData'),
-        import('@/app/data/maharashtraMapData'),
-      ]);
-      return { meta, districts: maharashtraDistrictsData, paths: maharashtraMapPaths };
+      const [{ maharashtraDistrictsData }, { maharashtraMapPaths }, { getProjectsForDistrict }] =
+        await Promise.all([
+          import('@/app/data/districtData'),
+          import('@/app/data/maharashtraMapData'),
+          import('@/app/data/districtProjectsData'),
+        ]);
+      const projectCounts: Record<string, number> = {};
+      maharashtraDistrictsData.forEach((d) => {
+        projectCounts[d.id] = getProjectsForDistrict(d.id).length;
+      });
+      return { meta, districts: maharashtraDistrictsData, paths: maharashtraMapPaths, projectCounts };
     }
     case 'gujarat': {
-      const [{ districtsData }, { mapPaths }] = await Promise.all([
+      const [{ districtsData }, { mapPaths }, { districtProjectCounts }] = await Promise.all([
         import('@/app/data/states/gujarat/districts'),
         import('@/app/data/states/gujarat/mapPaths'),
+        import('@/app/data/states/gujarat/projectCounts'),
       ]);
-      return { meta, districts: districtsData, paths: mapPaths };
+      return { meta, districts: districtsData, paths: mapPaths, projectCounts: districtProjectCounts };
     }
     case 'madhya-pradesh': {
-      const [{ districtsData }, { mapPaths }] = await Promise.all([
+      const [{ districtsData }, { mapPaths }, { districtProjectCounts }] = await Promise.all([
         import('@/app/data/states/madhya-pradesh/districts'),
         import('@/app/data/states/madhya-pradesh/mapPaths'),
+        import('@/app/data/states/madhya-pradesh/projectCounts'),
       ]);
-      return { meta, districts: districtsData, paths: mapPaths };
+      return { meta, districts: districtsData, paths: mapPaths, projectCounts: districtProjectCounts };
     }
     case 'chhattisgarh': {
-      const [{ districtsData }, { mapPaths }] = await Promise.all([
+      const [{ districtsData }, { mapPaths }, { districtProjectCounts }] = await Promise.all([
         import('@/app/data/states/chhattisgarh/districts'),
         import('@/app/data/states/chhattisgarh/mapPaths'),
+        import('@/app/data/states/chhattisgarh/projectCounts'),
       ]);
-      return { meta, districts: districtsData, paths: mapPaths };
+      return { meta, districts: districtsData, paths: mapPaths, projectCounts: districtProjectCounts };
     }
     case 'telangana': {
-      const [{ districtsData }, { mapPaths }] = await Promise.all([
+      const [{ districtsData }, { mapPaths }, { districtProjectCounts }] = await Promise.all([
         import('@/app/data/states/telangana/districts'),
         import('@/app/data/states/telangana/mapPaths'),
+        import('@/app/data/states/telangana/projectCounts'),
       ]);
-      return { meta, districts: districtsData, paths: mapPaths };
+      return { meta, districts: districtsData, paths: mapPaths, projectCounts: districtProjectCounts };
     }
     case 'karnataka': {
-      const [{ districtsData }, { mapPaths }] = await Promise.all([
+      const [{ districtsData }, { mapPaths }, { districtProjectCounts }] = await Promise.all([
         import('@/app/data/states/karnataka/districts'),
         import('@/app/data/states/karnataka/mapPaths'),
+        import('@/app/data/states/karnataka/projectCounts'),
       ]);
-      return { meta, districts: districtsData, paths: mapPaths };
+      return { meta, districts: districtsData, paths: mapPaths, projectCounts: districtProjectCounts };
     }
     case 'goa': {
-      const [{ districtsData }, { mapPaths }] = await Promise.all([
+      const [{ districtsData }, { mapPaths }, { districtProjectCounts }] = await Promise.all([
         import('@/app/data/states/goa/districts'),
         import('@/app/data/states/goa/mapPaths'),
+        import('@/app/data/states/goa/projectCounts'),
       ]);
-      return { meta, districts: districtsData, paths: mapPaths };
+      return { meta, districts: districtsData, paths: mapPaths, projectCounts: districtProjectCounts };
     }
     case 'rajasthan': {
-      const [{ districtsData }, { mapPaths }] = await Promise.all([
+      const [{ districtsData }, { mapPaths }, { districtProjectCounts }] = await Promise.all([
         import('@/app/data/states/rajasthan/districts'),
         import('@/app/data/states/rajasthan/mapPaths'),
+        import('@/app/data/states/rajasthan/projectCounts'),
       ]);
-      return { meta, districts: districtsData, paths: mapPaths };
+      return { meta, districts: districtsData, paths: mapPaths, projectCounts: districtProjectCounts };
     }
     case 'andhra-pradesh': {
-      const [{ districtsData }, { mapPaths }] = await Promise.all([
+      const [{ districtsData }, { mapPaths }, { districtProjectCounts }] = await Promise.all([
         import('@/app/data/states/andhra-pradesh/districts'),
         import('@/app/data/states/andhra-pradesh/mapPaths'),
+        import('@/app/data/states/andhra-pradesh/projectCounts'),
       ]);
-      return { meta, districts: districtsData, paths: mapPaths };
+      return { meta, districts: districtsData, paths: mapPaths, projectCounts: districtProjectCounts };
     }
     case 'odisha': {
-      const [{ districtsData }, { mapPaths }] = await Promise.all([
+      const [{ districtsData }, { mapPaths }, { districtProjectCounts }] = await Promise.all([
         import('@/app/data/states/odisha/districts'),
         import('@/app/data/states/odisha/mapPaths'),
+        import('@/app/data/states/odisha/projectCounts'),
       ]);
-      return { meta, districts: districtsData, paths: mapPaths };
+      return { meta, districts: districtsData, paths: mapPaths, projectCounts: districtProjectCounts };
     }
     case 'tamil-nadu': {
-      const [{ districtsData }, { mapPaths }] = await Promise.all([
+      const [{ districtsData }, { mapPaths }, { districtProjectCounts }] = await Promise.all([
         import('@/app/data/states/tamil-nadu/districts'),
         import('@/app/data/states/tamil-nadu/mapPaths'),
+        import('@/app/data/states/tamil-nadu/projectCounts'),
       ]);
-      return { meta, districts: districtsData, paths: mapPaths };
+      return { meta, districts: districtsData, paths: mapPaths, projectCounts: districtProjectCounts };
     }
     default:
       return null;
   }
+}
+
+export async function loadDistrictDetailData(
+  stateNameOrSlug: string,
+  districtId: string
+): Promise<DistrictDetailData | null> {
+  const meta = findStateMapMeta(stateNameOrSlug);
+  if (!meta) return null;
+  const cleanId = districtId.toLowerCase();
+
+  let districts: DistrictInfo[] = [];
+  let projects: DistrictProject[] = [];
+
+  switch (meta.slug) {
+    case 'maharashtra': {
+      const [{ maharashtraDistrictsData }, { getProjectsForDistrict }] = await Promise.all([
+        import('@/app/data/districtData'),
+        import('@/app/data/districtProjectsData'),
+      ]);
+      districts = maharashtraDistrictsData;
+      projects = getProjectsForDistrict(cleanId);
+      break;
+    }
+    case 'gujarat': {
+      const [{ districtsData }, { districtProjectsMap }] = await Promise.all([
+        import('@/app/data/states/gujarat/districts'),
+        import('@/app/data/states/gujarat/projects'),
+      ]);
+      districts = districtsData;
+      projects = districtProjectsMap[cleanId] || [];
+      break;
+    }
+    case 'madhya-pradesh': {
+      const [{ districtsData }, { districtProjectsMap }] = await Promise.all([
+        import('@/app/data/states/madhya-pradesh/districts'),
+        import('@/app/data/states/madhya-pradesh/projects'),
+      ]);
+      districts = districtsData;
+      projects = districtProjectsMap[cleanId] || [];
+      break;
+    }
+    case 'chhattisgarh': {
+      const [{ districtsData }, { districtProjectsMap }] = await Promise.all([
+        import('@/app/data/states/chhattisgarh/districts'),
+        import('@/app/data/states/chhattisgarh/projects'),
+      ]);
+      districts = districtsData;
+      projects = districtProjectsMap[cleanId] || [];
+      break;
+    }
+    case 'telangana': {
+      const [{ districtsData }, { districtProjectsMap }] = await Promise.all([
+        import('@/app/data/states/telangana/districts'),
+        import('@/app/data/states/telangana/projects'),
+      ]);
+      districts = districtsData;
+      projects = districtProjectsMap[cleanId] || [];
+      break;
+    }
+    case 'karnataka': {
+      const [{ districtsData }, { districtProjectsMap }] = await Promise.all([
+        import('@/app/data/states/karnataka/districts'),
+        import('@/app/data/states/karnataka/projects'),
+      ]);
+      districts = districtsData;
+      projects = districtProjectsMap[cleanId] || [];
+      break;
+    }
+    case 'goa': {
+      const [{ districtsData }, { districtProjectsMap }] = await Promise.all([
+        import('@/app/data/states/goa/districts'),
+        import('@/app/data/states/goa/projects'),
+      ]);
+      districts = districtsData;
+      projects = districtProjectsMap[cleanId] || [];
+      break;
+    }
+    case 'rajasthan': {
+      const [{ districtsData }, { districtProjectsMap }] = await Promise.all([
+        import('@/app/data/states/rajasthan/districts'),
+        import('@/app/data/states/rajasthan/projects'),
+      ]);
+      districts = districtsData;
+      projects = districtProjectsMap[cleanId] || [];
+      break;
+    }
+    case 'andhra-pradesh': {
+      const [{ districtsData }, { districtProjectsMap }] = await Promise.all([
+        import('@/app/data/states/andhra-pradesh/districts'),
+        import('@/app/data/states/andhra-pradesh/projects'),
+      ]);
+      districts = districtsData;
+      projects = districtProjectsMap[cleanId] || [];
+      break;
+    }
+    case 'odisha': {
+      const [{ districtsData }, { districtProjectsMap }] = await Promise.all([
+        import('@/app/data/states/odisha/districts'),
+        import('@/app/data/states/odisha/projects'),
+      ]);
+      districts = districtsData;
+      projects = districtProjectsMap[cleanId] || [];
+      break;
+    }
+    case 'tamil-nadu': {
+      const [{ districtsData }, { districtProjectsMap }] = await Promise.all([
+        import('@/app/data/states/tamil-nadu/districts'),
+        import('@/app/data/states/tamil-nadu/projects'),
+      ]);
+      districts = districtsData;
+      projects = districtProjectsMap[cleanId] || [];
+      break;
+    }
+    default:
+      return null;
+  }
+
+  const district = districts.find((d) => d.id.toLowerCase() === cleanId);
+  if (!district) return null;
+
+  return { meta, district, projects };
 }

@@ -7,7 +7,6 @@ import { Info, MapPin, Search, Users, Home, ClipboardList, Map as MapIcon } from
 import Navbar from '@/app/components/sections/Navbar';
 import Footer from '@/app/components/Footer';
 import type { DistrictInfo } from '@/app/data/districtData';
-import { getProjectsForDistrict } from '@/app/data/districtProjectsData';
 import {
   FALLBACK_DISTRICT_IMAGE,
   STATE_MAP_REGISTRY,
@@ -123,15 +122,11 @@ function DistrictContent() {
   };
 
   const handleDistrictClick = (district: DistrictInfo) => {
-    if (stateData?.meta.slug === 'maharashtra') {
-      router.push(district.link || `/district/${district.id}`);
-      return;
+    if (!stateData) return;
+    if (typeof window !== 'undefined') {
+      sessionStorage.setItem('selectedState', stateData.meta.name);
     }
-    if (stateData) {
-      router.push(
-        `/?state=${encodeURIComponent(stateData.meta.name)}&district=${encodeURIComponent(district.name)}`
-      );
-    }
+    router.push(`/district/${district.id}?state=${encodeURIComponent(stateData.meta.slug)}`);
   };
 
   // Combine paths with info
@@ -410,10 +405,7 @@ function DistrictContent() {
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                 {filteredDistricts.map((district) => {
                   const regional = district.localName || district.marathiName;
-                  const projectCount =
-                    stateData.meta.slug === 'maharashtra'
-                      ? getProjectsForDistrict(district.id).length
-                      : (district.name.length % 7) + 12;
+                  const projectCount = stateData.projectCounts[district.id] ?? 0;
                   return (
                     <div
                       key={district.id}

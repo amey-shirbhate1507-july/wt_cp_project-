@@ -1,0 +1,139 @@
+-- Sanjivani SNP UI — Complete MySQL Database Schema
+-- Run this script in MySQL Workbench / CLI or hit GET /api/setup-db
+
+CREATE DATABASE IF NOT EXISTS `sanjivani_db`
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE `sanjivani_db`;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(150) NOT NULL,
+  mobile_number VARCHAR(20) NOT NULL UNIQUE,
+  email VARCHAR(190) NULL,
+  password_hash VARCHAR(255) NULL,
+  role VARCHAR(50) NOT NULL DEFAULT 'ROLE_USER',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS otp_verifications (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  mobile_number VARCHAR(20) NOT NULL UNIQUE,
+  otp_code VARCHAR(10) NOT NULL,
+  expires_at BIGINT NOT NULL,
+  attempts INT NOT NULL DEFAULT 0,
+  last_sent_at BIGINT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS login_logs (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_name VARCHAR(150) NOT NULL,
+  mobile_number VARCHAR(20) NOT NULL,
+  login_date VARCHAR(40) NOT NULL,
+  login_time VARCHAR(40) NOT NULL,
+  login_at DATETIME NOT NULL,
+  login_method VARCHAR(30) DEFAULT 'otp',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS corporates (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  company_name VARCHAR(200) NOT NULL,
+  company_location VARCHAR(200) NOT NULL,
+  company_admin_name VARCHAR(150) NOT NULL,
+  company_admin_mobile VARCHAR(20) NOT NULL UNIQUE,
+  company_admin_email VARCHAR(190) NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  role VARCHAR(50) NOT NULL DEFAULT 'ROLE_CORPORATE',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS vendors (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  location VARCHAR(200) NOT NULL,
+  mobile_number VARCHAR(20) NOT NULL UNIQUE,
+  email_address VARCHAR(190) NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  role VARCHAR(50) NOT NULL DEFAULT 'ROLE_VENDOR',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS helpdesk_requests (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  mobile_number VARCHAR(20) NOT NULL,
+  problem_description TEXT NOT NULL,
+  state_name VARCHAR(100) NULL,
+  status VARCHAR(40) NOT NULL DEFAULT 'Open',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS issues (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  description TEXT NOT NULL,
+  category VARCHAR(100) NOT NULL,
+  author VARCHAR(100) NOT NULL,
+  authorAvatar VARCHAR(255) NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  upvotes INT NOT NULL DEFAULT 0,
+  comments INT NOT NULL DEFAULT 0,
+  status VARCHAR(50) NOT NULL DEFAULT 'Submitted'
+);
+
+CREATE TABLE IF NOT EXISTS notices (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  date_label VARCHAR(50) NOT NULL,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS campaigns (
+  id VARCHAR(120) PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  category VARCHAR(100) NOT NULL,
+  goal_amount BIGINT NOT NULL DEFAULT 0,
+  raised_amount BIGINT NOT NULL DEFAULT 0,
+  supporters_count INT NOT NULL DEFAULT 0,
+  is_urgent TINYINT(1) NOT NULL DEFAULT 0,
+  is_verified TINYINT(1) NOT NULL DEFAULT 1,
+  image_url VARCHAR(255) NULL,
+  short_description TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS donations (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  campaign_id VARCHAR(120) NOT NULL,
+  donor_name VARCHAR(150) NOT NULL DEFAULT 'Anonymous Supporter',
+  donor_phone VARCHAR(20) NULL,
+  amount BIGINT NOT NULL,
+  frequency VARCHAR(20) NOT NULL DEFAULT 'once',
+  payment_status VARCHAR(30) NOT NULL DEFAULT 'Recorded',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_donations_campaign (campaign_id)
+);
+
+CREATE TABLE IF NOT EXISTS campaign_comments (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  campaign_id VARCHAR(120) NOT NULL,
+  author_name VARCHAR(150) NOT NULL DEFAULT 'Supporter',
+  comment_text TEXT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_comments_campaign (campaign_id)
+);
+
+CREATE TABLE IF NOT EXISTS volunteers (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  email VARCHAR(190) NOT NULL,
+  phone VARCHAR(20) NOT NULL,
+  interest VARCHAR(150) NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

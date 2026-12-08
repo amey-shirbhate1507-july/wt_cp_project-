@@ -1,6 +1,8 @@
 import { promises as fs } from 'fs';
 import path from 'path';
+import type { RowDataPacket } from 'mysql2/promise';
 import pool from '@/lib/db';
+import { ensureSchema } from '@/lib/schema';
 
 export interface LoginLogEntry {
   id: string;
@@ -22,7 +24,6 @@ function formatDateTimeParts(date: Date): {
   sqlDateTime: string;
   loginAtIso: string;
 } {
-  // Format in India Standard Time (Asia/Kolkata) so date & time match local user clock
   const dateFormatter = new Intl.DateTimeFormat('en-IN', {
     timeZone: 'Asia/Kolkata',
     year: 'numeric',
@@ -60,6 +61,32 @@ export async function readLoginHistoryFile(): Promise<LoginLogEntry[]> {
   }
 }
 
+export async function getLoginHistory(): Promise<{ source: 'mysql' | 'file'; logs: LoginLogEntry[] }> {
+  try {
+    await ensureSchema();
+    const [rows] = await pool.query<RowDataPacket[]>(
+      `SELECT id, user_name, mobile_number, login_date, login_time, login_at, login_method
+       FROM login_logs
+       ORDER BY id DESC
+       LIMIT 100`
+    );
+    const logs: LoginLogEntry[] = rows.map((r) => ({
+      id: `db-${r.id}`,
+      name: String(r.user_name),
+      mobileNumber: String(r.mobile_number),
+      loginDate: String(r.login_date),
+      loginTime: String(r.login_time),
+      loginAtIso: r.login_at instanceof Date ? r.login_at.toISOString() : String(r.login_at),
+      loginMethod: r.login_method === 'password' ? 'password' : 'otp',
+      dbSaved: true,
+    }));
+    return { source: 'mysql', logs };
+  } catch {
+    const logs = await readLoginHistoryFile();
+    return { source: 'file', logs };
+  }
+}
+
 export async function recordUserLogin(params: {
   name: string;
   mobileNumber: string;
@@ -75,36 +102,19 @@ export async function recordUserLogin(params: {
 
   // 1. Try saving to MySQL database (login_logs table)
   try {
-    const connection = await pool.getConnection();
-    try {
-      await connection.query(`
-        CREATE TABLE IF NOT EXISTS login_logs (
-          id INT AUTO_INCREMENT PRIMARY KEY,
-          user_name VARCHAR(150) NOT NULL,
-          mobile_number VARCHAR(20) NOT NULL,
-          login_date VARCHAR(40) NOT NULL,
-          login_time VARCHAR(40) NOT NULL,
-          login_at DATETIME NOT NULL,
-          login_method VARCHAR(30) DEFAULT 'otp',
-          created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        )
-      `);
-
-      await connection.query(
-        `INSERT INTO login_logs (user_name, mobile_number, login_date, login_time, login_at, login_method)
-         VALUES (?, ?, ?, ?, ?, ?)`,
-        [cleanName, cleanPhone, loginDate, loginTime, sqlDateTime, loginMethod]
-      );
-      dbSaved = true;
-    } finally {
-      connection.release();
-    }
+    await ensureSchema();
+    await pool.query(
+      `INSERT INTO login_logs (user_name, mobile_number, login_date, login_time, login_at, login_method)
+       VALUES (?, ?, ?, ?, ?, ?)`,
+      [cleanName, cleanPhone, loginDate, loginTime, sqlDateTime, loginMethod]
+    );
+    dbSaved = true;
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : String(err);
     console.warn('[LoginLogger] MySQL unavailable, saved to local file only:', msg);
   }
 
-  // 2. Always persist to workspace file (login-logs/login-history.json) visible in VS Code
+  // 2. Always persist to workspace file (login-logs/login-history.json)
   const entry: LoginLogEntry = {
     id: `login-${now.getTime()}`,
     name: cleanName,

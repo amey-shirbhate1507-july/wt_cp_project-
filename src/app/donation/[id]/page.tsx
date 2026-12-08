@@ -417,6 +417,7 @@ export default function CampaignPage() {
   const [showTransaction, setShowTransaction] = useState(false);
   const [showPayment, setShowPayment] = useState(false);
   const [donationAmount, setDonationAmount] = useState(0);
+  const [donationIsMonthly, setDonationIsMonthly] = useState(false);
   const [campaignState, setCampaignState] = useState<Campaign | null>(null);
   const [isExpanded, setIsExpanded] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
@@ -485,14 +486,87 @@ export default function CampaignPage() {
 
   const openDonation = () => setShowTransaction(true);
 
-  const handleDonate = (amount: number) => {
+  const handleDonate = (amount: number, isMonthly: boolean) => {
     setDonationAmount(amount);
+    setDonationIsMonthly(isMonthly);
     setShowTransaction(false);
     setShowPayment(true);
   };
 
+  // Load persisted campaign totals & donations from MySQL
+  useEffect(() => {
+    if (!baseCampaign?.id) return;
+    let cancelled = false;
+    Promise.all([
+      fetch('/api/campaigns').then((r) => (r.ok ? r.json() : null)),
+      fetch(`/api/donations?campaignId=${encodeURIComponent(baseCampaign.id)}`).then((r) =>
+        r.ok ? r.json() : null
+      ),
+    ])
+      .then(([campRes, donRes]) => {
+        if (cancelled) return;
+        const dbCamp = Array.isArray(campRes?.campaigns)
+          ? campRes.campaigns.find((c: { id: string }) => c.id === baseCampaign.id)
+          : null;
+        const dbDonations = Array.isArray(donRes?.donations)
+          ? donRes.donations.map((d: { donor_name: string; amount: number }) => {
+              const nm = String(d.donor_name || 'Supporter');
+              const parts = nm.trim().split(/\s+/);
+              const initials =
+                parts.length >= 2
+                  ? (parts[0][0] + parts[1][0]).toUpperCase()
+                  : nm.slice(0, 2).toUpperCase();
+              return { initials, name: nm, amount: Number(d.amount) || 0 };
+            })
+          : [];
+
+        setCampaignState((prev) => {
+          const cur = prev || baseCampaign;
+          return {
+            ...cur,
+            raisedAmount: dbCamp?.raised_amount != null ? Number(dbCamp.raised_amount) : cur.raisedAmount,
+            supporters: dbCamp?.supporters_count != null ? Number(dbCamp.supporters_count) : cur.supporters,
+            donations: dbDonations.length > 0 ? [...dbDonations, ...cur.donations] : cur.donations,
+          };
+        });
+      })
+      .catch(() => null);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [baseCampaign]);
+
   const handlePaymentSuccess = useCallback(() => {
     setShowPayment(false);
+    const activeCamp = campaignState || baseCampaign;
+    const donorName =
+      typeof window !== 'undefined'
+        ? localStorage.getItem('userName') || 'You'
+        : 'You';
+    const donorPhone =
+      typeof window !== 'undefined' ? localStorage.getItem('userPhone') || undefined : undefined;
+
+    if (activeCamp && donationAmount > 0) {
+      fetch('/api/donations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          campaignId: activeCamp.id,
+          donorName,
+          donorPhone,
+          amount: donationAmount,
+          frequency: donationIsMonthly ? 'monthly' : 'once',
+        }),
+      }).catch(() => null);
+    }
+
+    const parts = donorName.trim().split(/\s+/);
+    const initials =
+      parts.length >= 2
+        ? (parts[0][0] + parts[1][0]).toUpperCase()
+        : donorName.slice(0, 2).toUpperCase();
+
     setCampaignState((prev) => {
       const current = prev || baseCampaign;
       if (!current) return null;
@@ -500,11 +574,11 @@ export default function CampaignPage() {
         ...current,
         raisedAmount: current.raisedAmount + donationAmount,
         supporters: current.supporters + 1,
-        donations: [{ initials: 'YO', name: 'You', amount: donationAmount }, ...current.donations],
+        donations: [{ initials, name: donorName, amount: donationAmount }, ...current.donations],
       };
     });
     setDonationAmount(0);
-  }, [donationAmount, baseCampaign]);
+  }, [donationAmount, donationIsMonthly, campaignState, baseCampaign]);
 
   if (!campaign) {
     return (

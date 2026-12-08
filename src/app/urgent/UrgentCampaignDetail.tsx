@@ -598,6 +598,7 @@ export default function UrgentCampaignDetail({ campaign }: { campaign: CampaignP
       {/* Donation Popup */}
       <DonationPopup
         isOpen={showDonationPopup}
+        campaignId="urgent-medical-emergency"
         onClose={() => setShowDonationPopup(false)}
         onDonate={handleDonate}
       />

@@ -278,6 +278,7 @@ function ProjectsContent() {
       {selectedPopupCampaign && (
         <DonationPopup
           isOpen={showPopup}
+          campaignId={selectedPopupCampaign.id}
           onClose={() => {
             setShowPopup(false);
             setSelectedPopupCampaign(null);

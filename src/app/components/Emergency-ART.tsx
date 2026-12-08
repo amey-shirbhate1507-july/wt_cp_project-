@@ -27,7 +27,7 @@ const ContactSection = () => {
     }
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (typeof window === 'undefined') return;
 
@@ -39,6 +39,21 @@ const ContactSection = () => {
       );
       router.push('/login?reason=helpdesk');
       return;
+    }
+
+    try {
+      await fetch('/api/helpdesk', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          mobileNumber: mobile,
+          problem,
+          stateName: sessionStorage.getItem('selectedState') || null,
+        }),
+      });
+    } catch {
+      // Non-blocking if backend/DB is offline
     }
 
     sessionStorage.removeItem('pendingHelpDesk');

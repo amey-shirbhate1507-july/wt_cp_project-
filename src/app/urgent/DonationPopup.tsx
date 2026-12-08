@@ -7,9 +7,10 @@ interface DonationPopupProps {
   isOpen: boolean;
   onClose: () => void;
   onDonate?: (amount: number, isMonthly: boolean) => void;
+  campaignId?: string;
 }
 
-export default function DonationPopup({ isOpen, onClose, onDonate }: DonationPopupProps) {
+export default function DonationPopup({ isOpen, onClose, onDonate, campaignId }: DonationPopupProps) {
   const [donationTab, setDonationTab] = useState<'once' | 'monthly'>('monthly');
   const [selectedAmount, setSelectedAmount] = useState(9999);
   const [customAmount, setCustomAmount] = useState('9999');
@@ -18,7 +19,21 @@ export default function DonationPopup({ isOpen, onClose, onDonate }: DonationPop
 
   const handleDonate = () => {
     const amount = parseInt(customAmount) || selectedAmount;
-    onDonate?.(amount, donationTab === 'monthly');
+    const isMonthly = donationTab === 'monthly';
+    if (typeof window !== 'undefined' && amount > 0) {
+      fetch('/api/donations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          campaignId: campaignId || 'general-donation',
+          donorName: localStorage.getItem('userName') || 'Anonymous Supporter',
+          donorPhone: localStorage.getItem('userPhone') || undefined,
+          amount,
+          frequency: isMonthly ? 'monthly' : 'once',
+        }),
+      }).catch(() => null);
+    }
+    onDonate?.(amount, isMonthly);
   };
 
   return (

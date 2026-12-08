@@ -8,9 +8,17 @@ export default function VoterSignUp() {
   const [form, setForm] = useState({ name: '', email: '', phone: '', interest: '' });
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Voter signup:', form);
+    try {
+      await fetch('/api/volunteers', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+    } catch {
+      // Non-blocking fallback
+    }
     setSubmitted(true);
     setTimeout(() => setSubmitted(false), 3000);
     setForm({ name: '', email: '', phone: '', interest: '' });

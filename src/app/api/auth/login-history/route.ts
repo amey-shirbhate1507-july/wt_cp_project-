@@ -1,9 +1,14 @@
 import { NextResponse } from 'next/server';
-import { readLoginHistoryFile, recordUserLogin } from '@/lib/loginLogger';
+import { getLoginHistory, recordUserLogin } from '@/lib/loginLogger';
 
 export async function GET() {
-  const logs = await readLoginHistoryFile();
-  return NextResponse.json({ success: true, count: logs.length, logs });
+  const result = await getLoginHistory();
+  return NextResponse.json({
+    success: true,
+    source: result.source,
+    count: result.logs.length,
+    logs: result.logs,
+  });
 }
 
 export async function POST(request: Request) {

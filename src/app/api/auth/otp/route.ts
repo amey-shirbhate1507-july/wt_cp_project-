@@ -1,5 +1,8 @@
 import crypto from 'crypto';
 import { NextResponse } from 'next/server';
+import type { RowDataPacket } from 'mysql2/promise';
+import pool from '@/lib/db';
+import { ensureSchema } from '@/lib/schema';
 import { recordUserLogin } from '@/lib/loginLogger';
 
 interface OtpRecord {
@@ -15,7 +18,7 @@ interface SmsDispatchResult {
   error?: string;
 }
 
-// Persist OTP storage across Next.js dev HMR reloads via globalThis
+// In-memory mirror used when MySQL is unavailable
 const globalForOtp = globalThis as typeof globalThis & {
   __sanjivaniOtpStore?: Map<string, OtpRecord>;
 };
@@ -26,11 +29,91 @@ function getErrorMessage(err: unknown): string {
   return err instanceof Error ? err.message : String(err);
 }
 
+async function getOtpRecord(mobile: string): Promise<OtpRecord | null> {
+  try {
+    await ensureSchema();
+    const [rows] = await pool.query<RowDataPacket[]>(
+      `SELECT otp_code, expires_at, attempts, last_sent_at
+       FROM otp_verifications
+       WHERE mobile_number = ?
+       LIMIT 1`,
+      [mobile]
+    );
+    if (rows.length > 0) {
+      return {
+        otp: String(rows[0].otp_code),
+        expiresAt: Number(rows[0].expires_at),
+        attempts: Number(rows[0].attempts),
+        lastSentAt: Number(rows[0].last_sent_at),
+      };
+    }
+    return null;
+  } catch {
+    return otpStore.get(mobile) ?? null;
+  }
+}
+
+async function saveOtpRecord(mobile: string, record: OtpRecord): Promise<void> {
+  otpStore.set(mobile, record);
+  try {
+    await ensureSchema();
+    await pool.query(
+      `INSERT INTO otp_verifications (mobile_number, otp_code, expires_at, attempts, last_sent_at)
+       VALUES (?, ?, ?, ?, ?)
+       ON DUPLICATE KEY UPDATE
+         otp_code = VALUES(otp_code),
+         expires_at = VALUES(expires_at),
+         attempts = VALUES(attempts),
+         last_sent_at = VALUES(last_sent_at)`,
+      [mobile, record.otp, record.expiresAt, record.attempts, record.lastSentAt]
+    );
+  } catch {
+    // Memory fallback already saved
+  }
+}
+
+async function incrementOtpAttempts(mobile: string, nextAttempts: number): Promise<void> {
+  const mem = otpStore.get(mobile);
+  if (mem) mem.attempts = nextAttempts;
+  try {
+    await ensureSchema();
+    await pool.query(`UPDATE otp_verifications SET attempts = ? WHERE mobile_number = ?`, [
+      nextAttempts,
+      mobile,
+    ]);
+  } catch {
+    // Memory fallback already updated
+  }
+}
+
+async function deleteOtpRecord(mobile: string): Promise<void> {
+  otpStore.delete(mobile);
+  try {
+    await ensureSchema();
+    await pool.query(`DELETE FROM otp_verifications WHERE mobile_number = ?`, [mobile]);
+  } catch {
+    // Memory fallback already deleted
+  }
+}
+
+async function upsertUserAccount(name: string, mobile: string): Promise<void> {
+  try {
+    await ensureSchema();
+    await pool.query(
+      `INSERT INTO users (full_name, mobile_number, role)
+       VALUES (?, ?, 'ROLE_USER')
+       ON DUPLICATE KEY UPDATE full_name = VALUES(full_name)`,
+      [name, mobile]
+    );
+  } catch {
+    // Non-fatal if MySQL is offline
+  }
+}
+
 // Dispatch real SMS via configured SMS provider (Fast2SMS, MSG91, or Twilio)
 async function sendSmsToPhone(mobileNumber: string, otp: string): Promise<SmsDispatchResult> {
   const errors: string[] = [];
 
-  // Option 1: Fast2SMS (Indian SMS Gateway - Quick SMS 'q' or OTP 'otp' route)
   const fast2SmsKey = process.env.FAST2SMS_API_KEY?.trim();
   if (fast2SmsKey) {
     const fast2SmsRoute = (process.env.FAST2SMS_ROUTE?.trim() || 'q').toLowerCase();
@@ -59,20 +142,17 @@ async function sendSmsToPhone(mobileNumber: string, otp: string): Promise<SmsDis
       });
       const data = await response.json();
       if (response.ok && data?.return) {
-        console.log(`[Fast2SMS] Successfully sent OTP SMS to +91 ${mobileNumber} (route=${fast2SmsRoute})`);
         return { sent: true, provider: 'Fast2SMS' };
       }
-      const msg = Array.isArray(data?.message) ? data.message.join(', ') : data?.message || `HTTP ${response.status}`;
-      console.warn('[Fast2SMS] Gateway rejected request:', msg);
+      const msg = Array.isArray(data?.message)
+        ? data.message.join(', ')
+        : data?.message || `HTTP ${response.status}`;
       errors.push(`Fast2SMS: ${msg}`);
     } catch (err: unknown) {
-      const msg = getErrorMessage(err);
-      console.error('[Fast2SMS] Failed to send SMS:', msg);
-      errors.push(`Fast2SMS: ${msg}`);
+      errors.push(`Fast2SMS: ${getErrorMessage(err)}`);
     }
   }
 
-  // Option 2: MSG91 Flow / OTP API (Indian SMS Gateway)
   const msg91Key = process.env.MSG91_AUTH_KEY?.trim();
   const msg91TemplateId = process.env.MSG91_TEMPLATE_ID?.trim();
   if (msg91Key && msg91TemplateId) {
@@ -86,30 +166,19 @@ async function sendSmsToPhone(mobileNumber: string, otp: string): Promise<SmsDis
         body: JSON.stringify({
           template_id: msg91TemplateId,
           short_url: '0',
-          recipients: [
-            {
-              mobiles: `91${mobileNumber}`,
-              otp,
-            },
-          ],
+          recipients: [{ mobiles: `91${mobileNumber}`, otp }],
         }),
       });
       const data = await response.json();
       if (response.ok && data?.type === 'success') {
-        console.log(`[MSG91] Successfully sent OTP SMS to +91 ${mobileNumber}`);
         return { sent: true, provider: 'MSG91' };
       }
-      const msg = data?.message || `HTTP ${response.status}`;
-      console.warn('[MSG91] Gateway rejected request:', msg);
-      errors.push(`MSG91: ${msg}`);
+      errors.push(`MSG91: ${data?.message || `HTTP ${response.status}`}`);
     } catch (err: unknown) {
-      const msg = getErrorMessage(err);
-      console.error('[MSG91] Failed to send SMS:', msg);
-      errors.push(`MSG91: ${msg}`);
+      errors.push(`MSG91: ${getErrorMessage(err)}`);
     }
   }
 
-  // Option 3: Twilio SMS (Global SMS Gateway)
   const twilioSid = process.env.TWILIO_ACCOUNT_SID?.trim();
   const twilioAuth = process.env.TWILIO_AUTH_TOKEN?.trim();
   const twilioFrom = process.env.TWILIO_PHONE_NUMBER?.trim();
@@ -133,30 +202,14 @@ async function sendSmsToPhone(mobileNumber: string, otp: string): Promise<SmsDis
         }
       );
       if (response.ok) {
-        console.log(`[Twilio] Successfully sent OTP SMS to +91 ${mobileNumber}`);
         return { sent: true, provider: 'Twilio' };
       }
       const data = await response.json().catch(() => null);
-      const msg = data?.message || `HTTP ${response.status}`;
-      console.warn('[Twilio] Gateway rejected request:', msg);
-      errors.push(`Twilio: ${msg}`);
+      errors.push(`Twilio: ${data?.message || `HTTP ${response.status}`}`);
     } catch (err: unknown) {
-      const msg = getErrorMessage(err);
-      console.error('[Twilio] Failed to send SMS:', msg);
-      errors.push(`Twilio: ${msg}`);
+      errors.push(`Twilio: ${getErrorMessage(err)}`);
     }
   }
-
-  // No external SMS gateway key configured or gateway call failed -> development fallback
-  console.log(`\n======================================================`);
-  console.log(`[OTP DISPATCH - TEST FALLBACK] Phone: +91 ${mobileNumber}`);
-  console.log(`Verification Code: ${otp} (valid for 5 minutes)`);
-  if (errors.length > 0) {
-    console.log(`Gateway error(s): ${errors.join(' | ')}`);
-  } else {
-    console.log(`To deliver real SMS to handsets, add FAST2SMS_API_KEY, MSG91_AUTH_KEY, or TWILIO_* in .env.local`);
-  }
-  console.log(`======================================================\n`);
 
   return {
     sent: false,
@@ -176,7 +229,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // Normalize digits (strip +91 or leading 0 if pasted)
     let cleaned = String(mobileNumber).replace(/\D/g, '');
     if (cleaned.length === 12 && cleaned.startsWith('91')) {
       cleaned = cleaned.slice(2);
@@ -184,7 +236,6 @@ export async function POST(request: Request) {
       cleaned = cleaned.slice(1);
     }
 
-    // Strict validation for Indian 10-digit mobile number starting with 6, 7, 8, or 9
     const isValidIndianMobile = /^[6-9]\d{9}$/.test(cleaned);
     if (!isValidIndianMobile) {
       return NextResponse.json(
@@ -196,11 +247,9 @@ export async function POST(request: Request) {
       );
     }
 
-    // ACTION: Send OTP
     if (action === 'send') {
-      const existing = otpStore.get(cleaned);
+      const existing = await getOtpRecord(cleaned);
 
-      // Cooldown check: prevent spamming resend within 30 seconds
       if (existing && Date.now() - existing.lastSentAt < 30 * 1000) {
         const remainingSec = Math.ceil((30 * 1000 - (Date.now() - existing.lastSentAt)) / 1000);
         return NextResponse.json(
@@ -212,11 +261,10 @@ export async function POST(request: Request) {
         );
       }
 
-      // Cryptographically secure 6-digit OTP
       const randomSixDigit = crypto.randomInt(100000, 1000000).toString();
-      const expiresAt = Date.now() + 5 * 60 * 1000; // 5 minutes expiration
+      const expiresAt = Date.now() + 5 * 60 * 1000;
 
-      otpStore.set(cleaned, {
+      await saveOtpRecord(cleaned, {
         otp: randomSixDigit,
         expiresAt,
         attempts: 0,
@@ -233,13 +281,11 @@ export async function POST(request: Request) {
         message: smsResult.sent
           ? `OTP SMS sent to +91 ${cleaned} via ${smsResult.provider}`
           : `Test OTP generated for +91 ${cleaned} (no SMS gateway active)`,
-        // Exposed only when real SMS gateway is not active so local testing works without blocking
         devOtp: !smsResult.sent ? randomSixDigit : undefined,
         expiresInSeconds: 300,
       });
     }
 
-    // ACTION: Verify OTP
     if (action === 'verify') {
       const cleanedOtp = String(otp || '').trim();
 
@@ -250,7 +296,7 @@ export async function POST(request: Request) {
         );
       }
 
-      const record = otpStore.get(cleaned);
+      const record = await getOtpRecord(cleaned);
 
       if (!record) {
         return NextResponse.json(
@@ -263,7 +309,7 @@ export async function POST(request: Request) {
       }
 
       if (Date.now() > record.expiresAt) {
-        otpStore.delete(cleaned);
+        await deleteOtpRecord(cleaned);
         return NextResponse.json(
           {
             success: false,
@@ -274,7 +320,7 @@ export async function POST(request: Request) {
       }
 
       if (record.attempts >= 5) {
-        otpStore.delete(cleaned);
+        await deleteOtpRecord(cleaned);
         return NextResponse.json(
           {
             success: false,
@@ -285,8 +331,9 @@ export async function POST(request: Request) {
       }
 
       if (record.otp !== cleanedOtp) {
-        record.attempts += 1;
-        const attemptsLeft = 5 - record.attempts;
+        const nextAttempts = record.attempts + 1;
+        await incrementOtpAttempts(cleaned, nextAttempts);
+        const attemptsLeft = 5 - nextAttempts;
         return NextResponse.json(
           {
             success: false,
@@ -296,10 +343,13 @@ export async function POST(request: Request) {
         );
       }
 
-      // Successful verification: delete OTP to prevent replay attacks
-      otpStore.delete(cleaned);
+      await deleteOtpRecord(cleaned);
 
-      const userName = typeof name === 'string' && name.trim() ? name.trim() : `User ${cleaned.slice(-4)}`;
+      const userName =
+        typeof name === 'string' && name.trim() ? name.trim() : `User ${cleaned.slice(-4)}`;
+
+      await upsertUserAccount(userName, cleaned);
+
       const loginRecord = await recordUserLogin({
         name: userName,
         mobileNumber: cleaned,

@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
+import type { ResultSetHeader, RowDataPacket } from 'mysql2/promise';
 import pool from '@/lib/db';
+import { ensureSchema } from '@/lib/schema';
 
 const defaultNotices = [
   { id: 1, title: 'Annual Community Cleanliness Drive starting this Sunday', date_label: '2026-10-15' },
@@ -8,14 +10,16 @@ const defaultNotices = [
   { id: 4, title: 'Solar Energy Adoption Campaign in Rural Areas', date_label: '2026-10-25' },
 ];
 
-const inMemoryNotices: any[] = [...defaultNotices];
+const inMemoryNotices: Record<string, unknown>[] = [...defaultNotices];
 
 export async function GET() {
   try {
-    const [rows]: any = await pool.query('SELECT * FROM notices ORDER BY created_at DESC');
-    return NextResponse.json(rows && rows.length > 0 ? rows : inMemoryNotices);
+    await ensureSchema();
+    const [rows] = await pool.query<RowDataPacket[]>(
+      'SELECT * FROM notices WHERE is_active = 1 ORDER BY created_at DESC'
+    );
+    return NextResponse.json(rows.length > 0 ? rows : inMemoryNotices);
   } catch {
-    // Graceful fallback to in-memory notices if MySQL is offline
     return NextResponse.json(inMemoryNotices);
   }
 }
@@ -25,8 +29,8 @@ export async function POST(request: Request) {
     const body = await request.json();
     const { title, date_label, adminPassword } = body;
 
-    // Simple hardcoded admin check for demo purposes
-    if (adminPassword !== 'admin123') {
+    const expectedSecret = process.env.ADMIN_SECRET || 'admin123';
+    if (adminPassword !== expectedSecret) {
       return NextResponse.json({ error: 'Unauthorized. Invalid admin password.' }, { status: 401 });
     }
 
@@ -35,18 +39,21 @@ export async function POST(request: Request) {
     }
 
     try {
-      const [result]: any = await pool.query(
+      await ensureSchema();
+      const [result] = await pool.query<ResultSetHeader>(
         `INSERT INTO notices (title, date_label) VALUES (?, ?)`,
-        [title, date_label]
+        [String(title).trim(), String(date_label).trim()]
       );
 
-      return NextResponse.json({ 
-        success: true, 
-        message: 'Notice added successfully!',
-        id: result.insertId
-      }, { status: 201 });
+      return NextResponse.json(
+        {
+          success: true,
+          message: 'Notice added successfully!',
+          id: result.insertId,
+        },
+        { status: 201 }
+      );
     } catch {
-      // In-memory fallback if MySQL is not available
       const newNotice = {
         id: inMemoryNotices.length + 1,
         title,
@@ -55,14 +62,16 @@ export async function POST(request: Request) {
       };
       inMemoryNotices.unshift(newNotice);
 
-      return NextResponse.json({ 
-        success: true, 
-        message: 'Notice added successfully!',
-        id: newNotice.id
-      }, { status: 201 });
+      return NextResponse.json(
+        {
+          success: true,
+          message: 'Notice added successfully!',
+          id: newNotice.id,
+        },
+        { status: 201 }
+      );
     }
-
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Failed to create notice:', error);
     return NextResponse.json({ error: 'Failed to create notice' }, { status: 500 });
   }
